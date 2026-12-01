@@ -94,6 +94,22 @@ class FormulaItem {
   });
 }
 
+class ProblemDano {
+  final List<String> given;
+  final List<String> si;
+  final String find;
+  final List<String> solution;
+  final String answer;
+
+  const ProblemDano({
+    required this.given,
+    this.si = const [],
+    required this.find,
+    required this.solution,
+    required this.answer,
+  });
+}
+
 class ExampleItem {
   final String task;
   final List<String> steps;
@@ -101,6 +117,7 @@ class ExampleItem {
   final String? diagramType;
   final String? imageAsset;
   final String? diagramCaption;
+  final ProblemDano? dano;
 
   const ExampleItem({
     required this.task,
@@ -109,6 +126,7 @@ class ExampleItem {
     this.diagramType,
     this.imageAsset,
     this.diagramCaption,
+    this.dano,
   });
 }
 

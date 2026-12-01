@@ -7,6 +7,7 @@ import '../widgets/page_transitions.dart';
 import '../widgets/math_formula_widget.dart';
 import '../widgets/geometry_diagram_widget.dart';
 import '../widgets/task_illustration_widget.dart';
+import '../widgets/problem_dano_widget.dart';
 
 class TopicDetailScreen extends StatefulWidget {
   final Topic topic;
@@ -1809,6 +1810,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               accentColor: subject.primaryColor,
             ),
           ],
+          if (ex.dano != null)
+            ProblemDanoWidget(
+              dano: ex.dano!,
+              accentColor: subject.primaryColor,
+              isChemistry: _isChemistry,
+            ),
           const SizedBox(height: 16),
           Row(
             children: [

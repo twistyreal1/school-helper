@@ -299,6 +299,14 @@ const List<Topic> chemistryTopics9 = [
           '3. Переводим в проценты: alpha = 0.03 * 100% = 3%.',
         ],
         answer: 'alpha = 3%, кислота является слабым электролитом.',
+        dano: ProblemDano(
+          given: ['N_дис = 15', 'N_общ = 500'],
+          find: 'α - ?',
+          solution: [
+            'α = N_дис / N_общ · 100% = 15 / 500 · 100% = 3%',
+          ],
+          answer: 'α = 3%',
+        ),
       ),
     ],
     tags: [
@@ -1011,6 +1019,17 @@ const List<Topic> chemistryTopics9 = [
           '5. Масса осадка: m(CuS) = n * M = 0.05 * 96 = 4.8 г.',
         ],
         answer: 'Масса черного осадка CuS равна 4.8 г.',
+        dano: ProblemDano(
+          given: ['V(H2S) = 1.12 л (н.у.)', 'V_m = 22.4 л/моль', 'M(CuS) = 96 г/моль'],
+          find: 'm(CuS) - ?',
+          solution: [
+            'CuSO4 + H2S → CuS↓ + H2SO4',
+            'n(H2S) = V(H2S) / V_m = 1.12 / 22.4 = 0.05 моль',
+            'n(CuS) = n(H2S) = 0.05 моль',
+            'm(CuS) = n(CuS) · M(CuS) = 0.05 · 96 = 4.8 г',
+          ],
+          answer: 'm(CuS) = 4.8 г',
+        ),
       ),
     ],
     tags: [
@@ -1086,6 +1105,23 @@ const List<Topic> chemistryTopics9 = [
           '7. Масса осадка BaSO4: m = 0.1 * 233 = 23.3 г.',
         ],
         answer: 'Масса белого осадка BaSO4 составляет 23.3 г.',
+        dano: ProblemDano(
+          given: [
+            'm_р-ра(Na2SO4) = 200 г',
+            'w(Na2SO4) = 7.1%',
+            'M(Na2SO4) = 142 г/моль',
+            'M(BaSO4) = 233 г/моль',
+          ],
+          find: 'm(BaSO4) - ?',
+          solution: [
+            'Na2SO4 + BaCl2 → BaSO4↓ + 2NaCl',
+            'm(Na2SO4) = m_р-ра · w = 200 · 0.071 = 14.2 г',
+            'n(Na2SO4) = m / M = 14.2 / 142 = 0.1 моль',
+            'n(BaSO4) = n(Na2SO4) = 0.1 моль',
+            'm(BaSO4) = 0.1 · 233 = 23.3 г',
+          ],
+          answer: 'm(BaSO4) = 23.3 г',
+        ),
       ),
     ],
     tags: [
@@ -1160,6 +1196,17 @@ const List<Topic> chemistryTopics9 = [
           '5. Объем азота при н.у.: V(N2) = n * Vm = (1/3) * 22.4 = 7.47 л (при M=7 г/моль: 1.97/6 * 22.4 = 7.36 л).',
         ],
         answer: 'Потребуется приблизительно 7.4 л азота.',
+        dano: ProblemDano(
+          given: ['m(Li) = 13.8 г', 'M(Li) = 6.94 г/моль', 'V_m = 22.4 л/моль'],
+          find: 'V(N2) - ?',
+          solution: [
+            '6Li + N2 → 2Li3N',
+            'n(Li) = m(Li) / M(Li) = 13.8 / 6.94 ≈ 2.0 моль',
+            'n(N2) = n(Li) / 6 = 2.0 / 6 ≈ 0.333 моль',
+            'V(N2) = n(N2) · V_m = (1/3) · 22.4 ≈ 7.47 л (при M = 7 г/моль: 7.36 л)',
+          ],
+          answer: 'V(N2) ≈ 7.4 л',
+        ),
       ),
     ],
     tags: [
@@ -1239,6 +1286,17 @@ const List<Topic> chemistryTopics9 = [
           '5. Объем аммиака при н.у.: V(NH3) = n * Vm = 0.2 * 22.4 = 4.48 л.',
         ],
         answer: 'Выделится 4.48 л аммиака.',
+        dano: ProblemDano(
+          given: ['m(NH4Cl) = 10.7 г', 'M(NH4Cl) = 53.5 г/моль', 'V_m = 22.4 л/моль'],
+          find: 'V(NH3) - ?',
+          solution: [
+            '2NH4Cl + Ca(OH)2 =(t)=> CaCl2 + 2NH3↑ + 2H2O',
+            'n(NH4Cl) = m / M = 10.7 / 53.5 = 0.2 моль',
+            'n(NH3) = n(NH4Cl) = 0.2 моль',
+            'V(NH3) = n(NH3) · V_m = 0.2 · 22.4 = 4.48 л',
+          ],
+          answer: 'V(NH3) = 4.48 л',
+        ),
       ),
     ],
     tags: [
@@ -1380,6 +1438,17 @@ const List<Topic> chemistryTopics9 = [
           '5. Объем кислорода при н.у.: V(O2) = n * Vm = 0.25 * 22.4 = 5.6 л.',
         ],
         answer: 'Израсходуется 5.6 л кислорода.',
+        dano: ProblemDano(
+          given: ['m(P) = 6.2 г', 'M(P) = 31 г/моль', 'V_m = 22.4 л/моль'],
+          find: 'V(O2) - ?',
+          solution: [
+            '4P + 5O2 → 2P2O5',
+            'n(P) = m / M = 6.2 / 31 = 0.2 моль',
+            'n(O2) = (5/4) · n(P) = 1.25 · 0.2 = 0.25 моль',
+            'V(O2) = n(O2) · V_m = 0.25 · 22.4 = 5.6 л',
+          ],
+          answer: 'V(O2) = 5.6 л',
+        ),
       ),
     ],
     tags: [
@@ -1454,6 +1523,23 @@ const List<Topic> chemistryTopics9 = [
           '5. Масса кокса с учетом примесей: m(кокса) = m(C) / 0.96 = 36 / 0.96 = 37.5 г.',
         ],
         answer: 'Потребуется 37.5 г кокса.',
+        dano: ProblemDano(
+          given: [
+            'm(Fe2O3) = 160 г',
+            'w(C) = 96%',
+            'M(Fe2O3) = 160 г/моль',
+            'M(C) = 12 г/моль',
+          ],
+          find: 'm(кокса) - ?',
+          solution: [
+            'Fe2O3 + 3C → 2Fe + 3CO',
+            'n(Fe2O3) = 160 / 160 = 1.0 моль',
+            'n(C) = 3 · n(Fe2O3) = 3.0 моль',
+            'm(C) = 3.0 · 12 = 36 г',
+            'm(кокса) = m(C) / w(C) = 36 / 0.96 = 37.5 г',
+          ],
+          answer: 'm(кокса) = 37.5 г',
+        ),
       ),
     ],
     tags: [
@@ -1535,6 +1621,23 @@ const List<Topic> chemistryTopics9 = [
           '6. Объем газа при н.у.: V = n * Vm = 0.2 * 22.4 = 4.48 л.',
         ],
         answer: 'Выделится 4.48 л углекислого газа.',
+        dano: ProblemDano(
+          given: [
+            'm(известняка) = 25 г',
+            'w(CaCO3) = 80%',
+            'M(CaCO3) = 100 г/моль',
+            'V_m = 22.4 л/моль',
+          ],
+          find: 'V(CO2) - ?',
+          solution: [
+            'CaCO3 + 2HCl → CaCl2 + CO2↑ + H2O',
+            'm(CaCO3) = 25 · 0.80 = 20 г',
+            'n(CaCO3) = 20 / 100 = 0.2 моль',
+            'n(CO2) = n(CaCO3) = 0.2 моль',
+            'V(CO2) = 0.2 · 22.4 = 4.48 л',
+          ],
+          answer: 'V(CO2) = 4.48 л',
+        ),
       ),
     ],
     tags: [
@@ -1613,6 +1716,16 @@ const List<Topic> chemistryTopics9 = [
           '4. V(O2) = 2 * V(CH4) = 2 * 56 = 112 л.',
         ],
         answer: 'Потребуется 112 л кислорода.',
+        dano: ProblemDano(
+          given: ['V(CH4) = 56 л (н.у.)'],
+          find: 'V(O2) - ?',
+          solution: [
+            'CH4 + 2O2 → CO2 + 2H2O',
+            'V(O2) / V(CH4) = 2 / 1 = 2',
+            'V(O2) = 2 · V(CH4) = 2 · 56 = 112 л',
+          ],
+          answer: 'V(O2) = 112 л',
+        ),
       ),
     ],
     tags: [
@@ -1695,6 +1808,23 @@ const List<Topic> chemistryTopics9 = [
           '7. Масса кислоты: m = n * M = 0.2 * 60 = 12 г.',
         ],
         answer: 'Потребуется 12 г уксусной кислоты.',
+        dano: ProblemDano(
+          given: [
+            'm_р-ра(NaOH) = 80 г',
+            'w(NaOH) = 10%',
+            'M(NaOH) = 40 г/моль',
+            'M(CH3COOH) = 60 г/моль',
+          ],
+          find: 'm(CH3COOH) - ?',
+          solution: [
+            'CH3COOH + NaOH → CH3COONa + H2O',
+            'm(NaOH) = 80 · 0.10 = 8.0 г',
+            'n(NaOH) = 8.0 / 40 = 0.2 моль',
+            'n(CH3COOH) = n(NaOH) = 0.2 моль',
+            'm(CH3COOH) = 0.2 · 60 = 12 г',
+          ],
+          answer: 'm(CH3COOH) = 12 г',
+        ),
       ),
     ],
     tags: [
@@ -1777,6 +1907,23 @@ const List<Topic> chemistryTopics9 = [
           '7. Массовая доля: w = 12.2 / 150 * 100% = 8.13%.',
         ],
         answer: 'Массовая доля Na2SiO3 в растворе равна 8.13%.',
+        dano: ProblemDano(
+          given: [
+            'm_р-ра(Na2SiO3) = 150 г',
+            'm(H2SiO3) = 7.8 г',
+            'M(H2SiO3) = 78 г/моль',
+            'M(Na2SiO3) = 122 г/моль',
+          ],
+          find: 'w(Na2SiO3) - ?',
+          solution: [
+            'Na2SiO3 + 2HCl → 2NaCl + H2SiO3↓',
+            'n(H2SiO3) = 7.8 / 78 = 0.1 моль',
+            'n(Na2SiO3) = n(H2SiO3) = 0.1 моль',
+            'm(Na2SiO3) = 0.1 · 122 = 12.2 г',
+            'w(Na2SiO3) = 12.2 / 150 · 100% ≈ 8.13%',
+          ],
+          answer: 'w(Na2SiO3) ≈ 8.13%',
+        ),
       ),
     ],
     tags: [
@@ -1851,6 +1998,21 @@ const List<Topic> chemistryTopics9 = [
           '5. Масса соды: m = n * M = 1 кмоль * 106 кг/кмоль = 106 кг.',
         ],
         answer: 'Потребуется 106 кг соды Na2CO3.',
+        dano: ProblemDano(
+          given: [
+            'm(стекла) = 478 кг',
+            'M(Na2O·CaO·6SiO2) = 478 кг/кмоль',
+            'M(Na2CO3) = 106 кг/кмоль',
+          ],
+          find: 'm(Na2CO3) - ?',
+          solution: [
+            'Na2CO3 + CaCO3 + 6SiO2 → Na2O·CaO·6SiO2 + 2CO2↑',
+            'n(стекла) = 478 / 478 = 1 кмоль',
+            'n(Na2CO3) = n(стекла) = 1 кмоль',
+            'm(Na2CO3) = 1 · 106 = 106 кг',
+          ],
+          answer: 'm(Na2CO3) = 106 кг',
+        ),
       ),
     ],
     tags: [
@@ -1927,6 +2089,17 @@ const List<Topic> chemistryTopics9 = [
           '5. Объем хлора при н.у.: V = n * Vm = 0.2 * 22.4 = 4.48 л.',
         ],
         answer: 'Выделится 4.48 л хлора.',
+        dano: ProblemDano(
+          given: ['m(MnO2) = 17.4 г', 'M(MnO2) = 87 г/моль', 'V_m = 22.4 л/моль'],
+          find: 'V(Cl2) - ?',
+          solution: [
+            'MnO2 + 4HCl → MnCl2 + Cl2↑ + 2H2O',
+            'n(MnO2) = 17.4 / 87 = 0.2 моль',
+            'n(Cl2) = n(MnO2) = 0.2 моль',
+            'V(Cl2) = 0.2 · 22.4 = 4.48 л',
+          ],
+          answer: 'V(Cl2) = 4.48 л',
+        ),
       ),
     ],
     tags: [
@@ -2003,6 +2176,18 @@ const List<Topic> chemistryTopics9 = [
           '6. V(H2) = 150 * 22.4 = 3360 л (3.36 м³).',
         ],
         answer: 'Потребуется 1.12 м³ азота и 3.36 м³ водорода.',
+        dano: ProblemDano(
+          given: ['n(NH3) = 100 моль', 'V_m = 22.4 л/моль'],
+          find: 'V(N2) - ? V(H2) - ?',
+          solution: [
+            'N2 + 3H2 ⇄ 2NH3',
+            'n(N2) = n(NH3) / 2 = 100 / 2 = 50 моль',
+            'n(H2) = (3/2) · n(NH3) = 1.5 · 100 = 150 моль',
+            'V(N2) = 50 · 22.4 = 1120 л = 1.12 м³',
+            'V(H2) = 150 · 22.4 = 3360 л = 3.36 м³',
+          ],
+          answer: 'V(N2) = 1.12 м³; V(H2) = 3.36 м³',
+        ),
       ),
     ],
     tags: [
@@ -2217,6 +2402,15 @@ const List<Topic> chemistryTopics9 = [
           '3. V(O2) = V(CO2) / 2 = 8.96 / 2 = 4.48 л.',
         ],
         answer: 'Выделится 4.48 л кислорода.',
+        dano: ProblemDano(
+          given: ['V(CO2) = 8.96 л (н.у.)'],
+          find: 'V(O2) - ?',
+          solution: [
+            '2Na2O2 + 2CO2 → 2Na2CO3 + O2↑',
+            'V(O2) = V(CO2) / 2 = 8.96 / 2 = 4.48 л',
+          ],
+          answer: 'V(O2) = 4.48 л',
+        ),
       ),
     ],
     tags: [
@@ -2301,6 +2495,24 @@ const List<Topic> chemistryTopics9 = [
           '8. Масса негашеной извести: m(CaO) = 1.8 * 56 = 100.8 кг.',
         ],
         answer: 'Получится 100.8 кг негашеной извести CaO.',
+        dano: ProblemDano(
+          given: [
+            'm(известняка) = 200 кг',
+            'w(примесей) = 10%',
+            'M(CaCO3) = 100 кг/кмоль',
+            'M(CaO) = 56 кг/кмоль',
+          ],
+          find: 'm(CaO) - ?',
+          solution: [
+            'CaCO3 =(t)=> CaO + CO2↑',
+            'w(CaCO3) = 100% - 10% = 90%',
+            'm(CaCO3) = 200 · 0.90 = 180 кг',
+            'n(CaCO3) = 180 / 100 = 1.8 кмоль',
+            'n(CaO) = n(CaCO3) = 1.8 кмоль',
+            'm(CaO) = 1.8 · 56 = 100.8 кг',
+          ],
+          answer: 'm(CaO) = 100.8 кг',
+        ),
       ),
     ],
     tags: [
@@ -2381,6 +2593,22 @@ const List<Topic> chemistryTopics9 = [
           '6. Масса соды: m = n * M = 1.0 * 106 = 106 г.',
         ],
         answer: 'Потребуется 106 г кальцинированной соды Na2CO3.',
+        dano: ProblemDano(
+          given: [
+            'V(воды) = 1 м³',
+            'm(CaSO4) = 136 г',
+            'M(CaSO4) = 136 г/моль',
+            'M(Na2CO3) = 106 г/моль',
+          ],
+          find: 'm(Na2CO3) - ?',
+          solution: [
+            'CaSO4 + Na2CO3 → CaCO3↓ + Na2SO4',
+            'n(CaSO4) = 136 / 136 = 1.0 моль',
+            'n(Na2CO3) = n(CaSO4) = 1.0 моль',
+            'm(Na2CO3) = 1.0 · 106 = 106 г',
+          ],
+          answer: 'm(Na2CO3) = 106 г',
+        ),
       ),
     ],
     tags: [
@@ -2461,6 +2689,17 @@ const List<Topic> chemistryTopics9 = [
           '5. Объем водорода при н.у.: V = n * Vm = 0.3 * 22.4 = 6.72 л.',
         ],
         answer: 'Выделится 6.72 л водорода.',
+        dano: ProblemDano(
+          given: ['m(Al) = 5.4 г', 'M(Al) = 27 г/моль', 'V_m = 22.4 л/моль'],
+          find: 'V(H2) - ?',
+          solution: [
+            '2Al + 2NaOH + 6H2O → 2Na[Al(OH)4] + 3H2↑',
+            'n(Al) = 5.4 / 27 = 0.2 моль',
+            'n(H2) = (3/2) · n(Al) = 1.5 · 0.2 = 0.3 моль',
+            'V(H2) = 0.3 · 22.4 = 6.72 л',
+          ],
+          answer: 'V(H2) = 6.72 л',
+        ),
       ),
     ],
     tags: [
@@ -2547,6 +2786,21 @@ const List<Topic> chemistryTopics9 = [
           '6. Масса образовавшегося FeCl3: m = n * M = 0.2 * 162.5 = 32.5 г.',
         ],
         answer: 'Образовалось 32.5 г хлорида железа(III).',
+        dano: ProblemDano(
+          given: [
+            'm(FeCl2) = 25.4 г',
+            'M(FeCl2) = 127 г/моль',
+            'M(FeCl3) = 162.5 г/моль',
+          ],
+          find: 'm(FeCl3) - ?',
+          solution: [
+            '2FeCl2 + Cl2 → 2FeCl3',
+            'n(FeCl2) = 25.4 / 127 = 0.2 моль',
+            'n(FeCl3) = n(FeCl2) = 0.2 моль',
+            'm(FeCl3) = 0.2 · 162.5 = 32.5 г',
+          ],
+          answer: 'm(FeCl3) = 32.5 г',
+        ),
       ),
     ],
     tags: [
@@ -2708,6 +2962,21 @@ const List<Topic> chemistryTopics9 = [
           '6. Масса выделившейся меди: m(Cu) = 0.2 * 64 = 12.8 кг.',
         ],
         answer: 'Получится 12.8 кг металлической меди.',
+        dano: ProblemDano(
+          given: [
+            'm(CuSO4) = 32 кг',
+            'M(CuSO4) = 160 кг/кмоль',
+            'M(Cu) = 64 кг/кмоль',
+          ],
+          find: 'm(Cu) - ?',
+          solution: [
+            'CuSO4 + Fe → FeSO4 + Cu↓',
+            'n(CuSO4) = 32 / 160 = 0.2 кмоль',
+            'n(Cu) = n(CuSO4) = 0.2 кмоль',
+            'm(Cu) = 0.2 · 64 = 12.8 кг',
+          ],
+          answer: 'm(Cu) = 12.8 кг',
+        ),
       ),
     ],
     tags: [
@@ -2778,6 +3047,14 @@ const List<Topic> chemistryTopics9 = [
           '3. m(Al) = 0.224 * 10^19 = 2.24 * 10^18 тонн.',
         ],
         answer: 'В земной коре содержится приблизительно 2.24 * 10^18 тонн алюминия.',
+        dano: ProblemDano(
+          given: ['M(коры) = 2.8 · 10¹⁹ т', 'w(Al) = 8.0%'],
+          find: 'm(Al) - ?',
+          solution: [
+            'm(Al) = M(коры) · w(Al) = 2.8 · 10¹⁹ · 0.08 = 2.24 · 10¹⁸ т',
+          ],
+          answer: 'm(Al) ≈ 2.24 · 10¹⁸ т',
+        ),
       ),
     ],
     tags: [
@@ -2855,6 +3132,24 @@ const List<Topic> chemistryTopics9 = [
           '6. Объем SO2 при н.у.: V(SO2) = n * Vm = 50 * 22.4 м³ = 1120 м³.',
         ],
         answer: 'Выбрасывалось бы 1120 м³ сернистого газа SO2 в сутки.',
+        dano: ProblemDano(
+          given: [
+            'm(угля) = 100 т',
+            'w(S) = 1.6%',
+            'M(S) = 32 кг/кмоль',
+            'V_m = 22.4 м³/кмоль',
+          ],
+          si: ['m(угля) = 100 000 кг'],
+          find: 'V(SO2) - ?',
+          solution: [
+            'S + O2 → SO2↑',
+            'm(S) = 100 000 · 0.016 = 1600 кг',
+            'n(S) = 1600 / 32 = 50 кмоль',
+            'n(SO2) = n(S) = 50 кмоль',
+            'V(SO2) = 50 · 22.4 = 1120 м³',
+          ],
+          answer: 'V(SO2) = 1120 м³',
+        ),
       ),
     ],
     tags: [
@@ -3010,6 +3305,23 @@ const List<Topic> chemistryTopics9 = [
           '7. Практический выход: eta = m_практ / m_теор * 100% = (7.2 / 8.0) * 100% = 90%.',
         ],
         answer: 'Выход продукта реакции составляет 90%.',
+        dano: ProblemDano(
+          given: [
+            'm(Mg) = 4.8 г',
+            'm_практ(MgO) = 7.2 г',
+            'M(Mg) = 24 г/моль',
+            'M(MgO) = 40 г/моль',
+          ],
+          find: 'η(MgO) - ?',
+          solution: [
+            '2Mg + O2 → 2MgO',
+            'n(Mg) = 4.8 / 24 = 0.2 моль',
+            'n_теор(MgO) = n(Mg) = 0.2 моль',
+            'm_теор(MgO) = 0.2 · 40 = 8.0 г',
+            'η(MgO) = (m_практ / m_теор) · 100% = (7.2 / 8.0) · 100% = 90%',
+          ],
+          answer: 'η(MgO) = 90%',
+        ),
       ),
     ],
     tags: [
