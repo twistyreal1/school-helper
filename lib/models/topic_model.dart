@@ -98,11 +98,17 @@ class ExampleItem {
   final String task;
   final List<String> steps;
   final String answer;
+  final String? diagramType;
+  final String? imageAsset;
+  final String? diagramCaption;
 
   const ExampleItem({
     required this.task,
     required this.steps,
     required this.answer,
+    this.diagramType,
+    this.imageAsset,
+    this.diagramCaption,
   });
 }
 

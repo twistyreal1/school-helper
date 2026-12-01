@@ -5,6 +5,7 @@ import 'package:school_helper/models/topic_model.dart';
 import 'package:school_helper/screens/topic_detail_screen.dart';
 import 'package:school_helper/widgets/geometry_diagram_widget.dart';
 import 'package:school_helper/widgets/math_formula_widget.dart';
+import 'package:school_helper/widgets/task_illustration_widget.dart';
 
 void main() {
   testWidgets('TopicDetailScreen renders Russian language topic with structured sections',
@@ -476,5 +477,111 @@ void main() {
     expect(find.text('Прямоугольный треугольник и теорема Пифагора'), findsOneWidget);
     expect(find.text('Квадрат: все стороны равны, углы 90°'), findsOneWidget);
     expect(find.text('Вписанный и центральный углы окружности'), findsOneWidget);
+  });
+
+  testWidgets('TopicDetailScreen switches paragraphs with wrap-around arrows and animation',
+      (WidgetTester tester) async {
+    final algebraTopics = MockDatabase.getTopicsForGradeAndSubject(8, 'algebra');
+    expect(algebraTopics.length, greaterThan(2));
+    final first = algebraTopics.first;
+    final second = algebraTopics[1];
+    final last = algebraTopics.last;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: TopicDetailScreen(topic: first),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(first.title), findsOneWidget);
+    expect(find.text('1 / ${algebraTopics.length}'), findsOneWidget);
+
+    // Clicking left arrow on first paragraph wraps to last paragraph
+    await tester.tap(find.byIcon(Icons.arrow_back_ios_new_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120)); // mid-transition animation
+    await tester.pumpAndSettle();
+
+    expect(find.text(last.title), findsOneWidget);
+    expect(find.text('${algebraTopics.length} / ${algebraTopics.length}'), findsOneWidget);
+
+    // Clicking right arrow on last paragraph wraps back to first paragraph
+    await tester.tap(find.byIcon(Icons.arrow_forward_ios_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text(first.title), findsOneWidget);
+
+    // Clicking right arrow on first paragraph advances to second paragraph
+    await tester.tap(find.byIcon(Icons.arrow_forward_ios_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text(second.title), findsOneWidget);
+    expect(find.text('2 / ${algebraTopics.length}'), findsOneWidget);
+  });
+
+  testWidgets('TopicDetailScreen renders TaskIllustrationWidget for grade 8 geometry and physics tasks',
+      (WidgetTester tester) async {
+    final geomParallelogram = MockDatabase.getTopicById('geom_8_p48')!;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: TopicDetailScreen(topic: geomParallelogram),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TaskIllustrationWidget), findsOneWidget);
+    expect(find.text('Наглядная схема к задаче'), findsOneWidget);
+    expect(tester.takeException(), null);
+
+    final physMkt = MockDatabase.getTopicById('phys_8_mkt_temperature')!;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: TopicDetailScreen(topic: physMkt),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // First example uses imageAsset, second uses diagramType
+    expect(find.byType(TaskIllustrationWidget), findsNWidgets(2));
+    expect(find.text('Иллюстрация к задаче'), findsOneWidget);
+    expect(find.text('Наглядная схема к задаче'), findsOneWidget);
+    expect(tester.takeException(), null);
+  });
+
+  testWidgets('TopicDetailScreen formats step-by-step solution cards with clean titles and answer block',
+      (WidgetTester tester) async {
+    const testTopic = Topic(
+      id: 'test_steps_card',
+      title: 'Тестовая тема',
+      subjectId: 'algebra',
+      grade: 8,
+      shortSummary: 'Проверка карточек решений',
+      examples: [
+        ExampleItem(
+          task: 'Найдите A cap B и проверьте varnothing',
+          steps: [
+            '1. Что такое пересечение: Это общие элементы обоих множеств.',
+            '2. Ответ без дубля: Получаем {3, 5}.',
+          ],
+          answer: 'Ответ: {3, 5}',
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: TopicDetailScreen(topic: testTopic),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('2 шага'), findsOneWidget);
+    expect(find.text('Что такое пересечение'), findsOneWidget);
+    expect(find.text('Ответ без дубля'), findsOneWidget);
+    expect(find.text('ОТВЕТ'), findsOneWidget);
+    expect(find.textContaining('Ответ: Ответ:', findRichText: true), findsNothing);
+    expect(find.textContaining('varnothing', findRichText: true), findsNothing);
+    expect(tester.takeException(), null);
   });
 }

@@ -6,6 +6,7 @@ import '../services/user_prefs_service.dart';
 import '../widgets/page_transitions.dart';
 import '../widgets/math_formula_widget.dart';
 import '../widgets/geometry_diagram_widget.dart';
+import '../widgets/task_illustration_widget.dart';
 
 class TopicDetailScreen extends StatefulWidget {
   final Topic topic;
@@ -17,6 +18,10 @@ class TopicDetailScreen extends StatefulWidget {
 }
 
 class _TopicDetailScreenState extends State<TopicDetailScreen> {
+  late Topic _currentTopic;
+  final ScrollController _scrollController = ScrollController();
+  int _transitionDirection = 1;
+
   // Выбранная вкладка: 'all', 'summary', 'formulas', 'rules', 'definitions', 'lifehacks', 'examples'
   String _selectedSection = 'all';
   bool _cheatSheetOnlyMode = false;
@@ -24,7 +29,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
 
-  bool get _isChemistry => widget.topic.subjectId == 'chemistry';
+  bool get _isChemistry => _currentTopic.subjectId == 'chemistry';
   // Информатика и гуманитарные предметы не должны превращать V2, B2, function_name в химические/подстрочные индексы
   bool get _preservePlainIdentifiers => const {
         'informatics',
@@ -32,16 +37,64 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
         'russian',
         'literature',
         'history',
-      }.contains(widget.topic.subjectId);
+      }.contains(_currentTopic.subjectId);
   bool get _allowSlashFractions =>
-      widget.topic.subjectId != 'english' &&
-      widget.topic.subjectId != 'russian' &&
-      widget.topic.subjectId != 'literature';
+      _currentTopic.subjectId != 'english' &&
+      _currentTopic.subjectId != 'russian' &&
+      _currentTopic.subjectId != 'literature';
+
+  @override
+  void initState() {
+    super.initState();
+    _currentTopic = widget.topic;
+  }
+
+  @override
+  void didUpdateWidget(covariant TopicDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.topic.id != widget.topic.id) {
+      _currentTopic = widget.topic;
+    }
+  }
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  List<Topic> _getTopicSiblings() {
+    return MockDatabase.getTopicsForGradeAndSubject(
+      _currentTopic.grade,
+      _currentTopic.subjectId,
+    );
+  }
+
+  void _switchTopic(int delta) {
+    final siblings = _getTopicSiblings();
+    if (siblings.length <= 1) return;
+    final currentIndex = siblings.indexWhere((t) => t.id == _currentTopic.id);
+    final baseIndex = currentIndex >= 0 ? currentIndex : 0;
+    final nextIndex = (baseIndex + delta + siblings.length) % siblings.length;
+    final nextTopic = siblings[nextIndex];
+    if (nextTopic.id == _currentTopic.id) return;
+
+    setState(() {
+      _transitionDirection = delta >= 0 ? 1 : -1;
+      _currentTopic = nextTopic;
+      _selectedSection = 'all';
+      _searchController.clear();
+      _searchQuery = '';
+    });
+
+    if (_scrollController.hasClients) {
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+      );
+    }
   }
 
   void _copyToClipboard(String text, String label) {
@@ -91,7 +144,9 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final prefs = UserPrefsService();
-    final topic = widget.topic;
+    final topic = _currentTopic;
+    final siblings = _getTopicSiblings();
+    final currentTopicIndex = siblings.indexWhere((t) => t.id == topic.id);
     final subject = MockDatabase.subjects.firstWhere(
       (s) => s.id == topic.subjectId,
       orElse: () => MockDatabase.subjects.first,
@@ -161,17 +216,50 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       ),
       body: SwipeBackWrapper(
         child: SingleChildScrollView(
+          controller: _scrollController,
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 760),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // 1. Шапка темы
-                  _buildHeader(theme, subject),
-                  const SizedBox(height: 14),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 320),
+                reverseDuration: const Duration(milliseconds: 240),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                layoutBuilder: (currentChild, previousChildren) {
+                  return Stack(
+                    alignment: Alignment.topCenter,
+                    children: [
+                      ...previousChildren,
+                      ?currentChild,
+                    ],
+                  );
+                },
+                transitionBuilder: (child, animation) {
+                  final isIncoming = child.key == ValueKey(_currentTopic.id);
+                  final dir = _transitionDirection.toDouble();
+                  final beginOffset = isIncoming
+                      ? Offset(dir * 0.14, 0.0)
+                      : Offset(-dir * 0.14, 0.0);
+                  return FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: beginOffset,
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                  );
+                },
+                child: Column(
+                  key: ValueKey(topic.id),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // 1. Шапка темы со стрелками переключения параграфов
+                    _buildHeader(theme, subject, siblings, currentTopicIndex),
+                    const SizedBox(height: 14),
 
                   // 2. Строка поиска внутри темы (если открыта)
                   if (_isSearchVisible) ...[
@@ -326,6 +414,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                         child: _buildExampleCard(
                           theme,
                           entry.value,
+                          subject: subject,
                           index: topic.allExamples.length > 1 ? entry.key + 1 : null,
                           isRussian: isRussian,
                         ),
@@ -361,16 +450,64 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ),
         ),
       ),
+      ),
     );
   }
 
   // =========================================================================
-  // ШАПКА ТЕМЫ
+  // ШАПКА ТЕМЫ СО СТРЕЛКАМИ ПЕРЕКЛЮЧЕНИЯ ПАРАГРАФОВ
   // =========================================================================
 
-  Widget _buildHeader(ThemeData theme, Subject subject) {
+  Widget _buildParagraphArrowButton({
+    required ThemeData theme,
+    required Subject subject,
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback onTap,
+  }) {
+    return Tooltip(
+      message: tooltip,
+      child: PressableBounce(
+        scaleFactor: 0.86,
+        onTap: onTap,
+        child: Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.06),
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: Icon(
+            icon,
+            size: 16,
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(
+    ThemeData theme,
+    Subject subject,
+    List<Topic> siblings,
+    int currentIndex,
+  ) {
+    final hasMultiple = siblings.length > 1;
+    final safeIndex = currentIndex >= 0 ? currentIndex : 0;
+    final prevTopic = hasMultiple
+        ? siblings[(safeIndex - 1 + siblings.length) % siblings.length]
+        : null;
+    final nextTopic = hasMultiple
+        ? siblings[(safeIndex + 1) % siblings.length]
+        : null;
+
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.symmetric(
+        horizontal: hasMultiple ? 10 : 20,
+        vertical: 18,
+      ),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -383,51 +520,89 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: subject.primaryColor.withValues(alpha: 0.25)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: subject.primaryColor,
-                  borderRadius: BorderRadius.circular(8),
+          if (hasMultiple) ...[
+            _buildParagraphArrowButton(
+              theme: theme,
+              subject: subject,
+              icon: Icons.arrow_back_ios_new_rounded,
+              tooltip: 'Назад: ${prevTopic!.title}',
+              onTap: () => _switchTopic(-1),
+            ),
+            const SizedBox(width: 8),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: subject.primaryColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '${_currentTopic.grade} класс',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        subject.name,
+                        style: TextStyle(
+                          color: subject.primaryColor,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (hasMultiple) ...[
+                      const SizedBox(width: 6),
+                      Text(
+                        '${safeIndex + 1} / ${siblings.length}',
+                        style: TextStyle(
+                          color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
-                child: Text(
-                  '${widget.topic.grade} класс',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  subject.name,
+                const SizedBox(height: 10),
+                Text(
+                  _currentTopic.title,
                   style: TextStyle(
-                    color: subject.primaryColor,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    height: 1.25,
+                    letterSpacing: -0.4,
+                    color: theme.colorScheme.onSurface,
                   ),
-                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            widget.topic.title,
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              height: 1.25,
-              letterSpacing: -0.4,
-              color: theme.colorScheme.onSurface,
+              ],
             ),
           ),
+          if (hasMultiple) ...[
+            const SizedBox(width: 8),
+            _buildParagraphArrowButton(
+              theme: theme,
+              subject: subject,
+              icon: Icons.arrow_forward_ios_rounded,
+              tooltip: 'Вперёд: ${nextTopic!.title}',
+              onTap: () => _switchTopic(1),
+            ),
+          ],
         ],
       ),
     );
@@ -531,28 +706,28 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           'id': 'formulas',
           'label': isRussian ? 'Схемы' : 'Формулы',
           'icon': isRussian ? Icons.account_tree_rounded : Icons.functions_rounded,
-          'count': widget.topic.formulas.length,
+          'count': _currentTopic.formulas.length,
         },
       if (hasRules)
         {
           'id': 'rules',
           'label': isLiterature ? 'Сюжет' : 'Правила',
           'icon': isLiterature ? Icons.history_edu_rounded : Icons.check_circle_outline_rounded,
-          'count': widget.topic.rules.length,
+          'count': _currentTopic.rules.length,
         },
       if (hasDefs && !_cheatSheetOnlyMode)
         {
           'id': 'definitions',
           'label': isLiterature ? 'Герои' : 'Термины',
           'icon': isLiterature ? Icons.people_alt_rounded : Icons.menu_book_rounded,
-          'count': widget.topic.definitions.length,
+          'count': _currentTopic.definitions.length,
         },
       if (hasLifehacks && !_cheatSheetOnlyMode)
         {
           'id': 'lifehacks',
           'label': isLiterature ? 'Анализ' : 'Ловушки',
           'icon': isLiterature ? Icons.psychology_rounded : Icons.warning_amber_rounded,
-          'count': widget.topic.lifehacks.length,
+          'count': _currentTopic.lifehacks.length,
         },
       if (hasExamples && !_cheatSheetOnlyMode)
         {
@@ -561,7 +736,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               ? 'Вопросы'
               : (isRussian ? 'Разборы' : 'Практика'),
           'icon': isLiterature ? Icons.quiz_rounded : Icons.assignment_turned_in_rounded,
-          'count': widget.topic.allExamples.length,
+          'count': _currentTopic.allExamples.length,
         },
     ];
 
@@ -1482,18 +1657,77 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   // ПРИМЕРЫ И РАЗБОРЫ С ПОШАГОВЫМ РЕШЕНИЕМ
   // =========================================================================
 
+  String _formatStepsCountLabel(int count) {
+    final mod100 = count % 100;
+    final mod10 = count % 10;
+    if (mod100 >= 11 && mod100 <= 14) return '$count шагов';
+    if (mod10 == 1) return '$count шаг';
+    if (mod10 >= 2 && mod10 <= 4) return '$count шага';
+    return '$count шагов';
+  }
+
+  String _cleanStepTokens(String text) {
+    return text
+        .replaceAll(r'\overline{A}', 'Ā')
+        .replaceAll('varnothing', '∅')
+        .replaceAll('setminus', '∖')
+        .replaceAll(RegExp(r'\bapprox\b'), '≈')
+        .replaceAll(RegExp(r'\bOmega\b'), 'Ω')
+        .replaceAll(RegExp(r'\bsigma\b'), 'σ')
+        .replaceAll(RegExp(r'\bcap\b'), '∩')
+        .replaceAll(RegExp(r'\bcup\b'), '∪')
+        .replaceAll(RegExp(r'(?<=\s)in(?=\s)'), '∈')
+        .replaceAll(RegExp(r'\bsqrt\(([^)]+)\)'), r'√(\1)');
+  }
+
+  String _stripLeadingStepNumber(String text) {
+    var s = text.trim();
+    s = s.replaceFirst(RegExp(r'^(?:Шаг\s*\d+\s*[\.:\-]\s*|\d+\.\s+)'), '');
+    s = s.replaceFirst(RegExp(r'^Решение:\s*'), '');
+    return s.trim();
+  }
+
+  ({String? title, String body}) _splitStepTitleAndBody(String step) {
+    final colonIdx = step.indexOf(':');
+    if (colonIdx < 3 || colonIdx > 48) {
+      return (title: null, body: step);
+    }
+    // Не разбиваем `:=` (Паскаль), время/отношения (10:30, 2:1) и URL
+    if (colonIdx + 1 < step.length && step[colonIdx + 1] == '=') {
+      return (title: null, body: step);
+    }
+    if (colonIdx > 0 && RegExp(r'\d').hasMatch(step[colonIdx - 1]) &&
+        colonIdx + 1 < step.length && RegExp(r'\d').hasMatch(step[colonIdx + 1])) {
+      return (title: null, body: step);
+    }
+    final prefix = step.substring(0, colonIdx).trim();
+    final rest = step.substring(colonIdx + 1).trim();
+    if (rest.isEmpty || prefix.contains('http') || prefix.contains('=')) {
+      return (title: null, body: step);
+    }
+    return (title: prefix, body: rest);
+  }
+
   Widget _buildExampleCard(
     ThemeData theme,
     ExampleItem ex, {
+    required Subject subject,
     int? index,
     required bool isRussian,
   }) {
+    final isDark = theme.brightness == Brightness.dark;
+    const emerald = Color(0xFF10B981);
+    final emeraldStrong = isDark ? const Color(0xFF34D399) : const Color(0xFF047857);
+    final cleanedAnswer = _cleanStepTokens(
+      ex.answer.trim().replaceFirst(RegExp(r'^Ответ:\s*', caseSensitive: false), ''),
+    );
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: emerald.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1501,14 +1735,14 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(5),
+                padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
+                  color: emerald.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(9),
                 ),
                 child: const Icon(
                   Icons.assignment_turned_in_rounded,
-                  color: Color(0xFF10B981),
+                  color: emerald,
                   size: 16,
                 ),
               ),
@@ -1518,68 +1752,145 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                   index != null
                       ? (isRussian ? 'Разбор предложения #$index' : 'Задание с решением #$index')
                       : (isRussian ? 'Разбор примера' : 'Пример задачи'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF10B981),
+                    color: emeraldStrong,
                   ),
+                ),
+              ),
+              if (ex.steps.isNotEmpty)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: emerald.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    _formatStepsCountLabel(ex.steps.length),
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: emeraldStrong,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(13),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.045 : 0.03),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.07),
+              ),
+            ),
+            child: _buildParsedRichText(
+              _cleanStepTokens(ex.task),
+              baseStyle: TextStyle(
+                fontSize: 15.2,
+                fontWeight: FontWeight.w700,
+                height: 1.4,
+                color: theme.colorScheme.onSurface,
+              ),
+              theme: theme,
+              accentColor: emeraldStrong,
+            ),
+          ),
+          if (ex.diagramType != null || ex.imageAsset != null) ...[
+            const SizedBox(height: 12),
+            TaskIllustrationWidget(
+              diagramType: ex.diagramType,
+              imageAsset: ex.imageAsset,
+              caption: ex.diagramCaption,
+              accentColor: subject.primaryColor,
+            ),
+          ],
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Icon(Icons.route_rounded, size: 16, color: emeraldStrong),
+              const SizedBox(width: 6),
+              Text(
+                isRussian ? 'Пошаговый синтаксический анализ' : 'Подробное пошаговое решение',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.9),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
-          _buildParsedRichText(
-            ex.task,
-            baseStyle: TextStyle(
-              fontSize: 15.5,
-              fontWeight: FontWeight.w700,
-              height: 1.35,
-              color: theme.colorScheme.onSurface,
-            ),
-            theme: theme,
-            accentColor: const Color(0xFF047857),
-          ),
-          const Divider(height: 24),
-          Text(
-            isRussian ? 'Пошаговый синтаксический анализ:' : 'Пошаговое решение:',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: theme.colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 8),
           ...ex.steps.asMap().entries.map((entry) {
             final stepIdx = entry.key + 1;
-            final step = entry.value;
+            final cleaned = _cleanStepTokens(_stripLeadingStepNumber(entry.value));
+            final parsed = _splitStepTitleAndBody(cleaned);
 
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+            return Container(
+              margin: EdgeInsets.only(bottom: entry.key == ex.steps.length - 1 ? 0 : 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.035)
+                    : const Color(0xFFF8FAFC),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.07),
+                ),
+              ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    margin: const EdgeInsets.only(top: 2, right: 8),
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    width: 24,
+                    height: 24,
+                    margin: const EdgeInsets.only(top: 1, right: 10),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(6),
+                      color: emerald.withValues(alpha: 0.16),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: emerald.withValues(alpha: 0.35)),
                     ),
+                    alignment: Alignment.center,
                     child: Text(
                       '$stepIdx',
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        color: emeraldStrong,
+                      ),
                     ),
                   ),
                   Expanded(
-                    child: _buildParsedRichText(
-                      step,
-                      baseStyle: TextStyle(
-                        fontSize: 13.8,
-                        height: 1.45,
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.88),
-                      ),
-                      theme: theme,
-                      accentColor: const Color(0xFF10B981),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (parsed.title != null) ...[
+                          Text(
+                            parsed.title!,
+                            style: TextStyle(
+                              fontSize: 13.2,
+                              fontWeight: FontWeight.w800,
+                              color: emeraldStrong,
+                              height: 1.25,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                        ],
+                        _buildParsedRichText(
+                          parsed.body,
+                          baseStyle: TextStyle(
+                            fontSize: 13.8,
+                            height: 1.48,
+                            color: theme.colorScheme.onSurface.withValues(alpha: 0.9),
+                          ),
+                          theme: theme,
+                          accentColor: emerald,
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -1588,27 +1899,47 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           }),
           const SizedBox(height: 14),
           Container(
-            padding: const EdgeInsets.all(12),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFF10B981).withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.25)),
+              color: emerald.withValues(alpha: isDark ? 0.15 : 0.11),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: emerald.withValues(alpha: 0.3)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.check_circle_rounded, color: Color(0xFF047857), size: 18),
-                const SizedBox(width: 8),
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(Icons.check_circle_rounded, color: emeraldStrong, size: 19),
+                ),
+                const SizedBox(width: 10),
                 Expanded(
-                  child: _buildParsedRichText(
-                    ex.answer,
-                    baseStyle: const TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
-                      color: Color(0xFF047857),
-                    ),
-                    theme: theme,
-                    accentColor: const Color(0xFF047857),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'ОТВЕТ',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                          color: emeraldStrong.withValues(alpha: 0.85),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      _buildParsedRichText(
+                        cleanedAnswer,
+                        baseStyle: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          height: 1.38,
+                          color: emeraldStrong,
+                        ),
+                        theme: theme,
+                        accentColor: emeraldStrong,
+                      ),
+                    ],
                   ),
                 ),
               ],
