@@ -55,6 +55,7 @@ const List<Topic> algebraTopics9 = [
       'числовые множества',
       'алгебра 9',
     ],
+    figureType: 'alg_task_sets_nzqr',
   ),
 
   Topic(
@@ -100,6 +101,7 @@ const List<Topic> algebraTopics9 = [
       'иррациональные числа',
       'координатная прямая',
     ],
+    figureType: 'alg_task_ineq_diff',
   ),
 
   Topic(
@@ -433,6 +435,7 @@ const List<Topic> algebraTopics9 = [
       'вершина параболы',
       'направление ветвей',
     ],
+    figureType: 'alg_task_parabola_min',
   ),
 
   Topic(
@@ -479,6 +482,7 @@ const List<Topic> algebraTopics9 = [
       'сдвиг графика',
       'ось симметрии',
     ],
+    figureType: 'alg_task_parabola_min',
   ),
 
   Topic(
@@ -535,6 +539,7 @@ const List<Topic> algebraTopics9 = [
       'дискриминант',
       'нули функции',
     ],
+    figureType: 'alg9_parabola_intervals',
   ),
 
   Topic(
@@ -783,6 +788,8 @@ const List<Topic> algebraTopics9 = [
           '5. Знак неравенства «≤ 0» (меньше или равно нулю), поэтому берем отрезок между корнями включительно.',
         ],
         answer: '[2; 4]',
+        diagramType: 'alg9_parabola_intervals',
+        diagramCaption: 'Ветви параболы направлены вверх (a = 1 > 0), область ≤ 0 находится между корнями x₁ = 2 и x₂ = 4: [2; 4]',
       ),
     ],
     tags: [
@@ -791,6 +798,7 @@ const List<Topic> algebraTopics9 = [
       'метод параболы',
       'интервалы',
     ],
+    figureType: 'alg9_parabola_intervals',
   ),
 
   Topic(
@@ -845,6 +853,7 @@ const List<Topic> algebraTopics9 = [
       'рациональные неравенства',
       'чередование знаков',
     ],
+    figureType: 'alg9_parabola_intervals',
   ),
 
   Topic(
@@ -957,6 +966,7 @@ const List<Topic> algebraTopics9 = [
       'график уравнения',
       'окружность',
     ],
+    figureType: 'alg_task_circle_25',
   ),
 
   Topic(
@@ -1002,6 +1012,8 @@ const List<Topic> algebraTopics9 = [
           'Проверяем подстановкой: 3^2 + 4^2 = 25 (верно), 4 = 3 + 1 (верно); (-4)^2 + (-3)^2 = 25 (верно), -3 = -4 + 1 (верно).',
         ],
         answer: '(3; 4) и (-4; -3)',
+        diagramType: 'alg_task_circle_25',
+        diagramCaption: 'Первое уравнение x² + y² = 25 задаёт окружность радиуса R = 5 с центром в начале координат',
       ),
     ],
     tags: [
@@ -1010,6 +1022,7 @@ const List<Topic> algebraTopics9 = [
       'графический способ',
       'точки пересечения',
     ],
+    figureType: 'alg_task_parabola_line_sys',
   ),
 
   Topic(
@@ -1063,6 +1076,7 @@ const List<Topic> algebraTopics9 = [
       'способ подстановки',
       'способ сложения',
     ],
+    figureType: 'alg_task_parabola_line_sys',
   ),
 
   Topic(
@@ -1338,6 +1352,7 @@ const List<Topic> algebraTopics9 = [
       'формула n-го члена',
       'рекуррентная формула',
     ],
+    figureType: 'alg9_progression',
   ),
 
   Topic(
@@ -1392,6 +1407,8 @@ const List<Topic> algebraTopics9 = [
           'Вычисляем: a_21 = 7 + 4 * 20 = 7 + 80 = 87.',
         ],
         answer: '87',
+        diagramType: 'alg9_progression',
+        diagramCaption: 'В арифметической прогрессии каждый следующий член получается прибавлением разности +d = +4',
       ),
     ],
     tags: [
@@ -1400,6 +1417,7 @@ const List<Topic> algebraTopics9 = [
       'разность прогрессии',
       'формула n-го члена',
     ],
+    figureType: 'alg9_progression',
   ),
 
   Topic(
@@ -1445,6 +1463,8 @@ const List<Topic> algebraTopics9 = [
           'S_30 = (8 + 3 * 29) * 15 = (8 + 87) * 15 = 95 * 15 = 1425.',
         ],
         answer: '1425',
+        diagramType: 'alg9_progression',
+        diagramCaption: 'Арифметическая прогрессия 4, 7, 10, ... растёт с постоянной разностью +d = +3 на каждом шаге',
       ),
     ],
     tags: [
@@ -1453,6 +1473,7 @@ const List<Topic> algebraTopics9 = [
       'сумма членов',
       'формула Гаусса',
     ],
+    figureType: 'alg9_progression',
   ),
 
   Topic(
@@ -1507,6 +1528,8 @@ const List<Topic> algebraTopics9 = [
           'Так как 2^6 = 64, получаем: b_7 = 3 * 64 = 192.',
         ],
         answer: '192',
+        diagramType: 'alg9_progression',
+        diagramCaption: 'В геометрической прогрессии каждый следующий член получается умножением на знаменатель ×q = ×2',
       ),
     ],
     tags: [
@@ -1515,6 +1538,7 @@ const List<Topic> algebraTopics9 = [
       'знаменатель прогрессии',
       'формула n-го члена',
     ],
+    figureType: 'alg9_progression',
   ),
 
   Topic(
@@ -1564,6 +1588,8 @@ const List<Topic> algebraTopics9 = [
           'S_6 = 5 * 63 / (2 - 1) = 5 * 63 = 315.',
         ],
         answer: '315',
+        diagramType: 'alg9_progression',
+        diagramCaption: 'Геометрическая прогрессия 5, 10, 20, ... возрастает в q = 2 раза на каждом шаге',
       ),
     ],
     tags: [
@@ -1572,6 +1598,7 @@ const List<Topic> algebraTopics9 = [
       'сумма прогрессии',
       'бесконечно убывающая прогрессия',
     ],
+    figureType: 'alg9_progression',
   ),
 
   Topic(

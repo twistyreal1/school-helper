@@ -123,6 +123,24 @@ class GeometryDiagramWidget extends StatelessWidget {
         return 'Вписанный четырехугольник (сумма противоположных углов 180°)';
       case 'circumscribed_quad':
         return 'Описанный четырехугольник (суммы противоположных сторон равны)';
+      case 'adjacent_vertical_angles':
+        return 'Смежные и вертикальные углы: α + β = 180°, вертикальные равны';
+      case 'isosceles_triangle':
+        return 'Равнобедренный треугольник: боковые стороны и углы при основании равны';
+      case 'parallel_lines_angles':
+        return 'Параллельные прямые и секущая: накрест лежащие, соответственные, односторонние углы';
+      case 'triangle_congruence':
+        return 'Признаки равенства треугольников: СУС, УСУ, ССС';
+      case 'vector_addition':
+        return 'Сложение векторов: правило треугольника и параллелограмма';
+      case 'unit_semicircle':
+        return 'Единичная полуокружность: sin α = y, cos α = x';
+      case 'circle_equation':
+        return 'Уравнение окружности: (x−x₀)² + (y−y₀)² = R²';
+      case 'circle_sector':
+        return 'Длина дуги и площадь сектора круга';
+      case 'regular_polygon':
+        return 'Правильный многоугольник: вписанная r и описанная R окружности';
       default:
         return 'Геометрический чертёж';
     }
@@ -202,6 +220,33 @@ class _GeometryPainter extends CustomPainter {
         break;
       case 'circumscribed_quad':
         _drawCircumscribedQuad(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'adjacent_vertical_angles':
+        _drawAdjacentVerticalAngles(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'isosceles_triangle':
+        _drawIsoscelesTriangle(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'parallel_lines_angles':
+        _drawParallelLinesAngles(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'triangle_congruence':
+        _drawTriangleCongruence(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'vector_addition':
+        _drawVectorAddition(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'unit_semicircle':
+        _drawUnitSemicircle(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'circle_equation':
+        _drawCircleEquation(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'circle_sector':
+        _drawCircleSector(canvas, size, strokePaint, fillPaint, auxPaint);
+        break;
+      case 'regular_polygon':
+        _drawRegularPolygon(canvas, size, strokePaint, fillPaint, auxPaint);
         break;
       default:
         _drawParallelogram(canvas, size, strokePaint, fillPaint, auxPaint);
@@ -673,6 +718,470 @@ class _GeometryPainter extends CustomPainter {
     _drawLabel(canvas, 'b', Offset(pA.dx - 14, (pA.dy + pB.dy) / 2));
     _drawLabel(canvas, 'c', Offset((pB.dx + pC.dx) / 2, pB.dy - 18));
     _drawLabel(canvas, 'd', Offset(pD.dx + 6, (pC.dy + pD.dy) / 2));
+  }
+
+  void _drawAdjacentVerticalAngles(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+    final o = Offset(w * 0.42, h * 0.52);
+
+    // Горизонтальная прямая и секущая
+    final pL = Offset(w * 0.08, o.dy);
+    final pR = Offset(w * 0.76, o.dy);
+    final dx = w * 0.24;
+    final dy = h * 0.36;
+    final pBL = Offset(o.dx - dx, o.dy + dy);
+    final pTR = Offset(o.dx + dx, o.dy - dy);
+
+    final tealPaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0
+      ..strokeCap = StrokeCap.round;
+
+    canvas.drawLine(pL, pR, stroke);
+    canvas.drawLine(pBL, pTR, stroke);
+
+    // Заливка и дуги углов: α (острый справа-сверху и слева-снизу), β (тупой слева-сверху)
+    _drawArcBetween(canvas, o, pR, pTR, aux, radius: 28, count: 1);
+    _drawArcBetween(canvas, o, pL, pBL, aux, radius: 28, count: 1);
+    _drawArcBetween(canvas, o, pTR, pL, tealPaint, radius: 22, count: 2);
+
+    canvas.drawCircle(o, 3.6, Paint()..color = primaryColor);
+
+    _drawLabelCentered(canvas, 'O', Offset(o.dx, o.dy + 16));
+    _drawLabelCentered(canvas, 'α', Offset(o.dx + 38, o.dy - 16), color: accentColor);
+    _drawLabelCentered(canvas, 'α', Offset(o.dx - 38, o.dy + 16), color: accentColor);
+    _drawLabelCentered(canvas, 'β', Offset(o.dx - 24, o.dy - 26), color: Colors.teal);
+
+    _drawLabelCentered(canvas, 'α + β = 180°', Offset(w * 0.84, h * 0.34), color: primaryColor);
+    _drawLabelCentered(canvas, 'верт. α = α', Offset(w * 0.84, h * 0.62), color: accentColor);
+  }
+
+  void _drawIsoscelesTriangle(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final pA = Offset(w * 0.18, h * 0.80);
+    final pB = Offset(w * 0.44, h * 0.16);
+    final pC = Offset(w * 0.70, h * 0.80);
+    final pH = Offset(pB.dx, pA.dy);
+
+    final path = Path()
+      ..moveTo(pA.dx, pA.dy)
+      ..lineTo(pB.dx, pB.dy)
+      ..lineTo(pC.dx, pC.dy)
+      ..close();
+    canvas.drawPath(path, fill);
+    canvas.drawPath(path, stroke);
+
+    // Высота-медиана-биссектриса BH
+    _drawDashed(canvas, pB, pH, aux);
+    _drawRightAngle(canvas, pH, true, aux);
+
+    // Засечки на боковых сторонах
+    _drawTick(canvas, pA, pB, aux, count: 1);
+    _drawTick(canvas, pB, pC, aux, count: 1);
+
+    // Дуги равных углов при основании
+    final tealPaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0;
+    _drawArcBetween(canvas, pA, pC, pB, tealPaint, radius: 24);
+    _drawArcBetween(canvas, pC, pB, pA, tealPaint, radius: 24);
+
+    _drawLabelCentered(canvas, 'A', Offset(pA.dx - 14, pA.dy + 4));
+    _drawLabelCentered(canvas, 'B', Offset(pB.dx, pB.dy - 12));
+    _drawLabelCentered(canvas, 'C', Offset(pC.dx + 14, pC.dy + 4));
+    _drawLabelCentered(canvas, 'H', Offset(pH.dx, pH.dy + 13), color: accentColor);
+
+    _drawLabelCentered(canvas, 'AB = BC', Offset(w * 0.84, h * 0.28), color: accentColor);
+    _drawLabelCentered(canvas, '∠A = ∠C', Offset(w * 0.84, h * 0.50), color: Colors.teal);
+    _drawLabelCentered(canvas, 'BH: h, m, l', Offset(w * 0.84, h * 0.72), color: primaryColor);
+  }
+
+  void _drawParallelLinesAngles(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final y1 = h * 0.32;
+    final y2 = h * 0.72;
+    final aL = Offset(w * 0.08, y1);
+    final aR = Offset(w * 0.64, y1);
+    final bL = Offset(w * 0.08, y2);
+    final bR = Offset(w * 0.64, y2);
+
+    // Секущая c
+    final cBot = Offset(w * 0.22, h * 0.90);
+    final cTop = Offset(w * 0.52, h * 0.12);
+
+    canvas.drawLine(aL, aR, stroke);
+    canvas.drawLine(bL, bR, stroke);
+    final tealPaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.1;
+    canvas.drawLine(cBot, cTop, tealPaint);
+
+    // Точки пересечения
+    final t1 = (y1 - cBot.dy) / (cTop.dy - cBot.dy);
+    final p1 = Offset(cBot.dx + (cTop.dx - cBot.dx) * t1, y1);
+    final t2 = (y2 - cBot.dy) / (cTop.dy - cBot.dy);
+    final p2 = Offset(cBot.dx + (cTop.dx - cBot.dx) * t2, y2);
+
+    // Дуги углов: 1 (низ-лево от p1), 3 (верх-право от p1), 4 (верх-право от p2), 5 (верх-лево от p2)
+    _drawArcBetween(canvas, p1, aL, cBot, aux, radius: 18);
+    _drawArcBetween(canvas, p1, aR, cTop, tealPaint, radius: 18);
+    _drawArcBetween(canvas, p2, bR, cTop, aux, radius: 18);
+    _drawArcBetween(canvas, p2, cTop, bL, Paint()..color = primaryColor..style = PaintingStyle.stroke..strokeWidth = 1.8, radius: 22, count: 2);
+
+    _drawLabelCentered(canvas, 'a', Offset(w * 0.06, y1 - 12));
+    _drawLabelCentered(canvas, 'b', Offset(w * 0.06, y2 - 12));
+    _drawLabelCentered(canvas, '1', Offset(p1.dx - 22, p1.dy + 13), color: accentColor);
+    _drawLabelCentered(canvas, '3', Offset(p1.dx + 22, p1.dy - 13), color: Colors.teal);
+    _drawLabelCentered(canvas, '4', Offset(p2.dx + 22, p2.dy - 13), color: accentColor);
+    _drawLabelCentered(canvas, '5', Offset(p2.dx - 26, p2.dy - 15), color: primaryColor);
+
+    _drawLabelCentered(canvas, 'a ∥ b', Offset(w * 0.82, h * 0.22), color: primaryColor);
+    _drawLabelCentered(canvas, '∠1 = ∠4 (накр.)', Offset(w * 0.82, h * 0.44), color: accentColor);
+    _drawLabelCentered(canvas, '∠3 = ∠4 (соотв.)', Offset(w * 0.82, h * 0.64), color: Colors.teal);
+    _drawLabelCentered(canvas, '∠1 + ∠5 = 180°', Offset(w * 0.82, h * 0.84), color: primaryColor);
+  }
+
+  void _drawTriangleCongruence(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final a1 = Offset(w * 0.08, h * 0.74);
+    final b1 = Offset(w * 0.20, h * 0.22);
+    final c1 = Offset(w * 0.42, h * 0.74);
+    final p1 = Path()..moveTo(a1.dx, a1.dy)..lineTo(b1.dx, b1.dy)..lineTo(c1.dx, c1.dy)..close();
+    canvas.drawPath(p1, fill);
+    canvas.drawPath(p1, stroke);
+
+    final a2 = Offset(w * 0.54, h * 0.74);
+    final b2 = Offset(w * 0.66, h * 0.22);
+    final c2 = Offset(w * 0.88, h * 0.74);
+    final p2 = Path()..moveTo(a2.dx, a2.dy)..lineTo(b2.dx, b2.dy)..lineTo(c2.dx, c2.dy)..close();
+    canvas.drawPath(p2, fill);
+    canvas.drawPath(p2, stroke);
+
+    // Равные стороны и углы
+    _drawTick(canvas, a1, b1, aux, count: 1);
+    _drawTick(canvas, a2, b2, aux, count: 1);
+    _drawTick(canvas, a1, c1, aux, count: 2);
+    _drawTick(canvas, a2, c2, aux, count: 2);
+    _drawArcBetween(canvas, a1, c1, b1, aux, radius: 20);
+    _drawArcBetween(canvas, a2, c2, b2, aux, radius: 20);
+
+    final tealPaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0;
+    _drawArcBetween(canvas, c1, b1, a1, tealPaint, radius: 20, count: 2);
+    _drawArcBetween(canvas, c2, b2, a2, tealPaint, radius: 20, count: 2);
+
+    _drawLabelCentered(canvas, 'A', Offset(a1.dx - 10, a1.dy + 4));
+    _drawLabelCentered(canvas, 'B', Offset(b1.dx, b1.dy - 12));
+    _drawLabelCentered(canvas, 'C', Offset(c1.dx + 10, c1.dy + 4));
+    _drawLabelCentered(canvas, 'A₁', Offset(a2.dx - 10, a2.dy + 4));
+    _drawLabelCentered(canvas, 'B₁', Offset(b2.dx, b2.dy - 12));
+    _drawLabelCentered(canvas, 'C₁', Offset(c2.dx + 12, c2.dy + 4));
+
+    _drawLabelCentered(canvas, '=', Offset(w * 0.48, h * 0.48), color: accentColor);
+    _drawLabelCentered(canvas, '△ABC = △A₁B₁C₁:  1) СУС   2) УСУ   3) ССС', Offset(w * 0.50, h * 0.90), color: primaryColor);
+  }
+
+  void _drawVectorAddition(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final tealPaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+
+    // Слева: правило треугольника
+    final tA = Offset(w * 0.08, h * 0.74);
+    final tB = Offset(w * 0.24, h * 0.28);
+    final tC = Offset(w * 0.44, h * 0.64);
+    _drawArrowVec(canvas, tA, tB, stroke);
+    _drawArrowVec(canvas, tB, tC, tealPaint);
+    _drawArrowVec(canvas, tA, tC, aux..strokeWidth = 2.5);
+
+    _drawLabelCentered(canvas, 'Правило треугольника', Offset(w * 0.26, h * 0.12), color: primaryColor);
+    _drawLabelCentered(canvas, 'a', Offset((tA.dx + tB.dx) / 2 - 12, (tA.dy + tB.dy) / 2), color: primaryColor);
+    _drawLabelCentered(canvas, 'b', Offset((tB.dx + tC.dx) / 2 + 12, (tB.dy + tC.dy) / 2 - 4), color: Colors.teal);
+    _drawLabelCentered(canvas, 'a + b', Offset((tA.dx + tC.dx) / 2, tA.dy + 12), color: accentColor);
+
+    // Справа: правило параллелограмма
+    final pO = Offset(w * 0.56, h * 0.74);
+    final pA = Offset(w * 0.68, h * 0.30);
+    final pB = Offset(w * 0.80, h * 0.74);
+    final pC = Offset(pA.dx + (pB.dx - pO.dx), pA.dy);
+
+    _drawDashed(canvas, pA, pC, Paint()..color = primaryColor.withValues(alpha: 0.45)..strokeWidth = 1.4..style = PaintingStyle.stroke);
+    _drawDashed(canvas, pB, pC, Paint()..color = Colors.teal.withValues(alpha: 0.45)..strokeWidth = 1.4..style = PaintingStyle.stroke);
+    _drawArrowVec(canvas, pO, pA, stroke);
+    _drawArrowVec(canvas, pO, pB, tealPaint);
+    _drawArrowVec(canvas, pO, pC, aux..strokeWidth = 2.5);
+
+    _drawLabelCentered(canvas, 'Правило параллелограмма', Offset(w * 0.74, h * 0.12), color: primaryColor);
+    _drawLabelCentered(canvas, 'a', Offset((pO.dx + pA.dx) / 2 - 12, (pO.dy + pA.dy) / 2), color: primaryColor);
+    _drawLabelCentered(canvas, 'b', Offset((pO.dx + pB.dx) / 2, pO.dy + 13), color: Colors.teal);
+    _drawLabelCentered(canvas, 'a + b', Offset(pC.dx + 8, pC.dy - 12), color: accentColor);
+  }
+
+  void _drawUnitSemicircle(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final o = Offset(w * 0.42, h * 0.78);
+    final r = math.min(w * 0.30, h * 0.58);
+
+    final axisPaint = Paint()
+      ..color = textColor.withValues(alpha: 0.55)
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+
+    // Оси Ox и Oy
+    _drawArrowVec(canvas, Offset(o.dx - r - 24, o.dy), Offset(o.dx + r + 28, o.dy), axisPaint, headLen: 7);
+    _drawArrowVec(canvas, Offset(o.dx, o.dy + 14), Offset(o.dx, o.dy - r - 24), axisPaint, headLen: 7);
+
+    // Полуокружность
+    final arcRect = Rect.fromCircle(center: o, radius: r);
+    canvas.drawArc(arcRect, math.pi, math.pi, false, fill);
+    canvas.drawArc(arcRect, math.pi, math.pi, false, stroke);
+
+    // Точка M под углом 52°
+    const alpha = 52 * math.pi / 180;
+    final m = Offset(o.dx + r * math.cos(alpha), o.dy - r * math.sin(alpha));
+    final mx = Offset(m.dx, o.dy);
+    final my = Offset(o.dx, m.dy);
+
+    final tealPaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0;
+
+    canvas.drawLine(o, m, stroke);
+    _drawDashed(canvas, m, mx, tealPaint);
+    _drawDashed(canvas, m, my, aux);
+    _drawArcBetween(canvas, o, Offset(o.dx + r, o.dy), m, aux, radius: 26);
+
+    canvas.drawCircle(m, 4.0, Paint()..color = accentColor);
+    canvas.drawCircle(o, 3.2, Paint()..color = primaryColor);
+
+    _drawLabelCentered(canvas, 'x', Offset(o.dx + r + 34, o.dy));
+    _drawLabelCentered(canvas, 'y', Offset(o.dx + 14, o.dy - r - 22));
+    _drawLabelCentered(canvas, '-1', Offset(o.dx - r, o.dy + 14));
+    _drawLabelCentered(canvas, '0', Offset(o.dx - 10, o.dy + 14));
+    _drawLabelCentered(canvas, '1', Offset(o.dx + r, o.dy + 14));
+    _drawLabelCentered(canvas, 'α', Offset(o.dx + 34, o.dy - 14), color: accentColor);
+    _drawLabelCentered(canvas, 'M(x; y)', Offset(m.dx + 28, m.dy - 12), color: primaryColor);
+    _drawLabelCentered(canvas, 'sin α = y', Offset(w * 0.83, h * 0.30), color: accentColor);
+    _drawLabelCentered(canvas, 'cos α = x', Offset(w * 0.83, h * 0.52), color: Colors.teal);
+  }
+
+  void _drawCircleEquation(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final origin = Offset(w * 0.16, h * 0.80);
+    final axisPaint = Paint()
+      ..color = textColor.withValues(alpha: 0.55)
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+
+    _drawArrowVec(canvas, Offset(origin.dx - 18, origin.dy), Offset(w * 0.66, origin.dy), axisPaint, headLen: 7);
+    _drawArrowVec(canvas, Offset(origin.dx, origin.dy + 16), Offset(origin.dx, h * 0.10), axisPaint, headLen: 7);
+
+    final c = Offset(w * 0.39, h * 0.44);
+    final r = math.min(w * 0.18, h * 0.28);
+
+    canvas.drawCircle(c, r, fill);
+    canvas.drawCircle(c, r, stroke);
+
+    // Проекции центра C(x0; y0)
+    final cx = Offset(c.dx, origin.dy);
+    final cy = Offset(origin.dx, c.dy);
+    final dashPaint = Paint()
+      ..color = primaryColor.withValues(alpha: 0.5)
+      ..strokeWidth = 1.4
+      ..style = PaintingStyle.stroke;
+    _drawDashed(canvas, c, cx, dashPaint);
+    _drawDashed(canvas, c, cy, dashPaint);
+
+    // Радиус к точке M(x; y)
+    final m = Offset(c.dx + r * 0.80, c.dy - r * 0.60);
+    canvas.drawLine(c, m, aux..strokeWidth = 2.2);
+    canvas.drawCircle(c, 3.6, Paint()..color = primaryColor);
+    canvas.drawCircle(m, 3.6, Paint()..color = accentColor);
+
+    _drawLabelCentered(canvas, 'x', Offset(w * 0.69, origin.dy));
+    _drawLabelCentered(canvas, 'y', Offset(origin.dx + 12, h * 0.10));
+    _drawLabelCentered(canvas, 'x₀', Offset(cx.dx, origin.dy + 13));
+    _drawLabelCentered(canvas, 'y₀', Offset(origin.dx - 16, cy.dy));
+    _drawLabelCentered(canvas, 'C(x₀; y₀)', Offset(c.dx - 8, c.dy + 16), color: primaryColor);
+    _drawLabelCentered(canvas, 'R', Offset((c.dx + m.dx) / 2 - 8, (c.dy + m.dy) / 2 - 10), color: accentColor);
+    _drawLabelCentered(canvas, 'M(x; y)', Offset(m.dx + 22, m.dy - 12), color: accentColor);
+
+    _drawLabelCentered(canvas, '(x−x₀)² + (y−y₀)² = R²', Offset(w * 0.80, h * 0.44), color: primaryColor);
+  }
+
+  void _drawCircleSector(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final o = Offset(w * 0.34, h * 0.52);
+    final r = h * 0.36;
+
+    // Окружность
+    canvas.drawCircle(o, r, Paint()..color = primaryColor.withValues(alpha: 0.06)..style = PaintingStyle.fill);
+    canvas.drawCircle(o, r, Paint()..color = primaryColor.withValues(alpha: 0.45)..style = PaintingStyle.stroke..strokeWidth = 1.6);
+
+    // Сектор от -65° до +15° (угол α = 80°)
+    const startA = -65 * math.pi / 180;
+    const sweepA = 80 * math.pi / 180;
+    final rect = Rect.fromCircle(center: o, radius: r);
+    final sectorPath = Path()
+      ..moveTo(o.dx, o.dy)
+      ..arcTo(rect, startA, sweepA, false)
+      ..close();
+    canvas.drawPath(sectorPath, Paint()..color = accentColor.withValues(alpha: isDark ? 0.24 : 0.18)..style = PaintingStyle.fill);
+    canvas.drawPath(sectorPath, stroke);
+
+    // Дуга сектора выделена акцентом
+    canvas.drawArc(rect, startA, sweepA, false, aux..strokeWidth = 3.0);
+
+    // Дуга угла α
+    final p1 = Offset(o.dx + r * math.cos(startA), o.dy + r * math.sin(startA));
+    final p2 = Offset(o.dx + r * math.cos(startA + sweepA), o.dy + r * math.sin(startA + sweepA));
+    _drawArcBetween(canvas, o, p1, p2, aux..strokeWidth = 1.8, radius: 22);
+    canvas.drawCircle(o, 3.5, Paint()..color = primaryColor);
+
+    _drawLabelCentered(canvas, 'O', Offset(o.dx - 13, o.dy));
+    _drawLabelCentered(canvas, 'α', Offset(o.dx + 28, o.dy - 10), color: accentColor);
+    _drawLabelCentered(canvas, 'R', Offset((o.dx + p2.dx) / 2, (o.dy + p2.dy) / 2 + 13), color: primaryColor);
+    _drawLabelCentered(canvas, 'l', Offset(o.dx + r + 14, o.dy - 14), color: accentColor);
+
+    _drawLabelCentered(canvas, 'l = πRα / 180°', Offset(w * 0.78, h * 0.34), color: accentColor);
+    _drawLabelCentered(canvas, 'S = πR²α / 360°', Offset(w * 0.78, h * 0.62), color: primaryColor);
+  }
+
+  void _drawRegularPolygon(Canvas canvas, Size size, Paint stroke, Paint fill, Paint aux) {
+    final w = size.width;
+    final h = size.height;
+
+    final o = Offset(w * 0.34, h * 0.52);
+    final R = h * 0.38;
+    final r = R * math.cos(math.pi / 6);
+
+    // Описанная окружность
+    canvas.drawCircle(o, R, Paint()..color = primaryColor.withValues(alpha: 0.38)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+
+    // Правильный шестиугольник
+    final pts = List.generate(6, (i) {
+      final a = -math.pi / 2 + i * math.pi / 3;
+      return Offset(o.dx + R * math.cos(a), o.dy + R * math.sin(a));
+    });
+    final poly = Path()..moveTo(pts[0].dx, pts[0].dy);
+    for (int i = 1; i < 6; i++) {
+      poly.lineTo(pts[i].dx, pts[i].dy);
+    }
+    poly.close();
+    canvas.drawPath(poly, fill);
+    canvas.drawPath(poly, stroke);
+
+    // Вписанная окружность
+    final tealPaint = Paint()
+      ..color = Colors.teal
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8;
+    canvas.drawCircle(o, r, tealPaint);
+
+    // Радиус R к вершине pts[1] и радиус r к середине стороны pts[1]-pts[2]
+    canvas.drawLine(o, pts[1], aux..strokeWidth = 2.0);
+    final midRight = Offset((pts[1].dx + pts[2].dx) / 2, (pts[1].dy + pts[2].dy) / 2);
+    canvas.drawLine(o, midRight, tealPaint);
+    _drawRightAngle(canvas, midRight, false, tealPaint);
+    canvas.drawCircle(o, 3.5, Paint()..color = primaryColor);
+
+    _drawLabelCentered(canvas, 'O', Offset(o.dx - 13, o.dy));
+    _drawLabelCentered(canvas, 'R', Offset((o.dx + pts[1].dx) / 2 - 4, (o.dy + pts[1].dy) / 2 - 12), color: accentColor);
+    _drawLabelCentered(canvas, 'r', Offset((o.dx + midRight.dx) / 2, midRight.dy + 12), color: Colors.teal);
+
+    _drawLabelCentered(canvas, 'aₙ = 2R·sin(180°/n)', Offset(w * 0.78, h * 0.28), color: primaryColor);
+    _drawLabelCentered(canvas, 'r = R·cos(180°/n)', Offset(w * 0.78, h * 0.50), color: Colors.teal);
+    _drawLabelCentered(canvas, 'S = ½ P·r', Offset(w * 0.78, h * 0.72), color: accentColor);
+  }
+
+  void _drawDashed(Canvas canvas, Offset p1, Offset p2, Paint paint, {double dash = 5, double gap = 4}) {
+    final d = p2 - p1;
+    final len = d.distance;
+    if (len < 1) return;
+    final u = d / len;
+    double cur = 0;
+    while (cur < len) {
+      final end = math.min(cur + dash, len);
+      canvas.drawLine(p1 + u * cur, p1 + u * end, paint);
+      cur += dash + gap;
+    }
+  }
+
+  void _drawArrowVec(Canvas canvas, Offset p1, Offset p2, Paint paint, {double headLen = 9}) {
+    canvas.drawLine(p1, p2, paint);
+    final ang = math.atan2(p2.dy - p1.dy, p2.dx - p1.dx);
+    const ha = 0.45;
+    final l = Offset(p2.dx - headLen * math.cos(ang - ha), p2.dy - headLen * math.sin(ang - ha));
+    final r = Offset(p2.dx - headLen * math.cos(ang + ha), p2.dy - headLen * math.sin(ang + ha));
+    final head = Path()..moveTo(l.dx, l.dy)..lineTo(p2.dx, p2.dy)..lineTo(r.dx, r.dy);
+    canvas.drawPath(head, paint);
+  }
+
+  void _drawArcBetween(Canvas canvas, Offset vertex, Offset pA, Offset pB, Paint paint, {double radius = 22, int count = 1}) {
+    final a1 = math.atan2(pA.dy - vertex.dy, pA.dx - vertex.dx);
+    final a2 = math.atan2(pB.dy - vertex.dy, pB.dx - vertex.dx);
+    var sweep = a2 - a1;
+    while (sweep > math.pi) {
+      sweep -= 2 * math.pi;
+    }
+    while (sweep < -math.pi) {
+      sweep += 2 * math.pi;
+    }
+    for (int i = 0; i < count; i++) {
+      canvas.drawArc(Rect.fromCircle(center: vertex, radius: radius + i * 4.0), a1, sweep, false, paint);
+    }
+  }
+
+  void _drawTick(Canvas canvas, Offset p1, Offset p2, Paint paint, {int count = 1}) {
+    final mid = Offset((p1.dx + p2.dx) / 2, (p1.dy + p2.dy) / 2);
+    final d = p2 - p1;
+    final len = d.distance;
+    if (len < 1) return;
+    final u = d / len;
+    final perp = Offset(-u.dy, u.dx) * 5.5;
+    for (int i = 0; i < count; i++) {
+      final shift = u * ((i - (count - 1) / 2) * 4.5);
+      canvas.drawLine(mid + shift - perp, mid + shift + perp, paint);
+    }
+  }
+
+  void _drawLabelCentered(Canvas canvas, String text, Offset center, {Color? color}) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          color: color ?? textColor,
+          fontSize: 11.5,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    _drawLabel(canvas, text, Offset(center.dx - tp.width / 2, center.dy - tp.height / 2), color: color);
   }
 
   void _drawRightAngle(Canvas canvas, Offset p, bool toRight, Paint paint, {bool flipY = false}) {

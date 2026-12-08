@@ -172,6 +172,8 @@ const List<Topic> probabilityTopics7 = [
           'Количество осадков: 6 * 10 = 60 мм.',
         ],
         answer: '60 мм осадков',
+        diagramType: 'prob7_charts',
+        diagramCaption: 'Столбиковая диаграмма наглядно сравнивает величины по высоте столбиков от нуля',
       ),
     ],
     tags: [
@@ -181,6 +183,7 @@ const List<Topic> probabilityTopics7 = [
       'визуализация',
       'осадки',
     ],
+    figureType: 'prob7_charts',
   ),
 
   Topic(
@@ -219,6 +222,8 @@ const List<Topic> probabilityTopics7 = [
           'Вычисляем: 360 * 0.15 = 54°.',
         ],
         answer: '54°',
+        diagramType: 'prob7_charts',
+        diagramCaption: 'Сектор в 15% на круговой диаграмме соответствует центральному углу 360° · 0,15 = 54°',
       ),
     ],
     tags: [
@@ -228,6 +233,7 @@ const List<Topic> probabilityTopics7 = [
       'центральный угол',
       'доли',
     ],
+    figureType: 'prob7_charts',
   ),
 
   Topic(
@@ -662,6 +668,7 @@ const List<Topic> probabilityTopics7 = [
       'таблица частот',
       'доля',
     ],
+    figureType: 'prob7_charts',
   ),
 
   Topic(
@@ -712,6 +719,7 @@ const List<Topic> probabilityTopics7 = [
       'интервалы',
       'интервальный ряд',
     ],
+    figureType: 'prob7_charts',
   ),
 
   Topic(
@@ -852,6 +860,8 @@ const List<Topic> probabilityTopics7 = [
           'Следовательно, B и D не являются смежными.',
         ],
         answer: 'Всего 5 ребер; вершины B и D не смежные',
+        diagramType: 'prob7_graph_degree',
+        diagramCaption: 'Граф из 4 вершин (A, B, C, D) и 5 рёбер (AB, BC, CD, DA, AC): ребра BD нет — B и D не смежные',
       ),
     ],
     tags: [
@@ -862,6 +872,7 @@ const List<Topic> probabilityTopics7 = [
       'смежность',
       'простой граф',
     ],
+    figureType: 'prob7_graph_degree',
   ),
 
   Topic(
@@ -904,6 +915,8 @@ const List<Topic> probabilityTopics7 = [
           'Число ребер: E = 16 / 2 = 8.',
         ],
         answer: '8 ребер',
+        diagramType: 'prob7_graph_degree',
+        diagramCaption: 'По лемме о рукопожатиях сумма степеней всех вершин графа равна удвоенному числу рёбер (2E)',
       ),
     ],
     tags: [
@@ -913,6 +926,7 @@ const List<Topic> probabilityTopics7 = [
       'четные вершины',
       'ребра',
     ],
+    figureType: 'prob7_graph_degree',
   ),
 
   Topic(
@@ -971,6 +985,7 @@ const List<Topic> probabilityTopics7 = [
       'компонента связности',
       'дерево',
     ],
+    figureType: 'prob7_graph_degree',
   ),
 
   Topic(
@@ -1034,6 +1049,7 @@ const List<Topic> probabilityTopics7 = [
       'одним росчерком пера',
       'уникурсальный граф',
     ],
+    figureType: 'prob7_graph_degree',
   ),
 
   Topic(
@@ -1441,6 +1457,7 @@ const List<Topic> probabilityTopics7 = [
       'монета',
       'равновозможность',
     ],
+    figureType: 'prob_task_two_coins',
   ),
 
   Topic(
@@ -1479,6 +1496,8 @@ const List<Topic> probabilityTopics7 = [
           'Вероятность: P = S(g) / S(G) = (4*pi) / (100*pi) = 4 / 100 = 0.04.',
         ],
         answer: '0.04 (или 4%)',
+        diagramType: 'prob9_geom_prob',
+        diagramCaption: 'Геометрическая вероятность попадания во внутреннюю область A равна отношению площадей S(A) / S(Ω)',
       ),
     ],
     tags: [
@@ -1487,6 +1506,7 @@ const List<Topic> probabilityTopics7 = [
       'способы нахождения вероятности',
       'мишень',
     ],
+    figureType: 'prob9_geom_prob',
   ),
 
   Topic(

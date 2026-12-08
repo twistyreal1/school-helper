@@ -122,6 +122,32 @@ bool paintAlgebraProbTaskDiagram(Canvas canvas, Size size, String type, TaskPain
     case 'prob_task_scatter':
       _drawScatterNeg(canvas, size, t);
       return true;
+
+    // --- АЛГЕБРА И ВЕРОЯТНОСТЬ 7 И 9 КЛ. ---
+    case 'alg7_linear_graph':
+      _drawAlg7LinearGraph(canvas, size, t);
+      return true;
+    case 'alg7_linear_system':
+      _drawAlg7LinearSystem(canvas, size, t);
+      return true;
+    case 'alg9_parabola_intervals':
+      _drawAlg9ParabolaIntervals(canvas, size, t);
+      return true;
+    case 'alg9_progression':
+      _drawAlg9Progression(canvas, size, t);
+      return true;
+    case 'prob7_charts':
+      _drawProb7Charts(canvas, size, t);
+      return true;
+    case 'prob7_graph_degree':
+      _drawProb7GraphDegree(canvas, size, t);
+      return true;
+    case 'prob9_prob_tree':
+      _drawProb9ProbTree(canvas, size, t);
+      return true;
+    case 'prob9_geom_prob':
+      _drawProb9GeomProb(canvas, size, t);
+      return true;
     default:
       return false;
   }
@@ -650,4 +676,300 @@ void _drawScatterNeg(Canvas canvas, Size size, TaskPaintTheme t) {
     drawPointDot(canvas, px(pt.$1, pt.$2), t.primary, t, r: 4);
   }
   drawPillLabel(canvas, 'Обратная (отрицательная) связь', Offset(w * 0.64, h * 0.20), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawAlg7LinearGraph(Canvas canvas, Size size, TaskPaintTheme t) {
+  final origin = drawCoordinateAxes(canvas, size, t, minX: -2, maxX: 5, minY: -2, maxY: 6);
+  final w = size.width, h = size.height;
+  final sx = (w - 52) / 7, sy = (h - 38) / 8;
+  Offset px(double x, double y) => Offset(origin.dx + x * sx, origin.dy - y * sy);
+
+  // Базовая прямая y = kx через (0; 0)
+  drawDashedLine(canvas, px(-1.2, -1.44), px(4.2, 5.04), t.mutedStroke);
+  // Сдвинутая прямая y = kx + b
+  canvas.drawLine(px(-2.0, -0.9), px(3.7, 5.94), t.stroke);
+
+  // Стрелка вертикального сдвига b
+  final p0 = px(0, 0), pb = px(0, 1.5);
+  drawArrow(canvas, p0, pb, t.auxStroke, headLength: 6);
+  drawPointDot(canvas, pb, t.accent, t);
+  drawPillLabel(canvas, '(0; b)', Offset(pb.dx - 24, pb.dy - 4), t, color: t.accent, fontSize: 10);
+
+  // Треугольник наклона k
+  final s1 = px(1.5, 3.3), s2 = px(2.5, 3.3), s3 = px(2.5, 4.5);
+  canvas.drawLine(s1, s2, t.secondaryStroke);
+  canvas.drawLine(s2, s3, t.secondaryStroke);
+  drawPointDot(canvas, s1, t.secondary, t, r: 3.4);
+  drawPointDot(canvas, s3, t.secondary, t, r: 3.4);
+  drawPlainText(canvas, '1', Offset((s1.dx + s2.dx) / 2, s2.dy + 9), t, color: t.secondary, fontSize: 10);
+  drawPlainText(canvas, 'k', Offset(s2.dx + 9, (s2.dy + s3.dy) / 2), t, color: t.secondary, fontSize: 10.5);
+
+  drawPillLabel(canvas, 'y = kx + b', Offset(w * 0.77, h * 0.16), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawAlg7LinearSystem(Canvas canvas, Size size, TaskPaintTheme t) {
+  final origin = drawCoordinateAxes(canvas, size, t, minX: -1, maxX: 6, minY: -1, maxY: 6);
+  final w = size.width, h = size.height;
+  final sx = (w - 52) / 7, sy = (h - 38) / 7;
+  Offset px(double x, double y) => Offset(origin.dx + x * sx, origin.dy - y * sy);
+
+  canvas.drawLine(px(-0.8, -0.04), px(5.5, 5.0), t.stroke);
+  canvas.drawLine(px(0.2, 5.52), px(5.8, 0.48), t.secondaryStroke);
+
+  final inter = px(3.0, 3.0);
+  drawDashedLine(canvas, Offset(inter.dx, origin.dy), inter, t.mutedStroke);
+  drawDashedLine(canvas, Offset(origin.dx, inter.dy), inter, t.mutedStroke);
+  drawPointDot(canvas, inter, t.accent, t, r: 5.0);
+
+  drawPlainText(canvas, 'x₀', Offset(inter.dx, origin.dy + 11), t, color: t.accent, fontSize: 10);
+  drawPlainText(canvas, 'y₀', Offset(origin.dx - 11, inter.dy), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'l₁', Offset(px(0.8, 1.24).dx - 4, px(0.8, 1.24).dy - 14), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'l₂', Offset(px(4.9, 1.29).dx + 14, px(4.9, 1.29).dy - 10), t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, 'Решение: (x₀; y₀)', Offset(w * 0.74, h * 0.16), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawAlg9ParabolaIntervals(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawNumberLineBase(canvas, size, t, yFrac: 0.56);
+  final y = h * 0.56;
+  final x1 = w * 0.32, x2 = w * 0.68, xm = w * 0.50;
+  final half = x2 - xm;
+  final yV = h * 0.84;
+
+  // Заливка интервала (x1; x2) ниже оси
+  final negFill = Path()..moveTo(x1, y);
+  for (int i = 0; i <= 30; i++) {
+    final x = x1 + (x2 - x1) * (i / 30);
+    final norm = (x - xm) / half;
+    final py = yV - (yV - y) * norm * norm;
+    negFill.lineTo(x, py);
+  }
+  negFill.close();
+  canvas.drawPath(negFill, t.auxFill);
+
+  // Парабола y = a(x - x1)(x - x2), a > 0
+  final p = Path();
+  final leftX = xm - half * 1.42;
+  final rightX = xm + half * 1.42;
+  for (int i = 0; i <= 50; i++) {
+    final x = leftX + (rightX - leftX) * (i / 50);
+    final norm = (x - xm) / half;
+    final py = yV - (yV - y) * norm * norm;
+    if (i == 0) {
+      p.moveTo(x, py);
+    } else {
+      p.lineTo(x, py);
+    }
+  }
+  canvas.drawPath(p, t.stroke);
+
+  drawPointDot(canvas, Offset(x1, y), t.accent, t);
+  drawPointDot(canvas, Offset(x2, y), t.accent, t);
+  drawPillLabel(canvas, 'x₁', Offset(x1 - 16, y + 16), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'x₂', Offset(x2 + 16, y + 16), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, '+', Offset(w * 0.17, y - 20), t, color: t.secondary, fontSize: 11);
+  drawPillLabel(canvas, '−', Offset(xm, h * 0.68), t, color: t.accent, fontSize: 11);
+  drawPillLabel(canvas, '+', Offset(w * 0.83, y - 20), t, color: t.secondary, fontSize: 11);
+  drawPillLabel(canvas, 'Парабола и метод интервалов (a > 0)', Offset(w * 0.50, h * 0.13), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawAlg9Progression(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final xs = [w * 0.14, w * 0.38, w * 0.62, w * 0.86];
+
+  // Верхний ряд: арифметическая прогрессия (+d)
+  final y1 = h * 0.35;
+  drawPlainText(canvas, 'Арифметическая (+d):  aₙ = a₁ + d(n − 1)', Offset(w * 0.50, h * 0.11), t, color: t.primary, fontSize: 10.5);
+  for (int i = 0; i < 4; i++) {
+    drawPillLabel(canvas, 'a${i + 1}', Offset(xs[i], y1), t, color: t.primary, fontSize: 11);
+    if (i < 3) {
+      drawArrow(canvas, Offset(xs[i] + 18, y1), Offset(xs[i + 1] - 18, y1), t.stroke, headLength: 6);
+      drawPlainText(canvas, '+d', Offset((xs[i] + xs[i + 1]) / 2, y1 - 14), t, color: t.secondary, fontSize: 10);
+    }
+  }
+
+  // Разделитель
+  drawDashedLine(canvas, Offset(w * 0.08, h * 0.52), Offset(w * 0.92, h * 0.52), t.mutedStroke);
+
+  // Нижний ряд: геометрическая прогрессия (×q)
+  final y2 = h * 0.84;
+  drawPlainText(canvas, 'Геометрическая (×q):  bₙ = b₁ · qⁿ⁻¹', Offset(w * 0.50, h * 0.61), t, color: t.accent, fontSize: 10.5);
+  for (int i = 0; i < 4; i++) {
+    drawPillLabel(canvas, 'b${i + 1}', Offset(xs[i], y2), t, color: t.accent, fontSize: 11);
+    if (i < 3) {
+      drawArrow(canvas, Offset(xs[i] + 18, y2), Offset(xs[i + 1] - 18, y2), t.auxStroke, headLength: 6);
+      drawPlainText(canvas, '×q', Offset((xs[i] + xs[i + 1]) / 2, y2 - 14), t, color: t.accent, fontSize: 10);
+    }
+  }
+}
+
+void _drawProb7Charts(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+
+  // Левая половина: столбиковая диаграмма
+  drawPlainText(canvas, 'Столбиковая', Offset(w * 0.27, h * 0.11), t, color: t.primary, fontSize: 10.5);
+  final axL = w * 0.10, axR = w * 0.46, axB = h * 0.80, axT = h * 0.21;
+  final axisPaint = Paint()
+    ..color = t.text.withValues(alpha: 0.6)
+    ..strokeWidth = 1.5
+    ..strokeCap = StrokeCap.round;
+  drawArrow(canvas, Offset(axL, axB), Offset(axL, axT), axisPaint, headLength: 6);
+  canvas.drawLine(Offset(axL, axB), Offset(axR, axB), axisPaint);
+  drawPlainText(canvas, '0', Offset(axL - 9, axB), t, fontSize: 9.5);
+
+  final barColors = [t.primary, t.secondary, t.accent, t.primary];
+  final barFracs = [0.40, 0.25, 0.20, 0.15];
+  final barLabels = ['A', 'B', 'C', 'D'];
+  final barW = w * 0.055;
+  final maxBarH = (axB - axT) * 1.15;
+  for (int i = 0; i < 4; i++) {
+    final bx = axL + w * 0.03 + i * (barW + w * 0.024);
+    final bh = (barFracs[i] / 0.45) * maxBarH;
+    final rect = RRect.fromRectAndCorners(
+      Rect.fromLTWH(bx, axB - bh, barW, bh),
+      topLeft: const Radius.circular(4),
+      topRight: const Radius.circular(4),
+    );
+    canvas.drawRRect(rect, Paint()..color = barColors[i].withValues(alpha: t.isDark ? 0.28 : 0.20));
+    canvas.drawRRect(
+      rect,
+      Paint()
+        ..color = barColors[i]
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6,
+    );
+    drawPlainText(canvas, barLabels[i], Offset(bx + barW / 2, axB + 11), t, fontSize: 9.5);
+  }
+
+  // Разделитель
+  drawDashedLine(canvas, Offset(w * 0.51, h * 0.14), Offset(w * 0.51, h * 0.88), t.mutedStroke);
+
+  // Правая половина: круговая диаграмма
+  drawPlainText(canvas, 'Круговая (360°)', Offset(w * 0.74, h * 0.11), t, color: t.accent, fontSize: 10.5);
+  final center = Offset(w * 0.74, h * 0.54);
+  final r = math.min(w * 0.16, h * 0.30);
+  final oval = Rect.fromCircle(center: center, radius: r);
+  final pctTexts = ['40%', '25%', '20%', '15%'];
+  final sectorColors = [t.primary, t.secondary, t.accent, t.text];
+  double startAngle = -math.pi / 2;
+  for (int i = 0; i < 4; i++) {
+    final sweep = barFracs[i] * 2 * math.pi;
+    final fillAlpha = i == 3 ? 0.14 : (t.isDark ? 0.26 : 0.18);
+    canvas.drawArc(oval, startAngle, sweep, true, Paint()..color = sectorColors[i].withValues(alpha: fillAlpha));
+    canvas.drawArc(
+      oval,
+      startAngle,
+      sweep,
+      true,
+      Paint()
+        ..color = i == 3 ? t.text.withValues(alpha: 0.5) : sectorColors[i]
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6,
+    );
+    final mid = startAngle + sweep / 2;
+    final lp = Offset(center.dx + r * 0.62 * math.cos(mid), center.dy + r * 0.62 * math.sin(mid));
+    drawPlainText(canvas, pctTexts[i], lp, t, color: i == 3 ? t.text : sectorColors[i], fontSize: 9.2);
+    startAngle += sweep;
+  }
+}
+
+void _drawProb7GraphDegree(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final vA = Offset(w * 0.16, h * 0.28);
+  final vB = Offset(w * 0.44, h * 0.24);
+  final vC = Offset(w * 0.44, h * 0.76);
+  final vD = Offset(w * 0.16, h * 0.72);
+
+  // Рёбра AB, BC, CD, DA и диагональ AC
+  for (final e in [(vA, vB), (vB, vC), (vC, vD), (vD, vA)]) {
+    canvas.drawLine(e.$1, e.$2, t.stroke);
+  }
+  canvas.drawLine(vA, vC, t.auxStroke);
+
+  final verts = [
+    (vA, 'A', '3', t.accent, Offset(-22, -10)),
+    (vB, 'B', '2', t.secondary, Offset(22, -10)),
+    (vC, 'C', '3', t.accent, Offset(22, 10)),
+    (vD, 'D', '2', t.secondary, Offset(-22, 10)),
+  ];
+  for (final v in verts) {
+    canvas.drawCircle(v.$1, 12, Paint()..color = t.isDark ? const Color(0xFF131B2E) : Colors.white);
+    canvas.drawCircle(v.$1, 12, Paint()..color = v.$4..style = PaintingStyle.stroke..strokeWidth = 2.0);
+    drawPlainText(canvas, v.$2, v.$1, t, color: v.$4, fontSize: 11);
+    drawPillLabel(canvas, 'deg=${v.$3}', v.$1 + v.$5, t, color: v.$4, fontSize: 9.2);
+  }
+
+  drawPillLabel(canvas, 'Степени вершин:\n3 + 2 + 3 + 2 = 10', Offset(w * 0.76, h * 0.34), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, '∑ deg(v) = 2E ⇒ E = 5', Offset(w * 0.76, h * 0.68), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawProb9ProbTree(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final root = Offset(w * 0.10, h * 0.50);
+  final a1 = Offset(w * 0.36, h * 0.26);
+  final na1 = Offset(w * 0.36, h * 0.74);
+  final ab = Offset(w * 0.62, h * 0.14);
+  final anb = Offset(w * 0.62, h * 0.38);
+  final nab = Offset(w * 0.62, h * 0.62);
+  final nanb = Offset(w * 0.62, h * 0.86);
+
+  for (final e in [(root, a1), (a1, ab), (a1, anb)]) {
+    canvas.drawLine(e.$1, e.$2, t.stroke);
+  }
+  for (final e in [(root, na1), (na1, nab), (na1, nanb)]) {
+    canvas.drawLine(e.$1, e.$2, t.secondaryStroke);
+  }
+
+  drawPlainText(canvas, 'p₁', Offset((root.dx + a1.dx) / 2 - 4, (root.dy + a1.dy) / 2 - 11), t, color: t.primary, fontSize: 10);
+  drawPlainText(canvas, '1−p₁', Offset((root.dx + na1.dx) / 2 - 8, (root.dy + na1.dy) / 2 + 11), t, color: t.secondary, fontSize: 9.5);
+  drawPlainText(canvas, 'p₂', Offset((a1.dx + ab.dx) / 2, (a1.dy + ab.dy) / 2 - 10), t, color: t.primary, fontSize: 9.5);
+  drawPlainText(canvas, 'q₂', Offset((a1.dx + anb.dx) / 2, (a1.dy + anb.dy) / 2 + 10), t, color: t.primary, fontSize: 9.5);
+  drawPlainText(canvas, 'p₂′', Offset((na1.dx + nab.dx) / 2, (na1.dy + nab.dy) / 2 - 10), t, color: t.secondary, fontSize: 9.5);
+  drawPlainText(canvas, 'q₂′', Offset((na1.dx + nanb.dx) / 2, (na1.dy + nanb.dy) / 2 + 10), t, color: t.secondary, fontSize: 9.5);
+
+  drawPillLabel(canvas, 'Старт', root, t, color: t.primary, fontSize: 9.5);
+  drawPillLabel(canvas, 'A', a1, t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'Ā', na1, t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, 'AB', ab, t, color: t.accent, fontSize: 9.5);
+  drawPillLabel(canvas, 'AB̄', anb, t, color: t.primary, fontSize: 9.5);
+  drawPillLabel(canvas, 'ĀB', nab, t, color: t.secondary, fontSize: 9.5);
+  drawPillLabel(canvas, 'ĀB̄', nanb, t, color: t.secondary, fontSize: 9.5);
+
+  drawPillLabel(canvas, 'P(путь) =\np₁ · p₂', Offset(w * 0.85, h * 0.32), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'Сумма из\nузла = 1', Offset(w * 0.85, h * 0.70), t, color: t.primary, fontSize: 9.8);
+}
+
+void _drawProb9GeomProb(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+
+  // Левая часть: отрезок
+  drawPlainText(canvas, 'На отрезке', Offset(w * 0.25, h * 0.13), t, color: t.primary, fontSize: 10.5);
+  final segY = h * 0.46;
+  final sL = w * 0.07, sR = w * 0.43;
+  final aL = w * 0.17, aR = w * 0.33;
+  canvas.drawLine(Offset(sL, segY), Offset(sR, segY), Paint()..color = t.text.withValues(alpha: 0.35)..strokeWidth = 5..strokeCap = StrokeCap.round);
+  canvas.drawLine(Offset(aL, segY), Offset(aR, segY), Paint()..color = t.accent..strokeWidth = 7..strokeCap = StrokeCap.round);
+  drawPointDot(canvas, Offset(sL, segY), t.primary, t, r: 3.8);
+  drawPointDot(canvas, Offset(sR, segY), t.primary, t, r: 3.8);
+  drawPointDot(canvas, Offset(aL, segY), t.accent, t, r: 4.2);
+  drawPointDot(canvas, Offset(aR, segY), t.accent, t, r: 4.2);
+  drawPlainText(canvas, 'l(A)', Offset((aL + aR) / 2, segY - 15), t, color: t.accent, fontSize: 10.5);
+  drawPlainText(canvas, 'l(Ω)', Offset((sL + sR) / 2, segY + 16), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, 'P = l(A) / l(Ω)', Offset(w * 0.25, h * 0.80), t, color: t.primary, fontSize: 10.5);
+
+  // Разделитель
+  drawDashedLine(canvas, Offset(w * 0.50, h * 0.14), Offset(w * 0.50, h * 0.88), t.mutedStroke);
+
+  // Правая часть: площадь / мишень
+  drawPlainText(canvas, 'На плоскости', Offset(w * 0.75, h * 0.13), t, color: t.accent, fontSize: 10.5);
+  final sqCenter = Offset(w * 0.75, h * 0.46);
+  final side = math.min(w * 0.22, h * 0.42);
+  final sqRect = Rect.fromCenter(center: sqCenter, width: side, height: side);
+  canvas.drawRect(sqRect, t.fill);
+  canvas.drawRect(sqRect, t.stroke);
+  canvas.drawCircle(sqCenter, side * 0.48, t.auxFill);
+  canvas.drawCircle(sqCenter, side * 0.48, t.auxStroke);
+  drawPlainText(canvas, 'A', sqCenter, t, color: t.accent, fontSize: 11);
+  drawPlainText(canvas, 'Ω', Offset(sqRect.left - 10, sqRect.top + 8), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, 'P = S(A) / S(Ω)', Offset(w * 0.75, h * 0.80), t, color: t.accent, fontSize: 10.5);
 }

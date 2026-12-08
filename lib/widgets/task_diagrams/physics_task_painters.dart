@@ -1,9 +1,39 @@
 import 'package:flutter/material.dart';
 import 'task_paint_helpers.dart';
 
-/// Отрисовывает схемы, графики и физические модели к задачам 8 класса.
+/// Отрисовывает схемы, графики и физические модели к темам и задачам 7–9 классов.
 bool paintPhysicsTaskDiagram(Canvas canvas, Size size, String type, TaskPaintTheme t) {
   switch (type) {
+    case 'phys7_forces':
+      _drawForcesAlongLine(canvas, size, t);
+      return true;
+    case 'phys7_hydrostatic':
+      _drawHydrostaticAndVessels(canvas, size, t);
+      return true;
+    case 'phys7_archimedes':
+      _drawArchimedesAndFloating(canvas, size, t);
+      return true;
+    case 'phys7_lever':
+      _drawLeverAndMoments(canvas, size, t);
+      return true;
+    case 'phys7_pulley':
+      _drawFixedAndMovablePulley(canvas, size, t);
+      return true;
+    case 'phys9_kinematics_graph':
+      _drawKinematicsVelocityGraph(canvas, size, t);
+      return true;
+    case 'phys9_circular_motion':
+      _drawCircularMotion(canvas, size, t);
+      return true;
+    case 'phys9_momentum':
+      _drawMomentumCollision(canvas, size, t);
+      return true;
+    case 'phys9_pendulum':
+      _drawPendulums(canvas, size, t);
+      return true;
+    case 'phys9_nuclear_decay':
+      _drawNuclearDecay(canvas, size, t);
+      return true;
     case 'phys_task_kelvin':
       _drawKelvinScale(canvas, size, t);
       return true;
@@ -482,4 +512,422 @@ void _drawLenzRing(Canvas canvas, Size size, TaskPaintTheme t) {
   canvas.drawOval(Rect.fromCenter(center: ringCenter, width: 22, height: 48), t.stroke..strokeWidth = 3.0);
   drawArrow(canvas, Offset(ringCenter.dx + 18, ringCenter.dy), Offset(ringCenter.dx + 44, ringCenter.dy), t.secondaryStroke, headLength: 7);
   drawPillLabel(canvas, 'Отталкивается!', Offset(w * 0.76, h * 0.86), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawForcesAlongLine(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
+
+  // Left: same direction
+  drawPlainText(canvas, 'В одну сторону', Offset(w * 0.25, h * 0.12), t, fontSize: 10.5);
+  final blockL = Rect.fromCenter(center: Offset(w * 0.14, h * 0.46), width: 26, height: 22);
+  canvas.drawRect(blockL, t.fill);
+  canvas.drawRect(blockL, t.stroke);
+  drawArrow(canvas, Offset(blockL.right, h * 0.41), Offset(w * 0.44, h * 0.41), t.stroke, headLength: 7);
+  drawArrow(canvas, Offset(blockL.right, h * 0.52), Offset(w * 0.37, h * 0.52), t.auxStroke, headLength: 7);
+  drawPillLabel(canvas, 'F₁', Offset(w * 0.31, h * 0.27), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'F₂', Offset(w * 0.28, h * 0.66), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'R = F₁ + F₂', Offset(w * 0.25, h * 0.86), t, color: t.secondary, fontSize: 10.5);
+
+  // Right: opposite directions
+  drawPlainText(canvas, 'В разные стороны', Offset(w * 0.75, h * 0.12), t, fontSize: 10.5);
+  final blockR = Rect.fromCenter(center: Offset(w * 0.73, h * 0.46), width: 26, height: 22);
+  canvas.drawRect(blockR, t.fill);
+  canvas.drawRect(blockR, t.stroke);
+  drawArrow(canvas, Offset(blockR.right, h * 0.46), Offset(w * 0.95, h * 0.46), t.stroke, headLength: 7);
+  drawArrow(canvas, Offset(blockR.left, h * 0.46), Offset(w * 0.55, h * 0.46), t.auxStroke, headLength: 7);
+  drawPillLabel(canvas, 'F₁', Offset(w * 0.87, h * 0.29), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'F₂', Offset(w * 0.61, h * 0.29), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'R = |F₁ − F₂|', Offset(w * 0.75, h * 0.86), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawHydrostaticAndVessels(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawDashedLine(canvas, Offset(w * 0.49, h * 0.08), Offset(w * 0.49, h * 0.92), t.mutedStroke);
+
+  // Left: hydrostatic column pressure
+  drawPlainText(canvas, 'Давление столба', Offset(w * 0.25, h * 0.10), t, fontSize: 10.5);
+  final l = w * 0.09, r = w * 0.31, top = h * 0.20, bot = h * 0.74, surf = h * 0.31;
+  canvas.drawRect(Rect.fromLTRB(l + 2, surf, r - 2, bot - 2), t.fill);
+  canvas.drawPath(
+    Path()..moveTo(l, top)..lineTo(l, bot)..lineTo(r, bot)..lineTo(r, top),
+    t.stroke,
+  );
+  canvas.drawLine(Offset(l, surf), Offset(r, surf), t.auxStroke);
+  drawPlainText(canvas, 'ρ', Offset((l + r) / 2, h * 0.52), t, color: t.primary, fontSize: 12);
+
+  final hx = w * 0.37;
+  canvas.drawLine(Offset(hx, surf), Offset(hx, bot), t.auxStroke);
+  canvas.drawLine(Offset(hx - 4, surf), Offset(hx + 4, surf), t.auxStroke);
+  canvas.drawLine(Offset(hx - 4, bot), Offset(hx + 4, bot), t.auxStroke);
+  drawPillLabel(canvas, 'h', Offset(hx + 14, (surf + bot) / 2), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'p = ρ · g · h', Offset(w * 0.25, h * 0.88), t, color: t.primary, fontSize: 10.5);
+
+  // Right: communicating vessels
+  drawPlainText(canvas, 'Сообщающиеся сосуды', Offset(w * 0.74, h * 0.10), t, fontSize: 10.5);
+  final uLevel = h * 0.38;
+  final uBot = h * 0.74;
+  final uInBot = h * 0.66;
+  final lx1 = w * 0.57, lx2 = w * 0.63;
+  final rx1 = w * 0.77, rx2 = w * 0.91;
+
+  // Water fill inside U-vessel
+  final water = Path()
+    ..moveTo(lx1, uLevel)
+    ..lineTo(lx1, uBot)
+    ..lineTo(rx2, uBot)
+    ..lineTo(rx2, uLevel)
+    ..lineTo(rx1, uLevel)
+    ..lineTo(rx1, uInBot)
+    ..lineTo(lx2, uInBot)
+    ..lineTo(lx2, uLevel)
+    ..close();
+  canvas.drawPath(water, t.fill);
+
+  // Vessel walls
+  canvas.drawPath(
+    Path()
+      ..moveTo(lx1, h * 0.22)
+      ..lineTo(lx1, uBot)
+      ..lineTo(rx2, uBot)
+      ..lineTo(rx2, h * 0.22),
+    t.stroke,
+  );
+  canvas.drawPath(
+    Path()
+      ..moveTo(lx2, h * 0.22)
+      ..lineTo(lx2, uInBot)
+      ..lineTo(rx1, uInBot)
+      ..lineTo(rx1, h * 0.22),
+    t.stroke,
+  );
+  drawDashedLine(canvas, Offset(w * 0.54, uLevel), Offset(w * 0.94, uLevel), t.auxStroke, dashLength: 5, gapLength: 3);
+  drawPillLabel(canvas, 'h₁ = h₂', Offset(w * 0.74, h * 0.25), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'p₁ = p₂', Offset(w * 0.74, h * 0.88), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawArchimedesAndFloating(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+
+  // Left: Archimedes force
+  final l1 = w * 0.06, r1 = w * 0.34, t1 = h * 0.20, b1 = h * 0.74, surf1 = h * 0.28;
+  canvas.drawRect(Rect.fromLTRB(l1 + 2, surf1, r1 - 2, b1 - 2), t.fill);
+  canvas.drawPath(
+    Path()..moveTo(l1, t1)..lineTo(l1, b1)..lineTo(r1, b1)..lineTo(r1, t1),
+    t.stroke,
+  );
+  final cube = Rect.fromCenter(center: Offset((l1 + r1) / 2, h * 0.52), width: 26, height: 24);
+  canvas.drawRect(cube, t.auxFill);
+  canvas.drawRect(cube, t.auxStroke);
+  drawArrow(canvas, Offset(cube.center.dx, cube.top), Offset(cube.center.dx, h * 0.20), t.secondaryStroke, headLength: 6);
+  drawArrow(canvas, Offset(cube.center.dx, cube.bottom), Offset(cube.center.dx, h * 0.72), t.auxStroke, headLength: 6);
+  drawPillLabel(canvas, 'F_А', Offset(cube.right + 14, h * 0.26), t, color: t.secondary, fontSize: 9.5);
+  drawPillLabel(canvas, 'F_т', Offset(cube.right + 14, h * 0.66), t, color: t.accent, fontSize: 9.5);
+  drawPillLabel(canvas, 'F_А = ρ_ж·g·V', Offset(w * 0.20, h * 0.88), t, color: t.primary, fontSize: 10);
+
+  // Right: 3 floating regimes
+  drawPlainText(canvas, 'Условия плавания тел', Offset(w * 0.68, h * 0.10), t, fontSize: 10.5);
+  final l2 = w * 0.42, r2 = w * 0.95, t2 = h * 0.20, b2 = h * 0.74, surf2 = h * 0.34;
+  canvas.drawRect(Rect.fromLTRB(l2 + 2, surf2, r2 - 2, b2 - 2), t.fill);
+  canvas.drawPath(
+    Path()..moveTo(l2, t2)..lineTo(l2, b2)..lineTo(r2, b2)..lineTo(r2, t2),
+    t.stroke,
+  );
+  canvas.drawLine(Offset(l2, surf2), Offset(r2, surf2), t.mutedStroke);
+
+  // 1) Floating up
+  final c1 = Rect.fromCenter(center: Offset(w * 0.51, surf2), width: 18, height: 18);
+  canvas.drawRect(c1, t.secondaryFill);
+  canvas.drawRect(c1, t.secondaryStroke);
+  drawPlainText(canvas, 'ρ_т<ρ_ж', Offset(w * 0.51, h * 0.22), t, color: t.secondary, fontSize: 9.5);
+
+  // 2) Suspended
+  final c2 = Rect.fromCenter(center: Offset(w * 0.69, h * 0.53), width: 18, height: 18);
+  canvas.drawRect(c2, t.fill);
+  canvas.drawRect(c2, t.stroke);
+  drawPlainText(canvas, 'ρ_т=ρ_ж', Offset(w * 0.69, h * 0.40), t, color: t.primary, fontSize: 9.5);
+
+  // 3) Sunk
+  final c3 = Rect.fromCenter(center: Offset(w * 0.86, b2 - 11), width: 18, height: 18);
+  canvas.drawRect(c3, t.auxFill);
+  canvas.drawRect(c3, t.auxStroke);
+  drawPlainText(canvas, 'ρ_т>ρ_ж', Offset(w * 0.86, h * 0.53), t, color: t.accent, fontSize: 9.5);
+
+  drawPillLabel(canvas, 'всплывает • плавает • тонет', Offset(w * 0.68, h * 0.88), t, color: t.secondary, fontSize: 10);
+}
+
+void _drawLeverAndMoments(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final px = w * 0.36, py = h * 0.46;
+  final xL = w * 0.14, xR = w * 0.86;
+
+  // Fulcrum triangle
+  final tri = Path()
+    ..moveTo(px, py)
+    ..lineTo(px - 14, h * 0.68)
+    ..lineTo(px + 14, h * 0.68)
+    ..close();
+  canvas.drawPath(tri, t.secondaryFill);
+  canvas.drawPath(tri, t.secondaryStroke);
+
+  // Lever beam
+  canvas.drawLine(Offset(xL, py), Offset(xR, py), t.stroke..strokeWidth = 3.2);
+  drawPointDot(canvas, Offset(px, py), t.secondary, t);
+
+  // Forces
+  drawArrow(canvas, Offset(xL, py), Offset(xL, h * 0.77), t.auxStroke, headLength: 7);
+  drawPillLabel(canvas, 'F₁', Offset(xL, h * 0.88), t, color: t.accent, fontSize: 10.5);
+
+  drawArrow(canvas, Offset(xR, py), Offset(xR, h * 0.72), t.stroke, headLength: 7);
+  drawPillLabel(canvas, 'F₂', Offset(xR, h * 0.85), t, color: t.primary, fontSize: 10.5);
+
+  // Lever arms l1, l2 above beam
+  final yArm = h * 0.28;
+  drawDashedLine(canvas, Offset(xL, yArm), Offset(xL, py), t.mutedStroke, dashLength: 4, gapLength: 3);
+  drawDashedLine(canvas, Offset(px, yArm), Offset(px, py), t.mutedStroke, dashLength: 4, gapLength: 3);
+  drawDashedLine(canvas, Offset(xR, yArm), Offset(xR, py), t.mutedStroke, dashLength: 4, gapLength: 3);
+  canvas.drawLine(Offset(xL, yArm), Offset(px - 3, yArm), t.auxStroke);
+  canvas.drawLine(Offset(px + 3, yArm), Offset(xR, yArm), t.stroke);
+  drawPillLabel(canvas, 'l₁', Offset((xL + px) / 2, h * 0.16), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'l₂', Offset((px + xR) / 2, h * 0.16), t, color: t.primary, fontSize: 10);
+
+  drawPillLabel(canvas, 'F₁ · l₁ = F₂ · l₂', Offset(w * 0.56, h * 0.86), t, color: t.secondary, fontSize: 11);
+}
+
+void _drawFixedAndMovablePulley(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
+
+  // Left: Fixed pulley
+  final cx1 = w * 0.24;
+  final cy1 = h * 0.35;
+  const r = 17.0;
+  drawPlainText(canvas, 'Неподвижный блок', Offset(cx1, h * 0.09), t, fontSize: 10.5);
+  canvas.drawLine(Offset(cx1 - 28, h * 0.17), Offset(cx1 + 28, h * 0.17), t.mutedStroke..strokeWidth = 2.4);
+  canvas.drawLine(Offset(cx1, h * 0.17), Offset(cx1, cy1), t.mutedStroke..strokeWidth = 2.0);
+  canvas.drawCircle(Offset(cx1, cy1), r, t.fill);
+  canvas.drawCircle(Offset(cx1, cy1), r, t.stroke);
+  drawPointDot(canvas, Offset(cx1, cy1), t.primary, t, r: 3.2);
+
+  // Rope & load P on left, force F down on right
+  canvas.drawLine(Offset(cx1 - r, cy1), Offset(cx1 - r, h * 0.58), t.stroke);
+  final load1 = Rect.fromCenter(center: Offset(cx1 - r, h * 0.65), width: 22, height: 18);
+  canvas.drawRect(load1, t.fill);
+  canvas.drawRect(load1, t.stroke);
+  drawPlainText(canvas, 'P', load1.center, t, color: t.primary, fontSize: 10);
+
+  drawArrow(canvas, Offset(cx1 + r, cy1), Offset(cx1 + r, h * 0.69), t.auxStroke, headLength: 7);
+  drawPillLabel(canvas, 'F = P', Offset(cx1 + r + 24, h * 0.54), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'Выигрыша нет', Offset(cx1, h * 0.88), t, color: t.secondary, fontSize: 10);
+
+  // Right: Movable pulley
+  final cx2 = w * 0.72;
+  final cy2 = h * 0.47;
+  drawPlainText(canvas, 'Подвижный блок', Offset(cx2, h * 0.09), t, fontSize: 10.5);
+  canvas.drawLine(Offset(cx2 - 28, h * 0.17), Offset(cx2 + 28, h * 0.17), t.mutedStroke..strokeWidth = 2.4);
+  canvas.drawCircle(Offset(cx2, cy2), r, t.auxFill);
+  canvas.drawCircle(Offset(cx2, cy2), r, t.auxStroke);
+  drawPointDot(canvas, Offset(cx2, cy2), t.accent, t, r: 3.2);
+
+  // Rope anchored left, pulled up right
+  canvas.drawLine(Offset(cx2 - r, h * 0.17), Offset(cx2 - r, cy2), t.stroke);
+  drawArrow(canvas, Offset(cx2 + r, cy2), Offset(cx2 + r, h * 0.21), t.auxStroke, headLength: 7);
+  canvas.drawLine(Offset(cx2, cy2), Offset(cx2, h * 0.61), t.mutedStroke..strokeWidth = 1.8);
+  final load2 = Rect.fromCenter(center: Offset(cx2, h * 0.67), width: 22, height: 18);
+  canvas.drawRect(load2, t.fill);
+  canvas.drawRect(load2, t.stroke);
+  drawPlainText(canvas, 'P', load2.center, t, color: t.primary, fontSize: 10);
+
+  drawPillLabel(canvas, 'F = P/2', Offset(cx2 + r + 26, h * 0.34), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'Выигрыш 2×', Offset(cx2, h * 0.88), t, color: t.secondary, fontSize: 10);
+}
+
+void _drawKinematicsVelocityGraph(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final ox = w * 0.16, oy = h * 0.80;
+  drawArrow(canvas, Offset(ox, h * 0.88), Offset(ox, h * 0.12), t.mutedStroke, headLength: 7);
+  drawArrow(canvas, Offset(w * 0.10, oy), Offset(w * 0.92, oy), t.mutedStroke, headLength: 7);
+  drawPlainText(canvas, 'v_x', Offset(ox - 16, h * 0.14), t, fontSize: 11);
+  drawPlainText(canvas, 't', Offset(w * 0.94, oy), t, fontSize: 11);
+  drawPlainText(canvas, '0', Offset(ox - 10, oy + 10), t, fontSize: 10);
+
+  final p0 = Offset(ox, h * 0.56);
+  final p1 = Offset(w * 0.56, h * 0.22);
+
+  // Shaded area under v_x(t)
+  final trap = Path()
+    ..moveTo(ox, oy)
+    ..lineTo(p0.dx, p0.dy)
+    ..lineTo(p1.dx, p1.dy)
+    ..lineTo(p1.dx, oy)
+    ..close();
+  canvas.drawPath(trap, t.fill);
+
+  drawDashedLine(canvas, p1, Offset(p1.dx, oy), t.mutedStroke, dashLength: 4, gapLength: 3);
+  drawDashedLine(canvas, p1, Offset(ox, p1.dy), t.mutedStroke, dashLength: 4, gapLength: 3);
+
+  canvas.drawLine(p0, p1, t.stroke..strokeWidth = 2.8);
+  drawPointDot(canvas, p0, t.primary, t);
+  drawPointDot(canvas, p1, t.accent, t);
+
+  drawPlainText(canvas, 'v₀x', Offset(ox - 17, p0.dy), t, color: t.primary, fontSize: 10.5);
+  drawPlainText(canvas, 'v_x', Offset(ox - 16, p1.dy), t, color: t.accent, fontSize: 10.5);
+  drawPlainText(canvas, 't₁', Offset(p1.dx, oy + 11), t, color: t.primary, fontSize: 10.5);
+
+  drawPillLabel(canvas, 's_x = S_трап', Offset(w * 0.36, h * 0.62), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, 'v_x = v₀x + a_x·t', Offset(w * 0.77, h * 0.26), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 's_x = v₀x·t + a_x·t²/2', Offset(w * 0.77, h * 0.56), t, color: t.primary, fontSize: 10);
+}
+
+void _drawCircularMotion(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final c = Offset(w * 0.28, h * 0.54);
+  final r = h * 0.34;
+
+  canvas.drawCircle(c, r, t.stroke);
+  drawPointDot(canvas, c, t.primary, t, r: 3.4);
+  drawPlainText(canvas, 'O', Offset(c.dx - 11, c.dy + 9), t, fontSize: 10.5);
+
+  // Radius R to bottom-left
+  final rEnd = Offset(c.dx - r * 0.707, c.dy + r * 0.707);
+  drawDashedLine(canvas, c, rEnd, t.mutedStroke, dashLength: 4, gapLength: 3);
+  drawPlainText(canvas, 'R', Offset(c.dx - r * 0.45, c.dy + r * 0.25), t, color: t.primary, fontSize: 10.5);
+
+  // Point M at top of circle
+  final m = Offset(c.dx, c.dy - r);
+  drawArrow(canvas, m, Offset(m.dx + r * 1.15, m.dy), t.auxStroke, headLength: 7);
+  drawArrow(canvas, m, Offset(m.dx, m.dy + r * 0.68), t.secondaryStroke, headLength: 7);
+  drawRightAngleMarker(canvas, m, const Offset(1, 0), const Offset(0, 1), t.mutedStroke, size: 8);
+  drawPointDot(canvas, m, t.accent, t, r: 4.5);
+
+  drawPillLabel(canvas, 'v⃗', Offset(m.dx + r * 0.85, m.dy - 14), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'a⃗_ц', Offset(m.dx - 19, m.dy + r * 0.42), t, color: t.secondary, fontSize: 10);
+
+  drawPillLabel(canvas, 'v⃗ ⊥ a⃗_ц (по касательной)', Offset(w * 0.74, h * 0.22), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'a_ц = v² / R = ω²R', Offset(w * 0.74, h * 0.50), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, 'T = 2πR / v = 1 / ν', Offset(w * 0.74, h * 0.78), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawMomentumCollision(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+
+  // Before collision
+  final y1 = h * 0.23;
+  drawPlainText(canvas, 'До:', Offset(w * 0.08, y1), t, fontSize: 10.5);
+  final b1 = Offset(w * 0.25, y1);
+  final b2 = Offset(w * 0.77, y1);
+  canvas.drawCircle(b1, 14, t.fill);
+  canvas.drawCircle(b1, 14, t.stroke);
+  drawPlainText(canvas, 'm₁', b1, t, color: t.primary, fontSize: 10);
+  drawArrow(canvas, Offset(b1.dx + 16, y1), Offset(w * 0.44, y1), t.stroke, headLength: 6);
+  drawPlainText(canvas, 'v₁', Offset(w * 0.39, y1 - 12), t, color: t.primary, fontSize: 10);
+
+  canvas.drawCircle(b2, 14, t.auxFill);
+  canvas.drawCircle(b2, 14, t.auxStroke);
+  drawPlainText(canvas, 'm₂', b2, t, color: t.accent, fontSize: 10);
+  drawArrow(canvas, Offset(b2.dx - 16, y1), Offset(w * 0.58, y1), t.auxStroke, headLength: 6);
+  drawPlainText(canvas, 'v₂', Offset(w * 0.63, y1 - 12), t, color: t.accent, fontSize: 10);
+
+  drawDashedLine(canvas, Offset(w * 0.06, h * 0.42), Offset(w * 0.94, h * 0.42), t.mutedStroke);
+
+  // After collision
+  final y2 = h * 0.60;
+  drawPlainText(canvas, 'После:', Offset(w * 0.10, y2), t, fontSize: 10.5);
+  final a1 = Offset(w * 0.40, y2);
+  final a2 = Offset(w * 0.62, y2);
+  canvas.drawCircle(a1, 14, t.fill);
+  canvas.drawCircle(a1, 14, t.stroke);
+  drawPlainText(canvas, 'm₁', a1, t, color: t.primary, fontSize: 10);
+  drawArrow(canvas, Offset(a1.dx - 16, y2), Offset(w * 0.22, y2), t.stroke, headLength: 6);
+  drawPlainText(canvas, 'u₁', Offset(w * 0.27, y2 - 12), t, color: t.primary, fontSize: 10);
+
+  canvas.drawCircle(a2, 14, t.auxFill);
+  canvas.drawCircle(a2, 14, t.auxStroke);
+  drawPlainText(canvas, 'm₂', a2, t, color: t.accent, fontSize: 10);
+  drawArrow(canvas, Offset(a2.dx + 16, y2), Offset(w * 0.80, y2), t.auxStroke, headLength: 6);
+  drawPlainText(canvas, 'u₂', Offset(w * 0.75, y2 - 12), t, color: t.accent, fontSize: 10);
+
+  drawPillLabel(canvas, 'm₁v⃗₁ + m₂v⃗₂ = m₁u⃗₁ + m₂u⃗₂ = const', Offset(w * 0.50, h * 0.87), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawPendulums(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
+
+  // Left: Mathematical pendulum
+  final x1 = w * 0.22;
+  drawPlainText(canvas, 'Математический', Offset(w * 0.25, h * 0.09), t, fontSize: 10.5);
+  canvas.drawLine(Offset(w * 0.12, h * 0.17), Offset(w * 0.36, h * 0.17), t.mutedStroke..strokeWidth = 2.4);
+  final pivot = Offset(x1, h * 0.17);
+  drawDashedLine(canvas, pivot, Offset(x1, h * 0.68), t.mutedStroke, dashLength: 4, gapLength: 3);
+  final bob = Offset(x1 + 32, h * 0.58);
+  canvas.drawLine(pivot, bob, t.stroke);
+  canvas.drawCircle(bob, 11, t.auxFill);
+  canvas.drawCircle(bob, 11, t.auxStroke);
+  drawPlainText(canvas, 'm', bob, t, color: t.accent, fontSize: 10);
+  drawPlainText(canvas, 'l', Offset(x1 + 24, h * 0.34), t, color: t.primary, fontSize: 11);
+  drawPillLabel(canvas, 'T = 2π · √(l / g)', Offset(w * 0.25, h * 0.87), t, color: t.primary, fontSize: 10.5);
+
+  // Right: Spring pendulum
+  final x2 = w * 0.74;
+  drawPlainText(canvas, 'Пружинный', Offset(w * 0.75, h * 0.09), t, fontSize: 10.5);
+  canvas.drawLine(Offset(x2 - 26, h * 0.17), Offset(x2 + 26, h * 0.17), t.mutedStroke..strokeWidth = 2.4);
+  final spring = Path()..moveTo(x2, h * 0.17)..lineTo(x2, h * 0.22);
+  const coils = 5;
+  final yStart = h * 0.22, yEnd = h * 0.46;
+  final dy = (yEnd - yStart) / (coils * 2);
+  for (int i = 0; i < coils * 2; i++) {
+    final sx = i.isEven ? x2 - 9 : x2 + 9;
+    spring.lineTo(sx, yStart + (i + 1) * dy);
+  }
+  spring.lineTo(x2, h * 0.50);
+  canvas.drawPath(spring, t.stroke);
+  drawPlainText(canvas, 'k', Offset(x2 + 19, h * 0.34), t, color: t.primary, fontSize: 11);
+
+  final mass = Rect.fromCenter(center: Offset(x2, h * 0.58), width: 32, height: 22);
+  canvas.drawRect(mass, t.secondaryFill);
+  canvas.drawRect(mass, t.secondaryStroke);
+  drawPlainText(canvas, 'm', mass.center, t, color: t.secondary, fontSize: 10.5);
+  drawArrow(canvas, Offset(x2 - 26, h * 0.54), Offset(x2 - 26, h * 0.42), t.mutedStroke, headLength: 5);
+  drawArrow(canvas, Offset(x2 - 26, h * 0.62), Offset(x2 - 26, h * 0.74), t.mutedStroke, headLength: 5);
+  drawPillLabel(canvas, 'T = 2π · √(m / k)', Offset(w * 0.75, h * 0.87), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawNuclide(Canvas canvas, Offset center, String topA, String botZ, String sym, Color color, TaskPaintTheme t) {
+  final box = RRect.fromRectAndRadius(Rect.fromCenter(center: center, width: 52, height: 32), const Radius.circular(8));
+  canvas.drawRRect(box, Paint()..color = color.withValues(alpha: t.isDark ? 0.16 : 0.09));
+  canvas.drawRRect(
+    box,
+    Paint()
+      ..color = color.withValues(alpha: 0.55)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2,
+  );
+  drawPlainText(canvas, topA, Offset(center.dx - 11, center.dy - 7), t, color: color, fontSize: 8.5);
+  drawPlainText(canvas, botZ, Offset(center.dx - 11, center.dy + 7), t, color: color, fontSize: 8.5);
+  drawPlainText(canvas, sym, Offset(center.dx + 9, center.dy), t, color: color, fontSize: 13, fontWeight: FontWeight.w800);
+}
+
+void _drawNuclearDecay(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+
+  // Alpha decay row
+  final y1 = h * 0.24;
+  drawPillLabel(canvas, 'α-распад', Offset(w * 0.13, y1), t, color: t.accent, fontSize: 10);
+  _drawNuclide(canvas, Offset(w * 0.34, y1), 'A', 'Z', 'X', t.primary, t);
+  drawArrow(canvas, Offset(w * 0.43, y1), Offset(w * 0.51, y1), t.stroke, headLength: 6);
+  _drawNuclide(canvas, Offset(w * 0.62, y1), 'A−4', 'Z−2', 'Y', t.secondary, t);
+  drawPlainText(canvas, '+', Offset(w * 0.74, y1), t, fontSize: 12);
+  _drawNuclide(canvas, Offset(w * 0.86, y1), '4', '2', 'He', t.accent, t);
+
+  // Beta decay row
+  final y2 = h * 0.56;
+  drawPillLabel(canvas, 'β-распад', Offset(w * 0.13, y2), t, color: t.primary, fontSize: 10);
+  _drawNuclide(canvas, Offset(w * 0.34, y2), 'A', 'Z', 'X', t.primary, t);
+  drawArrow(canvas, Offset(w * 0.43, y2), Offset(w * 0.51, y2), t.stroke, headLength: 6);
+  _drawNuclide(canvas, Offset(w * 0.62, y2), 'A', 'Z+1', 'Y', t.secondary, t);
+  drawPlainText(canvas, '+', Offset(w * 0.74, y2), t, fontSize: 12);
+  _drawNuclide(canvas, Offset(w * 0.86, y2), '0', '−1', 'e', t.accent, t);
+
+  drawPillLabel(canvas, 'Законы сохранения: сумма A и сумма Z постоянны', Offset(w * 0.50, h * 0.87), t, color: t.secondary, fontSize: 10);
 }

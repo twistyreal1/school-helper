@@ -49,6 +49,7 @@ const List<Topic> probabilityTopics9 = [
       ),
     ],
     tags: ['вероятность 9', 'графы', 'деревья', 'вершины и рёбра', 'параграф 46'],
+    figureType: 'prob9_prob_tree',
   ),
   Topic(
     id: 'prob_9_p47',
@@ -87,9 +88,12 @@ const List<Topic> probabilityTopics9 = [
           '4. Суммируем: 3 · 0,125 = 0,375.',
         ],
         answer: '0,375.',
+        diagramType: 'prob9_prob_tree',
+        diagramCaption: 'Вероятность каждого пути в дереве равна произведению вероятностей вдоль рёбер, а события — сумме подходящих ветвей',
       ),
     ],
     tags: ['вероятность 9', 'дерево вероятностей', 'случайный эксперимент', 'ветви дерева', 'параграф 47'],
+    figureType: 'prob9_prob_tree',
   ),
   Topic(
     id: 'prob_9_p48',
@@ -178,6 +182,7 @@ const List<Topic> probabilityTopics9 = [
       ),
     ],
     tags: ['вероятность 9', 'операции над событиями', 'противоположное событие', 'диаграммы эйлера', 'параграф 49'],
+    figureType: 'prob_task_venn_2357',
   ),
   Topic(
     id: 'prob_9_p50',
@@ -223,6 +228,7 @@ const List<Topic> probabilityTopics9 = [
       ),
     ],
     tags: ['вероятность 9', 'несовместные события', 'сложение вероятностей', 'совместные события', 'параграф 50'],
+    figureType: 'alg_task_venn_union',
   ),
   Topic(
     id: 'prob_9_p51',
@@ -265,9 +271,12 @@ const List<Topic> probabilityTopics9 = [
           '4. По правилу умножения: P(A ∩ B) = (4/10) · (3/9) = 12/90 = 2/15.',
         ],
         answer: '2/15 (около 0,133).',
+        diagramType: 'prob9_prob_tree',
+        diagramCaption: 'На первом шаге P(К₁) = 4/10, на втором условная вероятность P(К₂ | К₁) = 3/9; произведение по ветви даёт 2/15',
       ),
     ],
     tags: ['вероятность 9', 'условная вероятность', 'правило умножения', 'без возвращения', 'параграф 51'],
+    figureType: 'prob_task_aces_cards',
   ),
   Topic(
     id: 'prob_9_p52',
@@ -308,6 +317,7 @@ const List<Topic> probabilityTopics9 = [
       ),
     ],
     tags: ['вероятность 9', 'независимые события', 'несовместность', 'умножение вероятностей', 'параграф 52'],
+    figureType: 'prob_task_target',
   ),
   Topic(
     id: 'prob_9_p53',
@@ -344,9 +354,12 @@ const List<Topic> probabilityTopics9 = [
           '3. P(A) = 0,6 · 0,02 + 0,4 · 0,05 = 0,012 + 0,020 = 0,032.',
         ],
         answer: '0,032 (3,2%).',
+        diagramType: 'prob9_prob_tree',
+        diagramCaption: 'Дерево полной вероятности: выбор завода (гипотезы H₁ и H₂) на первом уровне и условная вероятность брака на втором',
       ),
     ],
     tags: ['вероятность 9', 'полная вероятность', 'гипотезы', 'условная вероятность', 'параграф 53'],
+    figureType: 'prob9_prob_tree',
   ),
   Topic(
     id: 'prob_9_p54',
@@ -387,6 +400,7 @@ const List<Topic> probabilityTopics9 = [
       ),
     ],
     tags: ['вероятность 9', 'комбинаторика', 'правило умножения', 'комбинации', 'параграф 54'],
+    figureType: 'prob_task_lunch_tree',
   ),
   Topic(
     id: 'prob_9_p55',
@@ -599,9 +613,12 @@ const List<Topic> probabilityTopics9 = [
           '3. По формуле геометрической вероятности: P = 4 / 12 = 1 / 3.',
         ],
         answer: '1/3 (около 0,333).',
+        diagramType: 'prob9_geom_prob',
+        diagramCaption: 'Геометрическая вероятность на отрезке: отношение длины благоприятного участка l(A) = 4 см к длине всего отрезка l(Ω) = 12 см',
       ),
     ],
     tags: ['вероятность 9', 'геометрическая вероятность', 'отрезок', 'дуга', 'время ожидания', 'параграф 59'],
+    figureType: 'prob9_geom_prob',
   ),
   Topic(
     id: 'prob_9_p60',
@@ -640,9 +657,12 @@ const List<Topic> probabilityTopics9 = [
           '4. P(A) = S(A) / S(Ω) = 78,5 / 100 = 0,785 (или π / 4).',
         ],
         answer: 'π / 4 ≈ 0,785.',
+        diagramType: 'prob9_geom_prob',
+        diagramCaption: 'Круг радиуса 5 см вписан в квадрат 10 × 10 см: вероятность попадания равна отношению площадей S(A)/S(Ω) = π/4',
       ),
     ],
     tags: ['вероятность 9', 'геометрическая вероятность', 'площадь', 'мишень', 'задача о встрече', 'параграф 60'],
+    figureType: 'prob9_geom_prob',
   ),
   Topic(
     id: 'prob_9_p61',
@@ -684,6 +704,7 @@ const List<Topic> probabilityTopics9 = [
       ),
     ],
     tags: ['вероятность 9', 'бернулли', 'формула бернулли', 'испытания бернулли', 'биномиальное распределение', 'параграф 61'],
+    figureType: 'prob9_prob_tree',
   ),
   Topic(
     id: 'prob_9_p62',
@@ -729,6 +750,7 @@ const List<Topic> probabilityTopics9 = [
       ),
     ],
     tags: ['вероятность 9', 'до первого успеха', 'геометрическое распределение', 'хотя бы один', 'параграф 62'],
+    figureType: 'prob9_prob_tree',
   ),
   Topic(
     id: 'prob_9_p63',

@@ -122,23 +122,76 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     return text.toLowerCase().contains(_searchQuery.trim().toLowerCase());
   }
 
+  static const _geometryFigureKeys = <String>{
+    'parallelogram',
+    'trapezoid',
+    'rectangle',
+    'rhombus',
+    'square',
+    'right_triangle',
+    'similar_triangles',
+    'triangle_midline',
+    'trig_triangle',
+    'circle_tangent',
+    'circle_angles',
+    'inscribed_quad',
+    'circumscribed_quad',
+    'adjacent_vertical_angles',
+    'isosceles_triangle',
+    'parallel_lines_angles',
+    'triangle_congruence',
+    'vector_addition',
+    'unit_semicircle',
+    'circle_equation',
+    'circle_sector',
+    'regular_polygon',
+  };
+
   String? _resolveFigureType(Topic topic) {
     if (topic.figureType != null) return topic.figureType;
-    if (topic.subjectId != 'geometry') return null;
 
     final text = '${topic.title} ${topic.tags.join(' ')}'.toLowerCase();
-    if (text.contains('параллелограмм')) return 'parallelogram';
-    if (text.contains('трапеци')) return 'trapezoid';
-    if (text.contains('прямоугольник')) return 'rectangle';
-    if (text.contains('ромб')) return 'rhombus';
-    if (text.contains('квадрат')) return 'square';
-    if (text.contains('пифагор') || text.contains('прямоугольн')) return 'right_triangle';
-    if (text.contains('средняя линия')) return 'triangle_midline';
-    if (text.contains('подобн') || text.contains('подоби')) return 'similar_triangles';
-    if (text.contains('синус') || text.contains('косинус') || text.contains('тангенс')) return 'trig_triangle';
-    if (text.contains('касательн')) return 'circle_tangent';
-    if (text.contains('вписанн') && text.contains('угол')) return 'circle_angles';
-    if (text.contains('вписанн') || text.contains('описанн')) return 'inscribed_quad';
+    if (topic.subjectId == 'geometry') {
+      if (text.contains('смежн') || text.contains('вертикальн')) return 'adjacent_vertical_angles';
+      if (text.contains('равнобедрен')) return 'isosceles_triangle';
+      if (text.contains('параллельн') || text.contains('секущ')) return 'parallel_lines_angles';
+      if (text.contains('признак') && text.contains('равенств')) return 'triangle_congruence';
+      if (text.contains('вектор')) return 'vector_addition';
+      if (text.contains('единичн') || (text.contains('синус') && topic.grade == 9)) return 'unit_semicircle';
+      if (text.contains('уравнение окружности')) return 'circle_equation';
+      if (text.contains('сектор') || text.contains('длины дуги') || text.contains('площадь круга')) return 'circle_sector';
+      if (text.contains('правильн') && text.contains('многоугольник')) return 'regular_polygon';
+      if (text.contains('параллелограмм')) return 'parallelogram';
+      if (text.contains('трапеци')) return 'trapezoid';
+      if (text.contains('прямоугольник')) return 'rectangle';
+      if (text.contains('ромб')) return 'rhombus';
+      if (text.contains('квадрат')) return 'square';
+      if (text.contains('пифагор') || text.contains('прямоугольн')) return 'right_triangle';
+      if (text.contains('средняя линия')) return 'triangle_midline';
+      if (text.contains('подобн') || text.contains('подоби')) return 'similar_triangles';
+      if (text.contains('синус') || text.contains('косинус') || text.contains('тангенс')) return 'trig_triangle';
+      if (text.contains('касательн')) return 'circle_tangent';
+      if (text.contains('вписанн') && text.contains('угол')) return 'circle_angles';
+      if (text.contains('вписанн') || text.contains('описанн')) return 'inscribed_quad';
+      return null;
+    }
+
+    if (topic.subjectId == 'informatics') {
+      if (text.contains('единиц') && text.contains('информац')) return 'inf_task_units_ladder';
+      if (text.contains('растр') || text.contains('компьютерная графика')) return 'inf_task_raster_vs_vector';
+      if (text.contains('мультимедиа') || text.contains('звук')) return 'inf_task_sound_sampling';
+      if (text.contains('двоичн')) return 'inf_task_dec_to_bin';
+      if (text.contains('представление чисел')) return 'inf_task_byte_code';
+      if (text.contains('таблицы истинности')) return 'inf_task_truth_table';
+      if (text.contains('логические элементы') || text.contains('вентил')) return 'inf_task_logic_gates';
+      if (text.contains('ветвящ')) return 'inf_task_branch_flow';
+      if (text.contains('циклич')) return 'inf_task_loop_flow';
+      if (text.contains('графические модели') || text.contains('граф')) return 'inf_task_graph_path';
+      if (text.contains('электронные таблицы') || text.contains('вычислений в электронных')) return 'inf_task_excel_refs';
+      if (text.contains('информационные ресурсы') || text.contains('поисков')) return 'inf_task_euler_sets';
+      if (text.contains('огэ')) return 'inf_task_fano_tree';
+    }
+
     return null;
   }
 
@@ -304,10 +357,18 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // 5.5. ВЕКТОРНЫЙ ГЕОМЕТРИЧЕСКИЙ ЧЕРТЕЖ
+                  // 5.5. ВЕКТОРНЫЙ ЧЕРТЕЖ ИЛИ СХЕМА К ТЕМЕ
                   if (figureType != null &&
                       (_selectedSection == 'all' || _selectedSection == 'formulas' || _selectedSection == 'rules')) ...[
-                    RepaintBoundary(child: GeometryDiagramWidget(figureType: figureType)),
+                    if (_geometryFigureKeys.contains(figureType))
+                      RepaintBoundary(child: GeometryDiagramWidget(figureType: figureType))
+                    else
+                      RepaintBoundary(
+                        child: TaskIllustrationWidget(
+                          diagramType: figureType,
+                          accentColor: subject.primaryColor,
+                        ),
+                      ),
                     const SizedBox(height: 14),
                   ],
 

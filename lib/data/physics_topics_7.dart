@@ -1696,6 +1696,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 31. Сложение сил вдоль одной прямой. Равнодействующая сила',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_forces',
     shortSummary: 'Равнодействующая сила — сила, производящая на тело такое же действие, как несколько одновременно приложенных сил. Сложение сил, направленных в одну сторону (R = F1 + F2) и в противоположные стороны (R = |F1 - F2|).',
     formulas: [
       FormulaItem(
@@ -1735,6 +1736,8 @@ const List<Topic> physicsTopics7 = [
           '3. Направление: в сторону большей силы F1, то есть вправо.',
         ],
         answer: '5 Н, направлена вправо',
+        diagramType: 'phys7_forces',
+        diagramCaption: 'Сложение противоположно направленных сил вдоль одной прямой: R = |F₁ − F₂|',
         dano: ProblemDano(
           given: ['F_1 = 12 Н (вправо)', 'F_2 = 7 Н (влево)'],
           find: 'R - ?',
@@ -2143,6 +2146,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 39. Давление в жидкости и газе',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_hydrostatic',
     shortSummary: 'Вследствие действия силы тяжести каждый слой жидкости своим весом давит на нижележащие слои. На одной и той же глубине давление жидкости одинаково по всем направлениям (вниз, вверх, вбок).',
     formulas: [],
     definitions: [
@@ -2168,6 +2172,8 @@ const List<Topic> physicsTopics7 = [
           '3. Показания манометра останутся абсолютно неизменными.',
         ],
         answer: 'Показания не изменятся (давление одинаково по всем направлениям)',
+        diagramType: 'phys7_hydrostatic',
+        diagramCaption: 'Гидростатическое давление на глубине h одинаково по всем направлениям: p = ρgh',
       ),
     ],
     tags: [
@@ -2184,6 +2190,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 40. Расчёт давления жидкости на дно и стенки сосуда',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_hydrostatic',
     shortSummary: 'Формула гидростатического давления: p = ρ·g·h. Давление зависит только от плотности жидкости ρ и глубины столба h, и не зависит от формы сосуда и массы жидкости. Гидростатический парадокс Паскаля.',
     formulas: [
       FormulaItem(
@@ -2219,6 +2226,8 @@ const List<Topic> physicsTopics7 = [
           '3. Это более чем в 1100 раз превышает нормальное атмосферное давление!',
         ],
         answer: '113.3 МПа (≈ 1100 атмосфер)',
+        diagramType: 'phys7_hydrostatic',
+        diagramCaption: 'Давление столба жидкости на дно сосуда: p = ρ · g · h',
         dano: ProblemDano(
           given: ['h = 11 000 м', 'ρ = 1030 кг/м³', 'g = 10 Н/кг'],
           find: 'p - ?',
@@ -2245,6 +2254,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 41. Сообщающиеся сосуды',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_hydrostatic',
     shortSummary: 'В открытых сообщающихся сосудах любой формы уровни однородной жидкости устанавливаются на одной высоте: h1 = h2. Для разнородных жидкостей высоты столбов обратно пропорциональны их плотностям: h1 / h2 = ρ2 / ρ1.',
     formulas: [
       FormulaItem(
@@ -2280,6 +2290,8 @@ const List<Topic> physicsTopics7 = [
           '2. h1 = (ρ2 · h2) / ρ1 = (1000 · 27.2 см) / 13 600 = 27 200 / 13 600 = 2 см.',
         ],
         answer: '2 см',
+        diagramType: 'phys7_hydrostatic',
+        diagramCaption: 'Равновесие жидкостей в сообщающихся сосудах: p₁ = p₂',
         dano: ProblemDano(
           given: ['ρ_1 = 13 600 кг/м³', 'ρ_2 = 1000 кг/м³', 'h_2 = 27.2 см'],
           si: ['h_2 = 0.272 м'],
@@ -2573,6 +2585,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 47. Манометры',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_hydrostatic',
     shortSummary: 'Манометры — приборы для измерения давлений, больших или меньших атмосферного. Жидкостные U-образные манометры (измеряют разность уровней Δh) и металлические трубчатые манометры (трубка Бурдона).',
     formulas: [
       FormulaItem(
@@ -2606,6 +2619,8 @@ const List<Topic> physicsTopics7 = [
           '2. Δp = ρ · g · Δh = 1000 · 10 · 0.2 = 2000 Па = 2 кПа.',
         ],
         answer: '2 кПа',
+        diagramType: 'phys7_hydrostatic',
+        diagramCaption: 'Избыточное давление по разности уровней жидкости в U-образном манометре: Δp = ρgΔh',
         dano: ProblemDano(
           given: ['Δh = 20 см', 'ρ = 1000 кг/м³', 'g = 10 Н/кг'],
           si: ['Δh = 0.2 м'],
@@ -2755,6 +2770,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 50. Действие жидкости и газа на погружённое в них тело',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_archimedes',
     shortSummary: 'На тело, погруженное в жидкость или газ, действует выталкивающая сила, направленная вертикально вверх. Причина возникновения — разность гидростатических давлений жидкости на нижнюю и верхнюю грани тела.',
     formulas: [
       FormulaItem(
@@ -2787,6 +2803,8 @@ const List<Topic> physicsTopics7 = [
           '4. Выталкивающая сила: F_выт = 30 - 20 = 10 Н.',
         ],
         answer: 'F1 = 20 Н, F2 = 30 Н, F_выт = 10 Н',
+        diagramType: 'phys7_archimedes',
+        diagramCaption: 'Выталкивающая сила направлена вверх из-за разности давлений на нижнюю и верхнюю грани',
         dano: ProblemDano(
           given: ['a = 10 см', 'h_1 = 20 см', 'ρ = 1000 кг/м³', 'g = 10 Н/кг'],
           si: ['a = 0.1 м', 'h_1 = 0.2 м'],
@@ -2816,6 +2834,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 51. Архимедова сила',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_archimedes',
     shortSummary: 'Закон Архимеда: на тело, погруженное в жидкость (или газ), действует выталкивающая сила, равная весу жидкости (или газа) в объеме этого тела. Формула F_A = ρ_ж·g·V_погр.',
     formulas: [
       FormulaItem(
@@ -2850,6 +2869,8 @@ const List<Topic> physicsTopics7 = [
           '2. F_A = 800 кг/м³ · 10 Н/кг · 0.002 м³ = 16 Н.',
         ],
         answer: '16 Н',
+        diagramType: 'phys7_archimedes',
+        diagramCaption: 'Сила Архимеда для полностью погружённого тела: F_А = ρ_ж · g · V_погр',
         dano: ProblemDano(
           given: ['V = 0.002 м³', 'ρ_ж = 800 кг/м³', 'g = 10 Н/кг'],
           find: 'F_A - ?',
@@ -2876,6 +2897,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 52. Плавание тел',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_archimedes',
     shortSummary: 'Три условия плавания тел: 1) тонет, если F_тяж > F_A (ρ_т > ρ_ж); 2) плавает внутри жидкости, если F_тяж = F_A (ρ_т = ρ_ж); 3) всплывает на поверхность, если F_тяж < F_A (ρ_т < ρ_ж).',
     formulas: [
       FormulaItem(
@@ -2912,6 +2934,8 @@ const List<Topic> physicsTopics7 = [
           '3. 60% бруска находится под водой, 40% выступает над водой.',
         ],
         answer: '0.6 (60%) объема',
+        diagramType: 'phys7_archimedes',
+        diagramCaption: 'Условия плавания тел определяются соотношением плотностей ρ_т и ρ_ж',
         dano: ProblemDano(
           given: ['ρ_т = 600 кг/м³', 'ρ_ж = 1000 кг/м³'],
           find: 'V_погр / V_т - ?',
@@ -2938,6 +2962,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 53. Плавание судов',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_archimedes',
     shortSummary: 'Стальные корабли плавают благодаря полому корпусу, заполненному воздухом: средняя плотность судна меньше плотности воды. Осадка, ватерлиния, водоизмещение, грузоподъемность.',
     formulas: [
       FormulaItem(
@@ -3010,6 +3035,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 54. Воздухоплавание',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_archimedes',
     shortSummary: 'Принцип воздухоплавания основан на законе Архимеда для газов. Аэростаты и дирижабли наполняют газами с плотностью меньше плотности воздуха: гелием, водородом или нагретым воздухом (тепловые аэростаты — монгольфьеры). Подъемная сила.',
     formulas: [
       FormulaItem(
@@ -3255,6 +3281,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 58. Рычаг. Равновесие сил на рычаге',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_lever',
     shortSummary: 'Рычаг — твердое тело, способное вращаться вокруг неподвижной опоры (оси). Плечо силы l — кратчайшее расстояние от точки опоры до линии действия силы. Правило рычага Архимеда: F1 / F2 = l2 / l1.',
     formulas: [
       FormulaItem(
@@ -3288,6 +3315,8 @@ const List<Topic> physicsTopics7 = [
           '2. F1 = F2 · (l2 / l1) = 600 Н · (10 см / 60 см) = 600 / 6 = 100 Н.',
         ],
         answer: '100 Н',
+        diagramType: 'phys7_lever',
+        diagramCaption: 'Правило равновесия рычага: F₁ / F₂ = l₂ / l₁',
         dano: ProblemDano(
           given: ['l_2 = 10 см', 'F_2 = 600 Н', 'l_1 = 60 см'],
           si: ['l_2 = 0.1 м', 'l_1 = 0.6 м'],
@@ -3316,6 +3345,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 59. Момент силы',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_lever',
     shortSummary: 'Момент силы M — физическая величина, характеризующая вращающее действие силы и равная произведению модуля силы на ее плечо: M = F·l. Единица измерения — Ньютон-метр (Н·м). Правило моментов сил.',
     formulas: [
       FormulaItem(
@@ -3355,6 +3385,8 @@ const List<Topic> physicsTopics7 = [
           '3. F = 50 Н·м / 0.25 м = 200 Н.',
         ],
         answer: '200 Н',
+        diagramType: 'phys7_lever',
+        diagramCaption: 'Момент силы M = F · l и правило моментов F₁l₁ = F₂l₂',
         dano: ProblemDano(
           given: ['l = 25 см', 'M = 50 Н·м'],
           si: ['l = 0.25 м'],
@@ -3382,6 +3414,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 60. Рычаги в технике, быту и природе',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_lever',
     shortSummary: 'Классификация рычагов: 1-го рода (точка опоры между точками приложения сил: качели, ножницы, клещи) и 2-го рода (нагрузка расположена между опорой и силой: тачка, открывалка, педаль тормоза). Рычажные механизмы в скелете человека и животных.',
     formulas: [],
     definitions: [
@@ -3410,6 +3443,8 @@ const List<Topic> physicsTopics7 = [
           '2. Выигрыш в силе: k = l1 / l2 = 120 / 40 = 3 раза.',
         ],
         answer: 'В 3 раза легче',
+        diagramType: 'phys7_lever',
+        diagramCaption: 'Выигрыш в силе рычага равен отношению плеч сил: l₁ / l₂',
         dano: ProblemDano(
           given: ['l_2 = 40 см', 'l_1 = 120 см'],
           si: ['l_2 = 0.4 м', 'l_1 = 1.2 м'],
@@ -3438,6 +3473,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 61. Применение закона равновесия рычага к блоку',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_pulley',
     shortSummary: 'Блок — колесо с желобом по окружности, вращающееся вокруг оси. Неподвижный блок не дает выигрыша в силе (F = P), но изменяет направление действия силы. Подвижный блок дает выигрыш в силе в 2 раза: F = P / 2.',
     formulas: [
       FormulaItem(
@@ -3482,6 +3518,8 @@ const List<Topic> physicsTopics7 = [
           '3. Сила натяжения каната: F = 400 Н.',
         ],
         answer: '400 Н',
+        diagramType: 'phys7_pulley',
+        diagramCaption: 'Неподвижный блок меняет направление тяги, а подвижный даёт выигрыш в силе в 2 раза',
         dano: ProblemDano(
           given: ['P = 800 Н'],
           find: 'F - ?',
@@ -3509,6 +3547,7 @@ const List<Topic> physicsTopics7 = [
     title: '§ 62. «Золотое правило» механики',
     subjectId: 'physics',
     grade: 7,
+    figureType: 'phys7_lever',
     shortSummary: 'Ни один из простых механизмов не дает выигрыша в работе. Во сколько раз выигрываем в силе, во столько же раз проигрываем в расстоянии: F1·s1 = F2·s2 (A1 = A2 при отсутствии трения).',
     formulas: [
       FormulaItem(
@@ -3538,6 +3577,8 @@ const List<Topic> physicsTopics7 = [
           '2. s1 = (F2 · s2) / F1 = (600 Н · 0.2 м) / 120 Н = 120 / 120 = 1 метр.',
         ],
         answer: '1 метр',
+        diagramType: 'phys7_lever',
+        diagramCaption: '«Золотое правило» механики на рычаге: F₁ · s₁ = F₂ · s₂',
         dano: ProblemDano(
           given: ['F_2 = 600 Н', 's_2 = 0.2 м', 'F_1 = 120 Н'],
           find: 's_1 - ?',

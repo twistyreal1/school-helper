@@ -364,6 +364,8 @@ const List<Topic> geometryTopics7 = [
           '3. CB = 6 см, AC = 3 · 6 = 18 см.',
         ],
         answer: 'AC = 18 см, CB = 6 см',
+        diagramType: 'geom7_segment_24',
+        diagramCaption: 'Отрезок AB = 24 см разбит точкой C в отношении 3 : 1',
       ),
     ],
     tags: [
@@ -479,6 +481,8 @@ const List<Topic> geometryTopics7 = [
           '3. Меньший угол: 45°, больший угол: 45° + 30° = 75°.',
         ],
         answer: '45° и 75°',
+        diagramType: 'geom7_angle_120',
+        diagramCaption: 'Луч OK делит угол ∠AOB = 120° на углы x и x + 30°',
       ),
     ],
     tags: [
@@ -547,6 +551,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 11. Смежные и вертикальные углы',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'adjacent_vertical_angles',
     shortSummary: 'Смежные углы дополняют друг друга до развернутого (их сумма 180°). Вертикальные углы образованы пересечением двух прямых и равны между собой.',
     formulas: [
       FormulaItem(
@@ -588,6 +593,8 @@ const List<Topic> geometryTopics7 = [
           '3. Вертикальный ему угол также равен 123°.',
         ],
         answer: 'Два угла по 57° и два угла по 123°',
+        diagramType: 'geom7_adj_vert',
+        diagramCaption: 'Вертикальные углы равны (по 57°), а смежные в сумме дают 180°',
       ),
     ],
     tags: [
@@ -651,6 +658,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 13. Построение прямых углов на местности',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'right_triangle',
     shortSummary: 'Для построения прямых углов на местности применяют специальные приборы — экеры, а также правило египетского треугольника со сторонами 3 : 4 : 5.',
     formulas: [
       FormulaItem(
@@ -684,6 +692,8 @@ const List<Topic> geometryTopics7 = [
           '2. c = √(3² + 4²) = √(9 + 16) = √25 = 5 м.',
         ],
         answer: 'Ровно 5 метров',
+        diagramType: 'geom7_egypt_345',
+        diagramCaption: 'Египетский треугольник со сторонами 3, 4 и 5 м даёт прямой угол 90°',
       ),
     ],
     tags: [
@@ -755,6 +765,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 15. Первый признак равенства треугольников',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'triangle_congruence',
     shortSummary: 'Если две стороны и угол между ними одного треугольника соответственно равны двум сторонам и углу между ними другого треугольника, то такие треугольники равны.',
     formulas: [
       FormulaItem(
@@ -785,6 +796,8 @@ const List<Topic> geometryTopics7 = [
           '3. По двум сторонам и углу между ними (AO=OB, CO=OD, ∠AOC=∠BOD) ΔAOC = ΔBOD.',
         ],
         answer: 'Треугольники равны по 1-му признаку (СУС)',
+        diagramType: 'geom7_congruence',
+        diagramCaption: 'Равенство △AOC и △BOD по двум сторонам и вертикальному углу между ними (СУС)',
       ),
     ],
     tags: [
@@ -890,6 +903,8 @@ const List<Topic> geometryTopics7 = [
           '2. AM = MC = AC / 2 = 14 / 2 = 7 см.',
         ],
         answer: '7 см',
+        diagramType: 'geom7_median_14',
+        diagramCaption: 'Медиана BM делит сторону AC = 14 см пополам',
       ),
     ],
     tags: [
@@ -907,6 +922,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 18. Свойства равнобедренного треугольника',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'isosceles_triangle',
     shortSummary: 'В равнобедренном треугольнике углы при основании равны. Биссектриса, проведенная к основанию, является медианой и высотой.',
     formulas: [
       FormulaItem(
@@ -947,6 +963,8 @@ const List<Topic> geometryTopics7 = [
           '3. Углы при основании равны: каждый из них равен 80° / 2 = 40°.',
         ],
         answer: 'По 40°',
+        diagramType: 'geom7_isosceles',
+        diagramCaption: 'В равнобедренном треугольнике углы при основании равны',
       ),
     ],
     tags: [
@@ -963,6 +981,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 19. Второй признак равенства треугольников',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'triangle_congruence',
     shortSummary: 'Если сторона и два прилежащих к ней угла одного треугольника соответственно равны стороне и двум прилежащим углам другого треугольника, то такие треугольники равны.',
     formulas: [
       FormulaItem(
@@ -1011,6 +1030,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 20. Третий признак равенства треугольников',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'triangle_congruence',
     shortSummary: 'Если три стороны одного треугольника соответственно равны трем сторонам другого треугольника, то такие треугольники равны. Это свойство обеспечивает жесткость треугольника.',
     formulas: [
       FormulaItem(
@@ -1224,6 +1244,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 24. Определение параллельных прямых',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'parallel_lines_angles',
     shortSummary: 'Две прямые на плоскости называются параллельными, если они не пересекаются. Отрезки называются параллельными, если они лежат на параллельных прямых.',
     formulas: [
       FormulaItem(
@@ -1273,6 +1294,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 25. Признаки параллельности двух прямых',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'parallel_lines_angles',
     shortSummary: 'Две прямые параллельны, если при пересечении секущей: 1) накрест лежащие углы равны; ИЛИ 2) соответственные углы равны; ИЛИ 3) сумма односторонних углов равна 180°.',
     formulas: [
       FormulaItem(
@@ -1326,6 +1348,8 @@ const List<Topic> geometryTopics7 = [
           '3. Следовательно, прямые a и b параллельны.',
         ],
         answer: 'Да, a || b по 1-му признаку',
+        diagramType: 'geom7_parallel',
+        diagramCaption: 'Равенство накрест лежащих углов (74° = 74°) доказывает параллельность a ∥ b',
       ),
     ],
     tags: [
@@ -1448,6 +1472,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 28. Аксиома параллельных прямых',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'parallel_lines_angles',
     shortSummary: 'Через точку, не лежащую на данной прямой, проходит только одна прямая, параллельная данной. Следствия: о транзитивности параллельности и о пересечении секущей.',
     formulas: [
       FormulaItem(
@@ -1500,6 +1525,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 29. Теоремы об углах при параллельных прямых и секущей',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'parallel_lines_angles',
     shortSummary: 'Если две параллельные прямые пересечены секущей, то: 1) накрест лежащие углы равны; 2) соответственные углы равны; 3) сумма односторонних углов равна 180°.',
     formulas: [
       FormulaItem(
@@ -1633,6 +1659,8 @@ const List<Topic> geometryTopics7 = [
           '3. (Проверка через внутренний: ∠C = 180° - 110° = 70°; 180° - 70° = 110°).',
         ],
         answer: '110°',
+        diagramType: 'geom7_ext_angle',
+        diagramCaption: 'Внешний угол при вершине C равен сумме двух несмежных внутренних углов',
       ),
     ],
     tags: [
@@ -1649,6 +1677,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 32. Остроугольный, прямоугольный и тупоугольный треугольники',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'right_triangle',
     shortSummary: 'Классификация треугольников по углам: если все углы острые — остроугольный; если один прямой — прямоугольный; если один тупой — тупоугольный.',
     formulas: [
       FormulaItem(
@@ -1806,6 +1835,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 35. Некоторые свойства и признаки прямоугольных треугольников',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'right_triangle',
     shortSummary: 'Свойства: сумма острых углов 90°; катет против угла 30° равен половине гипотенузы; если катет равен половине гипотенузы, то противолежащий угол равен 30°.',
     formulas: [
       FormulaItem(
@@ -1848,6 +1878,8 @@ const List<Topic> geometryTopics7 = [
           '3. BC = AB / 2 = 26 / 2 = 13 см.',
         ],
         answer: '13 см',
+        diagramType: 'geom7_right_30_26',
+        diagramCaption: 'Катет BC против угла 30° равен половине гипотенузы AB = 26 см',
       ),
     ],
     tags: [
@@ -1865,6 +1897,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 36. Признаки равенства прямоугольных треугольников',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'right_triangle',
     shortSummary: 'Четыре признака равенства: 1) по двум катетам; 2) по катету и прилежащему острому углу; 3) по гипотенузе и острому углу; 4) по гипотенузе и катету.',
     formulas: [
       FormulaItem(
@@ -1962,6 +1995,8 @@ const List<Topic> geometryTopics7 = [
           '3. HB = √81 = 9 см.',
         ],
         answer: '9 см',
+        diagramType: 'geom7_perp_12_15',
+        diagramCaption: 'Перпендикуляр AH = 12 см, наклонная AB = 15 см и её проекция HB',
       ),
     ],
     tags: [
@@ -2160,6 +2195,8 @@ const List<Topic> geometryTopics7 = [
           '3. По теореме Пифагора гипотенуза (радиус r): r² = 6² + 8² = 36 + 64 = 100 => r = 10 см.',
         ],
         answer: '10 см',
+        diagramType: 'geom7_chord_16_6',
+        diagramCaption: 'Перпендикуляр из центра делит хорду 16 см пополам (по 8 см)',
       ),
     ],
     tags: [
@@ -2177,6 +2214,7 @@ const List<Topic> geometryTopics7 = [
     title: 'п. 42. Взаимное расположение окружности и прямой. Касательная',
     subjectId: 'geometry',
     grade: 7,
+    figureType: 'circle_tangent',
     shortSummary: 'Прямая и окружность могут: пересекаться (2 точки, d < r), касаться (1 точка, d = r), не пересекаться (d > r). Касательная перпендикулярна радиусу в точке касания.',
     formulas: [
       FormulaItem(
@@ -2220,6 +2258,8 @@ const List<Topic> geometryTopics7 = [
           '4. Гипотенуза OA в 2 раза больше этого катета: OA = 2 · OB = 2 · 9 = 18 см.',
         ],
         answer: '18 см',
+        diagramType: 'geom7_tangent_9_60',
+        diagramCaption: 'Касательная перпендикулярна радиусу (∠OBA = 90°), луч OA делит угол 60° пополам',
       ),
     ],
     tags: [
@@ -2277,6 +2317,8 @@ const List<Topic> geometryTopics7 = [
           '3. R = 20 / 2 = 10 см.',
         ],
         answer: '10 см',
+        diagramType: 'geom7_circumcircle_20',
+        diagramCaption: 'Центр описанной окружности прямоугольного треугольника лежит на середине гипотенузы',
       ),
     ],
     tags: [

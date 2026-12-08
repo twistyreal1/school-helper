@@ -216,6 +216,7 @@ const List<Topic> algebraTopics7 = [
       'знаки сравнения',
       'числовая прямая',
     ],
+    figureType: 'alg_task_ineq_diff',
   ),
 
   Topic(
@@ -585,6 +586,8 @@ const List<Topic> algebraTopics7 = [
           '2. Объединение (все точки от самого левого края до самого правого): от -2 до 8. Обе границы включены: [-2; 8].',
         ],
         answer: 'Пересечение: [1; 5); объединение: [-2; 8].',
+        diagramType: 'prob_task_intervals',
+        diagramCaption: 'Пересечение промежутков [−2; 5) и [1; 8] на числовой прямой — полуинтервал [1; 5)',
       ),
     ],
     tags: [
@@ -594,6 +597,7 @@ const List<Topic> algebraTopics7 = [
       'пересечение',
       'объединение',
     ],
+    figureType: 'alg_task_interval_m2_5',
   ),
 
   Topic(
@@ -741,6 +745,7 @@ const List<Topic> algebraTopics7 = [
       'нули функции',
       'принадлежность точки',
     ],
+    figureType: 'alg7_linear_graph',
   ),
 
   Topic(
@@ -796,6 +801,7 @@ const List<Topic> algebraTopics7 = [
       'график прямой',
       'начало координат',
     ],
+    figureType: 'alg7_linear_graph',
   ),
 
   Topic(
@@ -847,6 +853,8 @@ const List<Topic> algebraTopics7 = [
           '6. Проверка во втором: y = -2 · 3 + 10 = 4 — верно.',
         ],
         answer: '(3; 4)',
+        diagramType: 'alg7_linear_system',
+        diagramCaption: 'Точка пересечения прямых y = 3x − 5 и y = −2x + 10 на плоскости имеет координаты (3; 4)',
       ),
     ],
     tags: [
@@ -855,6 +863,7 @@ const List<Topic> algebraTopics7 = [
       'параллельные прямые',
       'пересечение графиков',
     ],
+    figureType: 'alg7_linear_graph',
   ),
 
   Topic(
@@ -1221,6 +1230,7 @@ const List<Topic> algebraTopics7 = [
       'график x^3',
       'симметрия',
     ],
+    figureType: 'alg_task_parabola_line_sys',
   ),
 
   Topic(
@@ -2103,6 +2113,8 @@ const List<Topic> algebraTopics7 = [
           '3. Отмечаем точки A(0; 2) и B(3; 0) и проводим через них прямую.',
         ],
         answer: 'Прямая, проходящая через точки (0; 2) и (3; 0).',
+        diagramType: 'alg7_linear_graph',
+        diagramCaption: 'Линейное уравнение ax + by = c задаёт прямую вида y = kx + b с угловым коэффициентом k и сдвигом b',
       ),
     ],
     tags: [
@@ -2111,6 +2123,7 @@ const List<Topic> algebraTopics7 = [
       'координатные оси',
       'построение прямой',
     ],
+    figureType: 'alg7_linear_graph',
   ),
 
   Topic(
@@ -2158,6 +2171,8 @@ const List<Topic> algebraTopics7 = [
           '5. Система имеет бесконечно много решений.',
         ],
         answer: 'Бесконечно много решений.',
+        diagramType: 'alg_task_coincident_lines',
+        diagramCaption: 'Коэффициенты пропорциональны: графики обоих уравнений совпадают и дают ∞ много решений',
       ),
     ],
     tags: [
@@ -2166,6 +2181,7 @@ const List<Topic> algebraTopics7 = [
       'число решений',
       'пересечение прямых',
     ],
+    figureType: 'alg7_linear_system',
   ),
 
   Topic(
@@ -2204,6 +2220,8 @@ const List<Topic> algebraTopics7 = [
           '5. Проверим пару (3; 1): 3 - 2·1 = 1 (верно); 3·3 + 4·1 = 13 (верно).',
         ],
         answer: '(3; 1)',
+        diagramType: 'alg7_linear_system',
+        diagramCaption: 'Геометрический смысл решения системы: прямые пересекаются в единственной точке (3; 1)',
       ),
     ],
     tags: [
@@ -2212,6 +2230,7 @@ const List<Topic> algebraTopics7 = [
       'выражение переменной',
       'алгебра 7',
     ],
+    figureType: 'alg7_linear_system',
   ),
 
   Topic(
@@ -2250,6 +2269,8 @@ const List<Topic> algebraTopics7 = [
           '5. Проверим пару (2; 1): 2·2 + 3·1 = 7 (верно); 3·2 - 1 = 5 (верно).',
         ],
         answer: '(2; 1)',
+        diagramType: 'alg7_linear_system',
+        diagramCaption: 'Пара (2; 1) — координаты общей точки пересечения двух прямых системы',
       ),
     ],
     tags: [

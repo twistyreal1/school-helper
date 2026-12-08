@@ -11,6 +11,7 @@ const List<Topic> biologyTopics7 = [
     subjectId: 'biology',
     grade: 7,
     shortSummary: 'Многообразие живого мира Земли, биосфера, клеточное строение организмов, автотрофные и гетеротрофные организмы, четыре основных царства живой природы.',
+    figureType: 'bio7_plant_cell',
     formulas: [],
     definitions: [
       DefinitionItem(
@@ -41,6 +42,8 @@ const List<Topic> biologyTopics7 = [
           'Шляпочные грибы не имеют хлорофилла и поглощают готовые органические вещества => гетеротрофы.',
         ],
         answer: 'Мхи — автотрофы; грибы — гетеротрофы',
+        diagramType: 'bio7_plant_cell',
+        diagramCaption: 'Растительная клетка: клеточная стенка из целлюлозы, хлоропласты для фотосинтеза, вакуоль и ядро',
       ),
     ],
     tags: [

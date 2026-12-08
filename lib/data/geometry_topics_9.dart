@@ -10,6 +10,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 84. Понятие вектора',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'rectangle',
     shortSummary: 'Вектор (направленный отрезок) — отрезок, для которого указано, какая из его граничных точек является началом, а какая концом. Длина вектора, нулевой вектор, коллинеарность.',
     formulas: [
       FormulaItem(
@@ -58,6 +59,8 @@ const List<Topic> geometryTopics9 = [
           '3. |AC| = 10 см.',
         ],
         answer: '10 см',
+        diagramType: 'geom_task_p51',
+        diagramCaption: 'Длина вектора AC равна диагонали прямоугольника со сторонами 6 см и 8 см',
       ),
     ],
     tags: [
@@ -169,6 +172,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 87. Сумма двух векторов (правило треугольника)',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'vector_addition',
     shortSummary: 'Сложение векторов по правилу треугольника: конец первого вектора соединяется с началом второго; вектор суммы соединяет начало первого с концом второго.',
     formulas: [
       FormulaItem(
@@ -199,6 +203,8 @@ const List<Topic> geometryTopics9 = [
           '2. Складываем результат с третьим вектором: MK + KP = MP.',
         ],
         answer: 'Вектор MP',
+        diagramType: 'geom9_vec_chain',
+        diagramCaption: 'Последовательное сложение векторов по правилу треугольника: MN + NK + KP = MP',
       ),
     ],
     tags: [
@@ -215,6 +221,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 88. Законы сложения векторов. Правило параллелограмма',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'vector_addition',
     shortSummary: 'Переместительный и сочетательный законы сложения векторов. Правило параллелограмма для векторов, выходящих из одной точки.',
     formulas: [
       FormulaItem(
@@ -251,6 +258,8 @@ const List<Topic> geometryTopics9 = [
           '3. По теореме Пифагора: |F| = √(F1² + F2²) = √(30² + 40²) = √(900 + 1600) = √2500 = 50 Н.',
         ],
         answer: '50 Н',
+        diagramType: 'geom9_vectors',
+        diagramCaption: 'Сложение перпендикулярных векторов по правилу параллелограмма: |F| = √(30² + 40²)',
       ),
     ],
     tags: [
@@ -267,6 +276,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 89. Сумма нескольких векторов',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'vector_addition',
     shortSummary: 'Правило многоугольника: при последовательном прикладывании цепочки векторов сумма соединяет начало первого вектора с концом последнего. Нулевая сумма замкнутого контура.',
     formulas: [
       FormulaItem(
@@ -317,6 +327,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 90. Вычитание векторов',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'vector_addition',
     shortSummary: 'Разностью векторов a и b называется такой вектор c, что c + b = a. Противоположный вектор (-b). Разность векторов с общим началом.',
     formulas: [
       FormulaItem(
@@ -356,6 +367,8 @@ const List<Topic> geometryTopics9 = [
           '3. Получаем: BC = b - a.',
         ],
         answer: 'BC = b - a',
+        diagramType: 'geom9_vec_sub',
+        diagramCaption: 'Разность векторов с общим началом: BC = AC − AB = b − a',
       ),
     ],
     tags: [
@@ -669,6 +682,8 @@ const List<Topic> geometryTopics9 = [
           '3. Расстояние AB = √(6² + 8²) = √(36 + 64) = √100 = 10.',
         ],
         answer: '10',
+        diagramType: 'geom9_coord_dist',
+        diagramCaption: 'Расстояние между точками A(−2; 3) и B(4; 11) по теореме Пифагора',
       ),
     ],
     tags: [
@@ -685,6 +700,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 97. Уравнение линии на плоскости',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'circle_equation',
     shortSummary: 'Уравнением линии на плоскости называется уравнение с двумя переменными x и y, которому удовлетворяют координаты любой точки этой линии и только они.',
     formulas: [
       FormulaItem(
@@ -733,6 +749,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 98. Уравнение окружности',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'circle_equation',
     shortSummary: 'Уравнение окружности радиуса R с центром в точке C(x0; y0) имеет вид: (x - x0)² + (y - y0)² = R². При центре в начале координат: x² + y² = R².',
     formulas: [
       FormulaItem(
@@ -770,6 +787,8 @@ const List<Topic> geometryTopics9 = [
           '4. R² = 64 => R = √64 = 8.',
         ],
         answer: 'Центр C(-4; 7), радиус R = 8',
+        diagramType: 'geom9_circle_eq',
+        diagramCaption: 'Окружность с центром C(−4; 7) и радиусом R = √64 = 8',
       ),
     ],
     tags: [
@@ -843,6 +862,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 100. Синус, косинус, тангенс и котангенс угла',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'unit_semicircle',
     shortSummary: 'Тригонометрические функции для углов от 0° до 180° определяются через координаты точки на единичной полуокружности: sin α = y, cos α = x, tg α = y/x.',
     formulas: [
       FormulaItem(
@@ -888,6 +908,8 @@ const List<Topic> geometryTopics9 = [
           '3. tg 150° = sin 150° / cos 150° = (1/2) / (-√3 / 2) = -1 / √3 = -√3 / 3.',
         ],
         answer: 'sin 150° = 0.5, cos 150° = -√3/2, tg 150° = -√3/3',
+        diagramType: 'geom9_semicircle',
+        diagramCaption: 'Точка на единичной полуокружности для угла 150°: y = sin 150° > 0, x = cos 150° < 0',
       ),
     ],
     tags: [
@@ -905,6 +927,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 101. Основное тригонометрическое тождество. Формулы приведения',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'unit_semicircle',
     shortSummary: 'Основное тригонометрическое тождество sin²α + cos²α = 1. Формулы приведения для дополнительных и смежных углов.',
     formulas: [
       FormulaItem(
@@ -961,6 +984,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 102. Формулы для вычисления координат точки',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'unit_semicircle',
     shortSummary: 'Координаты любой точки M плоскости выражаются через ее расстояние R до начала координат и угол наклона α: x = R·cos α, y = R·sin α.',
     formulas: [
       FormulaItem(
@@ -1084,6 +1108,8 @@ const List<Topic> geometryTopics9 = [
           '3. sin 30° = 1/2 => S = 1/2 · 8 · 12 · 0.5 = 24 см².',
         ],
         answer: '24 см²',
+        diagramType: 'geom9_area_8_12_30',
+        diagramCaption: 'Площадь треугольника: S = ½ · 8 · 12 · sin 30°',
       ),
     ],
     tags: [
@@ -1130,6 +1156,8 @@ const List<Topic> geometryTopics9 = [
           '3. R = 4√3 см.',
         ],
         answer: '4√3 см',
+        diagramType: 'geom9_sin_12_60',
+        diagramCaption: 'По расширенной теореме синусов: 2R = a / sin A',
       ),
     ],
     tags: [
@@ -1184,6 +1212,8 @@ const List<Topic> geometryTopics9 = [
           '4. a = √49 = 7 см.',
         ],
         answer: '7 см',
+        diagramType: 'geom9_cos_5_8_60',
+        diagramCaption: 'Теорема косинусов: a² = 5² + 8² − 2·5·8·cos 60°',
       ),
     ],
     tags: [
@@ -1498,6 +1528,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 113. Правильный многоугольник',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'regular_polygon',
     shortSummary: 'Правильным называется выпуклый многоугольник, у которого все стороны равны и все углы равны. Формула угла правильного n-угольника: α_n = (n - 2)·180° / n.',
     formulas: [
       FormulaItem(
@@ -1548,6 +1579,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 114. Окружность, описанная около правильного многоугольника',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'regular_polygon',
     shortSummary: 'Около любого правильного многоугольника можно описать окружность, и притом только одну. Ее центр лежит на пересечении серединных перпендикуляров к сторонам.',
     formulas: [
       FormulaItem(
@@ -1598,6 +1630,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 115. Окружность, вписанная в правильный многоугольник',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'regular_polygon',
     shortSummary: 'В любой правильный многоугольник можно вписать окружность, и притом только одну. Центры вписанной и описанной окружностей совпадают.',
     formulas: [
       FormulaItem(
@@ -1632,6 +1665,8 @@ const List<Topic> geometryTopics9 = [
           '2. r = R · cos 45° = 8 · (√2 / 2) = 4√2 см.',
         ],
         answer: '4√2 см',
+        diagramType: 'geom9_polygon',
+        diagramCaption: 'Для квадрата (n = 4) радиус вписанной окружности r = R · cos 45°',
       ),
     ],
     tags: [
@@ -1648,6 +1683,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 116. Формулы для вычисления площади правильного многоугольника, стороны и радиусов',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'regular_polygon',
     shortSummary: 'Связь стороны an, радиусов R и r, периметра P и площади S правильного многоугольника. Частные формулы для треугольника, квадрата и шестиугольника.',
     formulas: [
       FormulaItem(
@@ -1749,6 +1785,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 118. Длина окружности',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'circle_sector',
     shortSummary: 'Длина окружности C = 2πR = πd. Число π как отношение длины окружности к ее диаметру (π ≈ 3.14159...). Формула длины дуги окружности l = (πRα) / 180°.',
     formulas: [
       FormulaItem(
@@ -1805,6 +1842,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 119. Радианная мера угла',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'circle_sector',
     shortSummary: 'Радиан — центральный угол, опирающийся на дугу, длина которой равна радиусу. 1 радиан ≈ 57.3°. Связь градусов и радиан: π радиан = 180°.',
     formulas: [
       FormulaItem(
@@ -1857,6 +1895,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 120. Площадь круга',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'circle_sector',
     shortSummary: 'Площадь круга равна произведению числа π на квадрат радиуса: S = πR² = (πd²) / 4.',
     formulas: [
       FormulaItem(
@@ -1907,6 +1946,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 121. Площадь кругового сектора и сегмента',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'circle_sector',
     shortSummary: 'Круговой сектор — часть круга, ограниченная дугой и двумя радиусами. Формула площади сектора: S = (πR²α) / 360°. Площадь сегмента как разность площади сектора и площади треугольника.',
     formulas: [
       FormulaItem(
@@ -1947,6 +1987,8 @@ const List<Topic> geometryTopics9 = [
           '3. При π ≈ 3.14: S ≈ 28.26 см².',
         ],
         answer: '9π см² (≈ 28.26 см²)',
+        diagramType: 'geom9_sector',
+        diagramCaption: 'Сектор с углом 90° составляет четверть круга: S = πR² · 90° / 360°',
       ),
     ],
     tags: [
@@ -2370,6 +2412,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 130. Представление о подобных фигурах',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'similar_triangles',
     shortSummary: 'Подобные фигуры имеют одинаковую форму, но могут отличаться размерами. Коэффициент подобия k показывает отношение соответствующих линейных размеров.',
     formulas: [
       FormulaItem(
@@ -2417,6 +2460,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 131. Подобные многоугольники',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'similar_triangles',
     shortSummary: 'Два многоугольника называются подобными, если их соответствующие углы равны, а сходственные стороны пропорциональны.',
     formulas: [
       FormulaItem(
@@ -2468,6 +2512,7 @@ const List<Topic> geometryTopics9 = [
     title: 'п. 132. Теоремы о периметрах и площадях подобных многоугольников',
     subjectId: 'geometry',
     grade: 9,
+    figureType: 'similar_triangles',
     shortSummary: 'Отношение периметров подобных многоугольников равно коэффициенту подобия k. Отношение их площадей равно квадрату коэффициента подобия k².',
     formulas: [
       FormulaItem(
@@ -2703,6 +2748,8 @@ const List<Topic> geometryTopics9 = [
           '3. Больший отрезок (от вершины до центроида) содержит 2 части: 2 · 6 = 12 см.',
         ],
         answer: '12 см',
+        diagramType: 'geom9_median_18',
+        diagramCaption: 'Точка пересечения медиан делит каждую медиану в отношении 2 : 1 от вершины',
       ),
     ],
     tags: [

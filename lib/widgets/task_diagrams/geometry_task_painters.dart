@@ -113,6 +113,84 @@ bool paintGeometryTaskDiagram(Canvas canvas, Size size, String type, TaskPaintTh
     case 'geom_task_p83':
       _drawInscribedQuad74(canvas, size, t);
       return true;
+    case 'geom7_adj_vert':
+      _drawGeom7AdjVert(canvas, size, t);
+      return true;
+    case 'geom7_isosceles':
+      _drawGeom7Isosceles(canvas, size, t);
+      return true;
+    case 'geom7_parallel':
+      _drawGeom7Parallel(canvas, size, t);
+      return true;
+    case 'geom7_congruence':
+      _drawGeom7Congruence(canvas, size, t);
+      return true;
+    case 'geom7_segment_24':
+      _drawGeom7Segment24(canvas, size, t);
+      return true;
+    case 'geom7_angle_120':
+      _drawGeom7Angle120(canvas, size, t);
+      return true;
+    case 'geom7_egypt_345':
+      _drawGeom7Egypt345(canvas, size, t);
+      return true;
+    case 'geom7_median_14':
+      _drawGeom7Median14(canvas, size, t);
+      return true;
+    case 'geom7_ext_angle':
+      _drawGeom7ExtAngle(canvas, size, t);
+      return true;
+    case 'geom7_right_30_26':
+      _drawGeom7Right30_26(canvas, size, t);
+      return true;
+    case 'geom7_perp_12_15':
+      _drawGeom7Perp12_15(canvas, size, t);
+      return true;
+    case 'geom7_chord_16_6':
+      _drawGeom7Chord16_6(canvas, size, t);
+      return true;
+    case 'geom7_tangent_9_60':
+      _drawGeom7Tangent9_60(canvas, size, t);
+      return true;
+    case 'geom7_circumcircle_20':
+      _drawGeom7Circumcircle20(canvas, size, t);
+      return true;
+    case 'geom9_vectors':
+      _drawGeom9Vectors(canvas, size, t);
+      return true;
+    case 'geom9_semicircle':
+      _drawGeom9Semicircle(canvas, size, t);
+      return true;
+    case 'geom9_circle_eq':
+      _drawGeom9CircleEq(canvas, size, t);
+      return true;
+    case 'geom9_sector':
+      _drawGeom9Sector(canvas, size, t);
+      return true;
+    case 'geom9_polygon':
+      _drawGeom9Polygon(canvas, size, t);
+      return true;
+    case 'geom9_vec_chain':
+      _drawGeom9VecChain(canvas, size, t);
+      return true;
+    case 'geom9_vec_sub':
+      _drawGeom9VecSub(canvas, size, t);
+      return true;
+    case 'geom9_coord_dist':
+      _drawGeom9CoordDist(canvas, size, t);
+      return true;
+    case 'geom9_area_8_12_30':
+      _drawGeom9Area8_12_30(canvas, size, t);
+      return true;
+    case 'geom9_sin_12_60':
+      _drawGeom9Sin12_60(canvas, size, t);
+      return true;
+    case 'geom9_cos_5_8_60':
+      _drawGeom9Cos5_8_60(canvas, size, t);
+      return true;
+    case 'geom9_median_18':
+      _drawGeom9Median18(canvas, size, t);
+      return true;
     default:
       return false;
   }
@@ -757,4 +835,513 @@ void _drawInscribedQuad74(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPillLabel(canvas, '74°', Offset(pA.dx + 28, pA.dy - 12), t, color: t.accent);
   drawPillLabel(canvas, '∠C = ?', Offset(pC.dx - 32, pC.dy + 14), t, color: t.secondary);
   drawPillLabel(canvas, '∠A + ∠C = 180°', Offset(w * 0.82, h * 0.50), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawTickMark(Canvas canvas, Offset p1, Offset p2, Paint paint, {int count = 1}) {
+  final mid = Offset((p1.dx + p2.dx) / 2, (p1.dy + p2.dy) / 2);
+  final d = p2 - p1;
+  final len = d.distance;
+  if (len < 1) return;
+  final u = d / len;
+  final perp = Offset(-u.dy, u.dx) * 5.0;
+  for (int i = 0; i < count; i++) {
+    final shift = u * ((i - (count - 1) / 2) * 4.5);
+    canvas.drawLine(mid + shift - perp, mid + shift + perp, paint);
+  }
+}
+
+void _drawGeom7AdjVert(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.40, h * 0.52);
+  final pL = Offset(w * 0.10, o.dy);
+  final pR = Offset(w * 0.70, o.dy);
+  final pBL = Offset(o.dx - w * 0.22, o.dy + h * 0.34);
+  final pTR = Offset(o.dx + w * 0.22, o.dy - h * 0.34);
+  canvas.drawLine(pL, pR, t.stroke);
+  canvas.drawLine(pBL, pTR, t.stroke);
+  drawAngleArc(canvas, o, pR, pTR, t.auxStroke, radius: 24);
+  drawAngleArc(canvas, o, pL, pBL, t.auxStroke, radius: 24);
+  drawAngleArc(canvas, o, pTR, pL, t.secondaryStroke, radius: 20, count: 2);
+  drawPointDot(canvas, o, t.primary, t);
+  drawPillLabel(canvas, 'α', Offset(o.dx + 34, o.dy - 16), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'α', Offset(o.dx - 34, o.dy + 16), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'β = ?', Offset(o.dx - 24, o.dy - 26), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, 'α + α = 114°\nα = 57°, β = ?', Offset(w * 0.83, h * 0.50), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawGeom7Isosceles(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final pA = Offset(w * 0.14, h * 0.78);
+  final pB = Offset(w * 0.44, h * 0.28);
+  final pC = Offset(w * 0.74, h * 0.78);
+  final path = Path()..moveTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..lineTo(pC.dx, pC.dy)..close();
+  canvas.drawPath(path, t.fill);
+  canvas.drawPath(path, t.stroke);
+  _drawTickMark(canvas, pA, pB, t.auxStroke);
+  _drawTickMark(canvas, pB, pC, t.auxStroke);
+  drawAngleArc(canvas, pB, pA, pC, t.auxStroke, radius: 20);
+  drawAngleArc(canvas, pA, pC, pB, t.secondaryStroke, radius: 22);
+  drawAngleArc(canvas, pC, pB, pA, t.secondaryStroke, radius: 22);
+  drawPillLabel(canvas, '100°', Offset(pB.dx, pB.dy + 26), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '?°', Offset(pA.dx + 32, pA.dy - 14), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, '?°', Offset(pC.dx - 32, pC.dy - 14), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, '2x + 100° = 180°', Offset(w * 0.82, h * 0.30), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawGeom7Parallel(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final y1 = h * 0.30, y2 = h * 0.72;
+  final aL = Offset(w * 0.10, y1), aR = Offset(w * 0.64, y1);
+  final bL = Offset(w * 0.10, y2), bR = Offset(w * 0.64, y2);
+  final cBot = Offset(w * 0.24, h * 0.90), cTop = Offset(w * 0.50, h * 0.12);
+  canvas.drawLine(aL, aR, t.stroke);
+  canvas.drawLine(bL, bR, t.stroke);
+  canvas.drawLine(cBot, cTop, t.secondaryStroke);
+  final t1 = (y1 - cBot.dy) / (cTop.dy - cBot.dy);
+  final p1 = Offset(cBot.dx + (cTop.dx - cBot.dx) * t1, y1);
+  final t2 = (y2 - cBot.dy) / (cTop.dy - cBot.dy);
+  final p2 = Offset(cBot.dx + (cTop.dx - cBot.dx) * t2, y2);
+  drawAngleArc(canvas, p1, aL, cBot, t.auxStroke, radius: 18);
+  drawAngleArc(canvas, p2, bR, cTop, t.auxStroke, radius: 18);
+  drawPillLabel(canvas, 'a', Offset(w * 0.08, y1 - 12), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'b', Offset(w * 0.08, y2 - 12), t, fontSize: 10.5);
+  drawPillLabel(canvas, '74°', Offset(p1.dx - 26, p1.dy + 15), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '74°', Offset(p2.dx + 26, p2.dy - 15), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'Накрест\nлежащие равны\n⇒ a ∥ b', Offset(w * 0.82, h * 0.50), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawGeom7Congruence(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.14, h * 0.24);
+  final b = Offset(w * 0.72, h * 0.78);
+  final c = Offset(w * 0.16, h * 0.78);
+  final d = Offset(w * 0.70, h * 0.24);
+  final o = Offset(w * 0.43, h * 0.51);
+  final p1 = Path()..moveTo(a.dx, a.dy)..lineTo(o.dx, o.dy)..lineTo(c.dx, c.dy)..close();
+  final p2 = Path()..moveTo(b.dx, b.dy)..lineTo(o.dx, o.dy)..lineTo(d.dx, d.dy)..close();
+  canvas.drawPath(p1, t.fill);
+  canvas.drawPath(p2, t.secondaryFill);
+  canvas.drawLine(a, b, t.stroke);
+  canvas.drawLine(c, d, t.stroke);
+  canvas.drawLine(a, c, t.secondaryStroke);
+  canvas.drawLine(b, d, t.secondaryStroke);
+  _drawTickMark(canvas, a, o, t.auxStroke, count: 1);
+  _drawTickMark(canvas, o, b, t.auxStroke, count: 1);
+  _drawTickMark(canvas, c, o, t.secondaryStroke, count: 2);
+  _drawTickMark(canvas, o, d, t.secondaryStroke, count: 2);
+  drawAngleArc(canvas, o, a, c, t.auxStroke, radius: 18);
+  drawAngleArc(canvas, o, b, d, t.auxStroke, radius: 18);
+  drawPointDot(canvas, o, t.accent, t);
+  drawPillLabel(canvas, 'A', Offset(a.dx - 14, a.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'C', Offset(c.dx - 14, c.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'D', Offset(d.dx + 14, d.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'B', Offset(b.dx + 14, b.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'O', Offset(o.dx, o.dy - 18), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'СУС:\n△AOC = △BOD', Offset(w * 0.86, h * 0.50), t, color: t.primary, fontSize: 10);
+}
+
+void _drawGeom7Segment24(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final y = h * 0.56;
+  final pA = Offset(w * 0.12, y);
+  final pC = Offset(w * 0.68, y);
+  final pB = Offset(w * 0.88, y);
+  canvas.drawLine(pA, pC, t.stroke..strokeWidth = 3.0);
+  canvas.drawLine(pC, pB, t.secondaryStroke..strokeWidth = 3.0);
+  drawPointDot(canvas, pA, t.primary, t);
+  drawPointDot(canvas, pC, t.accent, t);
+  drawPointDot(canvas, pB, t.secondary, t);
+  drawPillLabel(canvas, 'A', Offset(pA.dx, y + 18), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'C', Offset(pC.dx, y + 18), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'B', Offset(pB.dx, y + 18), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'AC = 3x', Offset((pA.dx + pC.dx) / 2, y - 18), t, color: t.primary);
+  drawPillLabel(canvas, 'CB = x', Offset((pC.dx + pB.dx) / 2, y - 18), t, color: t.secondary);
+  drawPillLabel(canvas, 'Весь отрезок AB = 24 см', Offset(w * 0.50, h * 0.20), t, color: t.accent);
+}
+
+void _drawGeom7Angle120(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.44, h * 0.78);
+  final a = Offset(w * 0.78, h * 0.78);
+  final b = Offset(o.dx - w * 0.18, h * 0.24);
+  final k = Offset(o.dx + w * 0.16, h * 0.22);
+  canvas.drawLine(o, a, t.stroke);
+  canvas.drawLine(o, b, t.stroke);
+  canvas.drawLine(o, k, t.auxStroke..strokeWidth = 2.4);
+  drawAngleArc(canvas, o, a, k, t.auxStroke, radius: 26);
+  drawAngleArc(canvas, o, k, b, t.secondaryStroke, radius: 34, count: 2);
+  drawPointDot(canvas, o, t.primary, t);
+  drawPillLabel(canvas, 'O', Offset(o.dx - 12, o.dy + 12), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'A', Offset(a.dx + 12, a.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'B', Offset(b.dx - 12, b.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'K', Offset(k.dx + 12, k.dy), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'x', Offset(o.dx + 38, o.dy - 18), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'x + 30°', Offset(o.dx - 16, o.dy - 46), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, '∠AOB = 120°', Offset(w * 0.80, h * 0.28), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawGeom7Egypt345(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final c = Offset(w * 0.26, h * 0.80);
+  final a = Offset(w * 0.76, h * 0.80);
+  final b = Offset(w * 0.26, h * 0.24);
+  final path = Path()..moveTo(c.dx, c.dy)..lineTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..close();
+  canvas.drawPath(path, t.fill);
+  canvas.drawPath(path, t.stroke);
+  drawRightAngleMarker(canvas, c, const Offset(1, 0), const Offset(0, -1), t.auxStroke);
+  drawPillLabel(canvas, '3 м', Offset(c.dx - 20, (c.dy + b.dy) / 2), t, color: t.primary);
+  drawPillLabel(canvas, '4 м', Offset((c.dx + a.dx) / 2, c.dy + 14), t, color: t.primary);
+  drawPillLabel(canvas, 'c = ?', Offset((a.dx + b.dx) / 2 + 20, (a.dy + b.dy) / 2 - 8), t, color: t.accent);
+  drawPillLabel(canvas, '90°', Offset(c.dx + 24, c.dy - 18), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawGeom7Median14(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.16, h * 0.78);
+  final b = Offset(w * 0.42, h * 0.20);
+  final c = Offset(w * 0.82, h * 0.78);
+  final m = Offset((a.dx + c.dx) / 2, a.dy);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.fill);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.stroke);
+  canvas.drawLine(b, m, t.auxStroke..strokeWidth = 2.5);
+  _drawTickMark(canvas, a, m, t.secondaryStroke);
+  _drawTickMark(canvas, m, c, t.secondaryStroke);
+  drawPointDot(canvas, m, t.accent, t);
+  drawPillLabel(canvas, 'A', Offset(a.dx - 14, a.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'B', Offset(b.dx, b.dy - 14), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'C', Offset(c.dx + 14, c.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'M', Offset(m.dx, m.dy + 14), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'AM = ?', Offset((a.dx + m.dx) / 2, a.dy - 14), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'AC = 14 см', Offset(w * 0.82, h * 0.28), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawGeom7ExtAngle(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.14, h * 0.76);
+  final b = Offset(w * 0.42, h * 0.22);
+  final c = Offset(w * 0.64, h * 0.76);
+  final d = Offset(w * 0.90, h * 0.76);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.fill);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.stroke);
+  canvas.drawLine(c, d, t.auxStroke..strokeWidth = 2.4);
+  drawAngleArc(canvas, a, c, b, t.stroke, radius: 22);
+  drawAngleArc(canvas, b, a, c, t.secondaryStroke, radius: 20);
+  drawAngleArc(canvas, c, d, b, t.auxStroke, radius: 24);
+  drawPillLabel(canvas, '42°', Offset(a.dx + 32, a.dy - 12), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, '68°', Offset(b.dx + 4, b.dy + 28), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, '?°', Offset(c.dx + 26, c.dy - 18), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '∠внеш = 42° + 68°', Offset(w * 0.76, h * 0.26), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawGeom7Right30_26(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final pC = Offset(w * 0.22, h * 0.80);
+  final pA = Offset(w * 0.82, h * 0.80);
+  final pB = Offset(w * 0.22, h * 0.26);
+  canvas.drawPath(Path()..moveTo(pC.dx, pC.dy)..lineTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..close(), t.fill);
+  canvas.drawPath(Path()..moveTo(pC.dx, pC.dy)..lineTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..close(), t.stroke);
+  drawRightAngleMarker(canvas, pC, const Offset(1, 0), const Offset(0, -1), t.mutedStroke);
+  drawAngleArc(canvas, pA, pB, pC, t.auxStroke, radius: 28);
+  drawPillLabel(canvas, '30°', Offset(pA.dx - 40, pA.dy - 14), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '26 см', Offset((pA.dx + pB.dx) / 2 + 24, (pA.dy + pB.dy) / 2 - 10), t, color: t.primary);
+  drawPillLabel(canvas, 'BC = ?', Offset(pC.dx - 24, (pC.dy + pB.dy) / 2), t, color: t.accent);
+}
+
+void _drawGeom7Perp12_15(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final y = h * 0.78;
+  final hFoot = Offset(w * 0.28, y);
+  final b = Offset(w * 0.68, y);
+  final a = Offset(w * 0.28, h * 0.22);
+  canvas.drawLine(Offset(w * 0.10, y), Offset(w * 0.86, y), t.stroke);
+  canvas.drawPath(Path()..moveTo(hFoot.dx, hFoot.dy)..lineTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..close(), t.fill);
+  canvas.drawLine(a, hFoot, t.auxStroke..strokeWidth = 2.4);
+  canvas.drawLine(a, b, t.secondaryStroke..strokeWidth = 2.4);
+  drawRightAngleMarker(canvas, hFoot, const Offset(1, 0), const Offset(0, -1), t.auxStroke);
+  drawPillLabel(canvas, 'A', Offset(a.dx, a.dy - 13), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'H', Offset(hFoot.dx, y + 14), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'B', Offset(b.dx, y + 14), t, fontSize: 10.5);
+  drawPillLabel(canvas, '12 см', Offset(a.dx - 24, (a.dy + hFoot.dy) / 2), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '15 см', Offset((a.dx + b.dx) / 2 + 22, (a.dy + b.dy) / 2 - 10), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, 'HB = ?', Offset((hFoot.dx + b.dx) / 2, y - 14), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawGeom7Chord16_6(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.42, h * 0.48);
+  final r = h * 0.38;
+  canvas.drawCircle(o, r, t.fill);
+  canvas.drawCircle(o, r, t.stroke);
+  final dy = r * 0.60;
+  final dx = math.sqrt(r * r - dy * dy);
+  final pA = Offset(o.dx - dx, o.dy + dy);
+  final pB = Offset(o.dx + dx, o.dy + dy);
+  final pH = Offset(o.dx, o.dy + dy);
+  canvas.drawLine(pA, pB, t.secondaryStroke..strokeWidth = 2.4);
+  drawDashedLine(canvas, o, pH, t.auxStroke);
+  canvas.drawLine(o, pB, t.stroke);
+  drawRightAngleMarker(canvas, pH, const Offset(1, 0), const Offset(0, -1), t.auxStroke, size: 9);
+  drawPointDot(canvas, o, t.primary, t);
+  drawPillLabel(canvas, '6 см', Offset(o.dx - 22, (o.dy + pH.dy) / 2), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '8 см', Offset((pH.dx + pB.dx) / 2, pB.dy + 13), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, 'R = ?', Offset((o.dx + pB.dx) / 2 + 20, (o.dy + pB.dy) / 2 - 8), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, 'Хорда = 16 см\nполовина = 8 см', Offset(w * 0.82, h * 0.48), t, color: t.secondary, fontSize: 10);
+}
+
+void _drawGeom7Tangent9_60(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.32, h * 0.50);
+  final r = h * 0.32;
+  canvas.drawCircle(o, r, t.fill);
+  canvas.drawCircle(o, r, t.stroke);
+  final a = Offset(w * 0.80, o.dy);
+  // sin 30 = 0.5 => dist OA = 2r, tangent point at angle 60° from OA
+  final b = Offset(o.dx + r * 0.50, o.dy - r * 0.866);
+  final c = Offset(o.dx + r * 0.50, o.dy + r * 0.866);
+  canvas.drawLine(o, b, t.stroke);
+  canvas.drawLine(b, a, t.auxStroke..strokeWidth = 2.3);
+  canvas.drawLine(c, a, t.auxStroke..strokeWidth = 2.3);
+  drawDashedLine(canvas, o, a, t.secondaryStroke);
+  drawRightAngleMarker(canvas, b, o - b, a - b, t.auxStroke, size: 9);
+  drawAngleArc(canvas, a, b, o, t.secondaryStroke, radius: 24);
+  drawPointDot(canvas, o, t.primary, t);
+  drawPointDot(canvas, b, t.accent, t);
+  drawPointDot(canvas, a, t.secondary, t);
+  drawPillLabel(canvas, '9 см', Offset((o.dx + b.dx) / 2 - 20, (o.dy + b.dy) / 2), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, '30°', Offset(a.dx - 38, a.dy - 14), t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, 'OA = ?', Offset((o.dx + a.dx) / 2, o.dy + 16), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawGeom7Circumcircle20(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.42, h * 0.52);
+  final r = h * 0.38;
+  canvas.drawCircle(o, r, t.fill);
+  canvas.drawCircle(o, r, t.mutedStroke);
+  final a = Offset(o.dx - r, o.dy);
+  final b = Offset(o.dx + r, o.dy);
+  final c = Offset(o.dx - r * 0.36, o.dy - r * 0.93);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(c.dx, c.dy)..lineTo(b.dx, b.dy)..close(), t.stroke);
+  drawRightAngleMarker(canvas, c, a - c, b - c, t.auxStroke, size: 10);
+  drawPointDot(canvas, o, t.accent, t);
+  drawPillLabel(canvas, 'O', Offset(o.dx, o.dy + 14), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'c = 20 см', Offset(o.dx, o.dy - 14), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, 'R = c / 2 = ?', Offset(w * 0.80, h * 0.48), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawGeom9Vectors(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.22, h * 0.78);
+  final top = Offset(w * 0.22, h * 0.24);
+  final right = Offset(w * 0.66, h * 0.78);
+  final diag = Offset(w * 0.66, h * 0.24);
+  drawDashedLine(canvas, top, diag, t.mutedStroke);
+  drawDashedLine(canvas, right, diag, t.mutedStroke);
+  drawArrow(canvas, o, top, t.stroke);
+  drawArrow(canvas, o, right, t.secondaryStroke);
+  drawArrow(canvas, o, diag, t.auxStroke..strokeWidth = 2.6);
+  drawRightAngleMarker(canvas, o, const Offset(1, 0), const Offset(0, -1), t.mutedStroke);
+  drawPillLabel(canvas, 'F₁ = 30 Н', Offset(o.dx - 28, (o.dy + top.dy) / 2), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, 'F₂ = 40 Н', Offset((o.dx + right.dx) / 2, o.dy + 14), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, 'F = ?', Offset((o.dx + diag.dx) / 2 - 14, (o.dy + diag.dy) / 2 - 10), t, color: t.accent);
+  drawPillLabel(canvas, '|F| = √(30² + 40²)', Offset(w * 0.82, h * 0.48), t, color: t.accent, fontSize: 10);
+}
+
+void _drawGeom9Semicircle(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.42, h * 0.78);
+  final r = math.min(w * 0.28, h * 0.56);
+  final axisPaint = Paint()..color = t.text.withValues(alpha: 0.55)..strokeWidth = 1.5;
+  drawArrow(canvas, Offset(o.dx - r - 20, o.dy), Offset(o.dx + r + 24, o.dy), axisPaint, headLength: 7);
+  drawArrow(canvas, Offset(o.dx, o.dy + 12), Offset(o.dx, o.dy - r - 20), axisPaint, headLength: 7);
+  canvas.drawArc(Rect.fromCircle(center: o, radius: r), math.pi, math.pi, false, t.fill);
+  canvas.drawArc(Rect.fromCircle(center: o, radius: r), math.pi, math.pi, false, t.stroke);
+  const a = 150 * math.pi / 180;
+  final m = Offset(o.dx + r * math.cos(a), o.dy - r * math.sin(a));
+  canvas.drawLine(o, m, t.auxStroke..strokeWidth = 2.4);
+  drawDashedLine(canvas, m, Offset(m.dx, o.dy), t.secondaryStroke);
+  drawDashedLine(canvas, m, Offset(o.dx, m.dy), t.auxStroke);
+  drawAngleArc(canvas, o, Offset(o.dx + r, o.dy), m, t.auxStroke, radius: 22);
+  drawPointDot(canvas, m, t.accent, t);
+  drawPillLabel(canvas, '150°', Offset(o.dx + 16, o.dy - 24), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'M', Offset(m.dx - 14, m.dy - 10), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'x < 0', Offset(m.dx, o.dy + 14), t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, 'sin 150° = ½\ncos 150° = −√3/2', Offset(w * 0.82, h * 0.44), t, color: t.primary, fontSize: 10);
+}
+
+void _drawGeom9CircleEq(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final origin = Offset(w * 0.50, h * 0.78);
+  final axisPaint = Paint()..color = t.text.withValues(alpha: 0.55)..strokeWidth = 1.5;
+  drawArrow(canvas, Offset(w * 0.12, origin.dy), Offset(w * 0.72, origin.dy), axisPaint, headLength: 7);
+  drawArrow(canvas, Offset(origin.dx, h * 0.90), Offset(origin.dx, h * 0.10), axisPaint, headLength: 7);
+  final c = Offset(w * 0.34, h * 0.44);
+  final r = h * 0.28;
+  canvas.drawCircle(c, r, t.fill);
+  canvas.drawCircle(c, r, t.stroke);
+  drawDashedLine(canvas, c, Offset(c.dx, origin.dy), t.mutedStroke);
+  drawDashedLine(canvas, c, Offset(origin.dx, c.dy), t.mutedStroke);
+  final p = Offset(c.dx - r * 0.75, c.dy - r * 0.66);
+  canvas.drawLine(c, p, t.auxStroke..strokeWidth = 2.2);
+  drawPointDot(canvas, c, t.accent, t);
+  drawPillLabel(canvas, '−4', Offset(c.dx, origin.dy + 13), t, fontSize: 10);
+  drawPillLabel(canvas, '7', Offset(origin.dx + 12, c.dy), t, fontSize: 10);
+  drawPillLabel(canvas, 'C(−4; 7)', Offset(c.dx + 4, c.dy + 16), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'R = ?', Offset((c.dx + p.dx) / 2 - 12, (c.dy + p.dy) / 2 - 8), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'R² = 64\n⇒ R = 8', Offset(w * 0.82, h * 0.44), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawGeom9Sector(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.38, h * 0.56);
+  final r = h * 0.38;
+  canvas.drawCircle(o, r, t.fill);
+  canvas.drawCircle(o, r, t.mutedStroke);
+  final rect = Rect.fromCircle(center: o, radius: r);
+  final sector = Path()..moveTo(o.dx, o.dy)..arcTo(rect, -math.pi / 2, math.pi / 2, false)..close();
+  canvas.drawPath(sector, t.auxFill);
+  canvas.drawPath(sector, t.auxStroke..strokeWidth = 2.5);
+  drawRightAngleMarker(canvas, o, const Offset(1, 0), const Offset(0, -1), t.auxStroke);
+  drawPointDot(canvas, o, t.primary, t);
+  drawPillLabel(canvas, '90°', Offset(o.dx + 24, o.dy - 20), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'R = 6 см', Offset(o.dx + r * 0.52, o.dy + 14), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, 'Четверть круга\nS = π·6² / 4 = ?', Offset(w * 0.78, h * 0.46), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawGeom9Polygon(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.38, h * 0.50);
+  final R = h * 0.38;
+  final r = R / math.sqrt(2);
+  canvas.drawCircle(o, R, t.fill);
+  canvas.drawCircle(o, R, t.stroke);
+  final rect = Rect.fromCenter(center: o, width: 2 * r, height: 2 * r);
+  canvas.drawRect(rect, t.secondaryFill);
+  canvas.drawRect(rect, t.stroke);
+  canvas.drawCircle(o, r, t.secondaryStroke);
+  canvas.drawLine(o, rect.topRight, t.auxStroke..strokeWidth = 2.2);
+  final midR = Offset(rect.right, o.dy);
+  canvas.drawLine(o, midR, t.secondaryStroke..strokeWidth = 2.2);
+  drawAngleArc(canvas, o, midR, rect.topRight, t.auxStroke, radius: 22);
+  drawPointDot(canvas, o, t.primary, t);
+  drawPillLabel(canvas, 'R = 8', Offset((o.dx + rect.right) / 2 - 4, (o.dy + rect.top) / 2 - 12), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'r = ?', Offset((o.dx + rect.right) / 2, o.dy + 12), t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, '45°', Offset(o.dx + 32, o.dy - 12), t, color: t.accent, fontSize: 9.5);
+  drawPillLabel(canvas, 'r = R · cos 45°', Offset(w * 0.79, h * 0.48), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawGeom9VecChain(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final m = Offset(w * 0.14, h * 0.74);
+  final n = Offset(w * 0.32, h * 0.24);
+  final k = Offset(w * 0.64, h * 0.28);
+  final p = Offset(w * 0.84, h * 0.74);
+  drawArrow(canvas, m, n, t.stroke);
+  drawArrow(canvas, n, k, t.stroke);
+  drawArrow(canvas, k, p, t.stroke);
+  drawArrow(canvas, m, p, t.auxStroke..strokeWidth = 2.6);
+  drawDashedLine(canvas, m, k, t.mutedStroke);
+  drawPillLabel(canvas, 'M', Offset(m.dx - 12, m.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'N', Offset(n.dx - 12, n.dy - 10), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'K', Offset(k.dx + 12, k.dy - 10), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'P', Offset(p.dx + 12, p.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'MN + NK + KP = MP', Offset(w * 0.50, h * 0.86), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawGeom9VecSub(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.20, h * 0.78);
+  final b = Offset(w * 0.46, h * 0.22);
+  final c = Offset(w * 0.80, h * 0.78);
+  drawArrow(canvas, a, b, t.stroke);
+  drawArrow(canvas, a, c, t.secondaryStroke);
+  drawArrow(canvas, b, c, t.auxStroke..strokeWidth = 2.5);
+  drawPillLabel(canvas, 'A', Offset(a.dx - 14, a.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'B', Offset(b.dx, b.dy - 14), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'C', Offset(c.dx + 14, c.dy), t, fontSize: 10.5);
+  drawPillLabel(canvas, 'a', Offset((a.dx + b.dx) / 2 - 14, (a.dy + b.dy) / 2), t, color: t.primary);
+  drawPillLabel(canvas, 'b', Offset((a.dx + c.dx) / 2, a.dy + 14), t, color: t.secondary);
+  drawPillLabel(canvas, 'BC = b − a', Offset((b.dx + c.dx) / 2 + 24, (b.dy + c.dy) / 2 - 8), t, color: t.accent);
+}
+
+void _drawGeom9CoordDist(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final pA = Offset(w * 0.20, h * 0.72);
+  final pB = Offset(w * 0.58, h * 0.22);
+  final pC = Offset(pB.dx, pA.dy);
+  canvas.drawPath(Path()..moveTo(pA.dx, pA.dy)..lineTo(pC.dx, pC.dy)..lineTo(pB.dx, pB.dy)..close(), t.fill);
+  drawDashedLine(canvas, pA, pC, t.secondaryStroke);
+  drawDashedLine(canvas, pC, pB, t.secondaryStroke);
+  canvas.drawLine(pA, pB, t.auxStroke..strokeWidth = 2.6);
+  drawRightAngleMarker(canvas, pC, const Offset(-1, 0), const Offset(0, -1), t.mutedStroke);
+  drawPointDot(canvas, pA, t.primary, t);
+  drawPointDot(canvas, pB, t.accent, t);
+  drawPillLabel(canvas, 'A(−2; 3)', Offset(pA.dx, pA.dy + 16), t, color: t.primary, fontSize: 10);
+  drawPillLabel(canvas, 'B(4; 11)', Offset(pB.dx + 22, pB.dy - 6), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, 'Δx = 6', Offset((pA.dx + pC.dx) / 2, pC.dy + 14), t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, 'Δy = 8', Offset(pC.dx + 24, (pC.dy + pB.dy) / 2), t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, 'AB = √(6² + 8²)', Offset(w * 0.82, h * 0.50), t, color: t.accent, fontSize: 10);
+}
+
+void _drawGeom9Area8_12_30(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.18, h * 0.78);
+  final c = Offset(w * 0.82, h * 0.78);
+  final b = Offset(w * 0.48, h * 0.26);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.fill);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.stroke);
+  drawAngleArc(canvas, a, c, b, t.auxStroke, radius: 26);
+  drawPillLabel(canvas, '30°', Offset(a.dx + 38, a.dy - 14), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '8 см', Offset((a.dx + b.dx) / 2 - 20, (a.dy + b.dy) / 2), t, color: t.primary);
+  drawPillLabel(canvas, '12 см', Offset((a.dx + c.dx) / 2, a.dy + 14), t, color: t.primary);
+  drawPillLabel(canvas, 'S = ½ · 8 · 12 · sin 30°', Offset(w * 0.72, h * 0.24), t, color: t.accent, fontSize: 10);
+}
+
+void _drawGeom9Sin12_60(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final o = Offset(w * 0.40, h * 0.50);
+  final r = h * 0.38;
+  canvas.drawCircle(o, r, t.fill);
+  canvas.drawCircle(o, r, t.mutedStroke);
+  final a = Offset(o.dx - r * 0.35, o.dy - r * 0.94);
+  final b = Offset(o.dx - r * 0.86, o.dy + r * 0.50);
+  final c = Offset(o.dx + r * 0.86, o.dy + r * 0.50);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.stroke);
+  drawAngleArc(canvas, a, b, c, t.auxStroke, radius: 22);
+  drawPointDot(canvas, o, t.secondary, t);
+  drawPillLabel(canvas, '60°', Offset(a.dx + 2, a.dy + 30), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, 'a = 12 см', Offset((b.dx + c.dx) / 2, b.dy + 14), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, '2R = 12 / sin 60°', Offset(w * 0.80, h * 0.48), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawGeom9Cos5_8_60(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.20, h * 0.78);
+  final b = Offset(w * 0.44, h * 0.24);
+  final c = Offset(w * 0.80, h * 0.78);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.fill);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.stroke);
+  drawAngleArc(canvas, a, c, b, t.auxStroke, radius: 24);
+  drawPillLabel(canvas, '60°', Offset(a.dx + 34, a.dy - 14), t, color: t.accent, fontSize: 10.5);
+  drawPillLabel(canvas, '5 см', Offset((a.dx + b.dx) / 2 - 20, (a.dy + b.dy) / 2), t, color: t.primary);
+  drawPillLabel(canvas, '8 см', Offset((a.dx + c.dx) / 2, a.dy + 14), t, color: t.primary);
+  drawPillLabel(canvas, 'a = ?', Offset((b.dx + c.dx) / 2 + 20, (b.dy + c.dy) / 2 - 8), t, color: t.accent);
+}
+
+void _drawGeom9Median18(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.18, h * 0.80), b = Offset(w * 0.44, h * 0.18), c = Offset(w * 0.74, h * 0.80);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.fill);
+  canvas.drawPath(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy)..lineTo(c.dx, c.dy)..close(), t.stroke);
+  final mAC = Offset((a.dx + c.dx) / 2, a.dy);
+  final mAB = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
+  final mBC = Offset((b.dx + c.dx) / 2, (b.dy + c.dy) / 2);
+  drawDashedLine(canvas, a, mBC, t.mutedStroke);
+  drawDashedLine(canvas, c, mAB, t.mutedStroke);
+  canvas.drawLine(b, mAC, t.auxStroke..strokeWidth = 2.5);
+  final g = Offset((a.dx + b.dx + c.dx) / 3, (a.dy + b.dy + c.dy) / 3);
+  drawPointDot(canvas, g, t.accent, t);
+  drawPillLabel(canvas, '2 части (?)', Offset(b.dx + 40, (b.dy + g.dy) / 2), t, color: t.accent, fontSize: 10);
+  drawPillLabel(canvas, '1 часть', Offset(mAC.dx + 34, (g.dy + mAC.dy) / 2), t, color: t.secondary, fontSize: 10);
+  drawPillLabel(canvas, 'Медиана = 18 см\nотношение 2 : 1', Offset(w * 0.82, h * 0.28), t, color: t.primary, fontSize: 10);
 }

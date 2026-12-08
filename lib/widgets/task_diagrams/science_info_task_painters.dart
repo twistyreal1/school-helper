@@ -105,6 +105,29 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
     case 'bio_task_amniotic_egg':
       _drawAmnioticEgg(canvas, size, t);
       return true;
+
+    // --- БИОЛОГИЯ 7 / 9, ХИМИЯ 9, ГЕОГРАФИЯ 9 ---
+    case 'bio7_plant_cell':
+      _drawPlantCellBio7(canvas, size, t);
+      return true;
+    case 'bio9_punnett':
+      _drawPunnettSquareBio9(canvas, size, t);
+      return true;
+    case 'bio9_mitosis_meiosis':
+      _drawMitosisVsMeiosisBio9(canvas, size, t);
+      return true;
+    case 'bio9_protein_synthesis':
+      _drawProteinSynthesisBio9(canvas, size, t);
+      return true;
+    case 'chem9_allotropy':
+      _drawCarbonAllotropyChem9(canvas, size, t);
+      return true;
+    case 'chem9_electrolysis':
+      _drawElectrolysisChem9(canvas, size, t);
+      return true;
+    case 'geo9_age_pyramid':
+      _drawAgePyramidGeo9(canvas, size, t);
+      return true;
     default:
       return false;
   }
@@ -641,4 +664,335 @@ void _drawFanoTree(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPillLabel(canvas, 'Б (10)', r2l, t, color: t.secondary, fontSize: 11);
   drawPillLabel(canvas, 'В (11)', r2r, t, color: t.secondary, fontSize: 11);
   drawPillLabel(canvas, 'Условие Фано:\nни один код не является\nначалом другого', Offset(w * 0.84, h * 0.44), t, color: t.primary, fontSize: 9.5);
+}
+
+void _drawPlantCellBio7(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final cellRect = Rect.fromCenter(
+    center: Offset(w * 0.27, h * 0.50),
+    width: w * 0.44,
+    height: h * 0.78,
+  );
+  // Клеточная стенка + мембрана
+  canvas.drawRRect(RRect.fromRectAndRadius(cellRect, const Radius.circular(18)), t.secondaryFill);
+  canvas.drawRRect(RRect.fromRectAndRadius(cellRect, const Radius.circular(18)), t.secondaryStroke..strokeWidth = 3.0);
+  canvas.drawRRect(
+    RRect.fromRectAndRadius(cellRect.deflate(5.5), const Radius.circular(13)),
+    t.mutedStroke,
+  );
+
+  // Крупная центральная вакуоль
+  final vac = RRect.fromRectAndRadius(
+    Rect.fromLTRB(w * 0.10, h * 0.36, w * 0.29, h * 0.80),
+    const Radius.circular(12),
+  );
+  canvas.drawRRect(vac, t.fill);
+  canvas.drawRRect(vac, t.stroke);
+
+  // Ядро с ядрышком
+  final nuc = Offset(w * 0.39, h * 0.36);
+  final nucR = math.min(w * 0.055, 16.0);
+  canvas.drawCircle(nuc, nucR, t.auxFill);
+  canvas.drawCircle(nuc, nucR, t.auxStroke);
+  drawPointDot(canvas, nuc, t.accent, t, r: 4.0);
+
+  // Хлоропласты
+  for (final cp in [Offset(w * 0.19, h * 0.23), Offset(w * 0.39, h * 0.72)]) {
+    final cpRect = Rect.fromCenter(center: cp, width: 26, height: 13);
+    canvas.drawOval(cpRect, t.secondaryFill);
+    canvas.drawOval(cpRect, t.secondaryStroke);
+    canvas.drawLine(Offset(cp.dx - 7, cp.dy), Offset(cp.dx + 7, cp.dy), t.secondaryStroke..strokeWidth = 1.2);
+  }
+
+  // Выноски справа
+  final lx = w * 0.76;
+  drawDashedLine(canvas, Offset(cellRect.right, h * 0.18), Offset(lx - w * 0.14, h * 0.16), t.mutedStroke, dashLength: 4, gapLength: 3);
+  drawDashedLine(canvas, Offset(nuc.dx + nucR, nuc.dy), Offset(lx - w * 0.11, h * 0.39), t.mutedStroke, dashLength: 4, gapLength: 3);
+  drawDashedLine(canvas, Offset(vac.right, h * 0.59), Offset(lx - w * 0.11, h * 0.61), t.mutedStroke, dashLength: 4, gapLength: 3);
+  drawDashedLine(canvas, Offset(w * 0.39 + 13, h * 0.72), Offset(lx - w * 0.12, h * 0.83), t.mutedStroke, dashLength: 4, gapLength: 3);
+
+  drawPillLabel(canvas, 'Клеточная стенка', Offset(lx, h * 0.16), t, color: t.secondary, fontSize: 9.5);
+  drawPillLabel(canvas, 'Ядро (ДНК)', Offset(lx, h * 0.39), t, color: t.accent, fontSize: 9.5);
+  drawPillLabel(canvas, 'Крупная вакуоль', Offset(lx, h * 0.61), t, color: t.primary, fontSize: 9.5);
+  drawPillLabel(canvas, 'Хлоропласты', Offset(lx, h * 0.83), t, color: t.secondary, fontSize: 9.5);
+}
+
+void _drawPunnettSquareBio9(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawPillLabel(canvas, 'P: ♀ Aa × ♂ Aa', Offset(w * 0.26, h * 0.13), t, color: t.primary, fontSize: 10);
+
+  final left = w * 0.06;
+  final top = h * 0.24;
+  final cellW = w * 0.135;
+  final cellH = h * 0.215;
+  final grid = [
+    ['♀\\♂', 'A', 'a'],
+    ['A', 'AA', 'Aa'],
+    ['a', 'Aa', 'aa'],
+  ];
+
+  for (int r = 0; r < 3; r++) {
+    for (int c = 0; c < 3; c++) {
+      final rect = Rect.fromLTWH(left + c * cellW, top + r * cellH, cellW - 2, cellH - 2);
+      final rrect = RRect.fromRectAndRadius(rect, const Radius.circular(6));
+      final isHeader = r == 0 || c == 0;
+      final isRecessive = r == 2 && c == 2;
+      canvas.drawRRect(
+        rrect,
+        isHeader ? t.secondaryFill : (isRecessive ? t.auxFill : t.fill),
+      );
+      canvas.drawRRect(
+        rrect,
+        isHeader ? t.secondaryStroke : (isRecessive ? t.auxStroke : t.stroke),
+      );
+      drawPlainText(
+        canvas,
+        grid[r][c],
+        rect.center,
+        t,
+        color: isHeader ? t.secondary : (isRecessive ? t.accent : t.primary),
+        fontSize: isHeader ? 10 : 11.5,
+      );
+    }
+  }
+
+  final rx = w * 0.74;
+  drawPlainText(canvas, 'F₁ Расщепление:', Offset(rx, h * 0.20), t, color: t.primary, fontSize: 10.5);
+  drawPillLabel(canvas, 'Фенотип  3 : 1\n(3 домин. : 1 рецесс.)', Offset(rx, h * 0.48), t, color: t.secondary, fontSize: 9.8);
+  drawPillLabel(canvas, 'Генотип  1 : 2 : 1\n(1 AA : 2 Aa : 1 aa)', Offset(rx, h * 0.78), t, color: t.accent, fontSize: 9.8);
+}
+
+void _drawMitosisVsMeiosisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
+
+  // Левая половина: Митоз
+  drawPillLabel(canvas, 'Митоз (сомат.)', Offset(w * 0.24, h * 0.13), t, color: t.primary, fontSize: 10);
+  final mParent = Offset(w * 0.11, h * 0.48);
+  canvas.drawCircle(mParent, 15, t.fill);
+  canvas.drawCircle(mParent, 15, t.stroke);
+  drawPlainText(canvas, '2n', mParent, t, color: t.primary, fontSize: 11);
+
+  for (final dy in [h * 0.34, h * 0.62]) {
+    final child = Offset(w * 0.35, dy);
+    drawArrow(canvas, Offset(mParent.dx + 16, mParent.dy), Offset(child.dx - 14, child.dy), t.stroke, headLength: 6);
+    canvas.drawCircle(child, 12.5, t.fill);
+    canvas.drawCircle(child, 12.5, t.stroke);
+    drawPlainText(canvas, '2n', child, t, color: t.primary, fontSize: 10);
+  }
+  drawPillLabel(canvas, '2n → 2n (2 клетки)', Offset(w * 0.24, h * 0.87), t, color: t.primary, fontSize: 9.5);
+
+  // Правая половина: Мейоз
+  drawPillLabel(canvas, 'Мейоз (гаметы)', Offset(w * 0.75, h * 0.13), t, color: t.accent, fontSize: 10);
+  final meParent = Offset(w * 0.59, h * 0.48);
+  canvas.drawCircle(meParent, 14, t.fill);
+  canvas.drawCircle(meParent, 14, t.stroke);
+  drawPlainText(canvas, '2n', meParent, t, color: t.primary, fontSize: 10.5);
+
+  final midYs = [h * 0.34, h * 0.62];
+  final endYs = [h * 0.27, h * 0.41, h * 0.55, h * 0.69];
+  for (int i = 0; i < 2; i++) {
+    final mid = Offset(w * 0.74, midYs[i]);
+    drawArrow(canvas, Offset(meParent.dx + 15, meParent.dy), Offset(mid.dx - 11, mid.dy), t.secondaryStroke, headLength: 5);
+    canvas.drawCircle(mid, 10, t.secondaryFill);
+    canvas.drawCircle(mid, 10, t.secondaryStroke);
+    drawPlainText(canvas, 'n', mid, t, color: t.secondary, fontSize: 9.5);
+
+    for (int j = 0; j < 2; j++) {
+      final end = Offset(w * 0.90, endYs[i * 2 + j]);
+      drawArrow(canvas, Offset(mid.dx + 11, mid.dy), Offset(end.dx - 10, end.dy), t.auxStroke, headLength: 5);
+      canvas.drawCircle(end, 8.5, t.auxFill);
+      canvas.drawCircle(end, 8.5, t.auxStroke);
+      drawPlainText(canvas, 'n', end, t, color: t.accent, fontSize: 9);
+    }
+  }
+  drawPillLabel(canvas, '2n → n (4 клетки)', Offset(w * 0.75, h * 0.87), t, color: t.accent, fontSize: 9.5);
+}
+
+void _drawProteinSynthesisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+
+  // Мини-иконка двойной спирали ДНК
+  final dna1 = Path();
+  final dna2 = Path();
+  for (int i = 0; i <= 20; i++) {
+    final x = w * 0.08 + i * (w * 0.14 / 20);
+    final phase = i * 0.35;
+    final y1 = h * 0.28 + math.sin(phase) * 7;
+    final y2 = h * 0.28 - math.sin(phase) * 7;
+    if (i == 0) {
+      dna1.moveTo(x, y1);
+      dna2.moveTo(x, y2);
+    } else {
+      dna1.lineTo(x, y1);
+      dna2.lineTo(x, y2);
+    }
+  }
+  canvas.drawPath(dna1, t.stroke);
+  canvas.drawPath(dna2, t.secondaryStroke);
+  drawPillLabel(canvas, 'ДНК\n(ген)', Offset(w * 0.15, h * 0.56), t, color: t.primary, fontSize: 10);
+
+  // Стрелка 1: Транскрипция
+  drawArrow(canvas, Offset(w * 0.25, h * 0.56), Offset(w * 0.38, h * 0.56), t.auxStroke, headLength: 6);
+  drawPillLabel(canvas, 'Транскрипция', Offset(w * 0.315, h * 0.18), t, color: t.accent, fontSize: 9.2);
+
+  // Мини-иконка одноцепочечной иРНК
+  final rna = Path();
+  for (int i = 0; i <= 20; i++) {
+    final x = w * 0.42 + i * (w * 0.14 / 20);
+    final y = h * 0.28 + math.sin(i * 0.45) * 6;
+    if (i == 0) {
+      rna.moveTo(x, y);
+    } else {
+      rna.lineTo(x, y);
+    }
+  }
+  canvas.drawPath(rna, t.secondaryStroke);
+  drawPillLabel(canvas, 'иРНК\n(кодоны)', Offset(w * 0.49, h * 0.56), t, color: t.secondary, fontSize: 10);
+
+  // Стрелка 2: Трансляция
+  drawArrow(canvas, Offset(w * 0.60, h * 0.56), Offset(w * 0.72, h * 0.56), t.auxStroke, headLength: 6);
+  drawPillLabel(canvas, 'Трансляция', Offset(w * 0.665, h * 0.18), t, color: t.accent, fontSize: 9.2);
+
+  // Рибосома + цепочка аминокислот (белок)
+  canvas.drawOval(Rect.fromCenter(center: Offset(w * 0.83, h * 0.29), width: 32, height: 18), t.auxFill);
+  canvas.drawOval(Rect.fromCenter(center: Offset(w * 0.83, h * 0.29), width: 32, height: 18), t.auxStroke);
+  for (int i = 0; i < 4; i++) {
+    drawPointDot(canvas, Offset(w * 0.88 + i * 8, h * 0.25 - (i % 2) * 4), i.isEven ? t.accent : t.secondary, t, r: 3.8);
+  }
+  drawPillLabel(canvas, 'Белок\n(рибосома)', Offset(w * 0.84, h * 0.56), t, color: t.accent, fontSize: 10);
+
+  drawPillLabel(canvas, 'Ядро: ДНК → иРНК  |  Цитоплазма: иРНК → Белок', Offset(w * 0.50, h * 0.86), t, color: t.primary, fontSize: 9.3);
+}
+
+void _drawCarbonAllotropyChem9(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
+
+  // Алмаз: тетраэдр
+  final cxL = w * 0.25;
+  drawPillLabel(canvas, 'Алмаз (sp³)', Offset(cxL, h * 0.14), t, color: t.primary, fontSize: 10);
+  final apex = Offset(cxL, h * 0.27);
+  final center = Offset(cxL, h * 0.47);
+  final left = Offset(cxL - w * 0.11, h * 0.59);
+  final right = Offset(cxL + w * 0.11, h * 0.59);
+  final front = Offset(cxL, h * 0.67);
+  for (final e in [(apex, left), (apex, right), (apex, front), (left, right), (left, front), (right, front)]) {
+    canvas.drawLine(e.$1, e.$2, t.mutedStroke);
+  }
+  for (final v in [apex, left, right, front]) {
+    canvas.drawLine(center, v, t.stroke);
+    drawPointDot(canvas, v, t.primary, t, r: 4.5);
+  }
+  drawPointDot(canvas, center, t.accent, t, r: 5.0);
+  drawPillLabel(canvas, 'Тетраэдр • сверхтвёрдый,\nдиэлектрик', Offset(cxL, h * 0.85), t, color: t.primary, fontSize: 9.3);
+
+  // Графит: слои
+  final cxR = w * 0.75;
+  drawPillLabel(canvas, 'Графит (sp²)', Offset(cxR, h * 0.14), t, color: t.accent, fontSize: 10);
+  final ys = [h * 0.36, h * 0.58];
+  final xs = [cxR - w * 0.15, cxR - w * 0.075, cxR, cxR + w * 0.075, cxR + w * 0.15];
+  for (int row = 0; row < 2; row++) {
+    final pts = <Offset>[];
+    for (int i = 0; i < xs.length; i++) {
+      pts.add(Offset(xs[i], ys[row] + (i.isOdd ? -6 : 6)));
+    }
+    for (int i = 0; i < pts.length - 1; i++) {
+      canvas.drawLine(pts[i], pts[i + 1], t.auxStroke);
+    }
+    for (final p in pts) {
+      drawPointDot(canvas, p, t.accent, t, r: 4.0);
+    }
+  }
+  for (int i = 0; i < xs.length; i += 2) {
+    final off = i.isOdd ? -6.0 : 6.0;
+    drawDashedLine(canvas, Offset(xs[i], ys[0] + off), Offset(xs[i], ys[1] + off), t.mutedStroke, dashLength: 4, gapLength: 3);
+  }
+  drawPillLabel(canvas, 'Слои • мягкий,\nпроводит ток', Offset(cxR, h * 0.85), t, color: t.accent, fontSize: 9.3);
+}
+
+void _drawElectrolysisChem9(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  // Источник тока
+  drawPillLabel(canvas, '−  Источник тока =  +', Offset(w * 0.30, h * 0.14), t, color: t.secondary, fontSize: 9.5);
+
+  // Электролитическая ванна
+  final bath = Rect.fromLTRB(w * 0.10, h * 0.34, w * 0.50, h * 0.82);
+  final liq = Rect.fromLTRB(bath.left, h * 0.44, bath.right, bath.bottom);
+  canvas.drawRect(liq, t.fill);
+  canvas.drawLine(Offset(bath.left, h * 0.44), Offset(bath.right, h * 0.44), t.mutedStroke);
+  final wall = Path()
+    ..moveTo(bath.left, bath.top)
+    ..lineTo(bath.left, bath.bottom)
+    ..lineTo(bath.right, bath.bottom)
+    ..lineTo(bath.right, bath.top);
+  canvas.drawPath(wall, t.stroke);
+
+  // Катод (-) и Анод (+)
+  final kx = w * 0.21, ax = w * 0.39;
+  canvas.drawLine(Offset(kx, h * 0.22), Offset(kx, h * 0.74), t.stroke..strokeWidth = 4.0);
+  canvas.drawLine(Offset(ax, h * 0.22), Offset(ax, h * 0.74), t.auxStroke..strokeWidth = 4.0);
+  // Пузырьки газа
+  for (final dy in [0.64, 0.54, 0.40]) {
+    drawPointDot(canvas, Offset(kx + 8, h * dy), t.primary, t, r: 3.0, hollow: true);
+    drawPointDot(canvas, Offset(ax - 8, h * dy), t.accent, t, r: 3.0, hollow: true);
+  }
+  drawPlainText(canvas, 'Катод (−)', Offset(kx, h * 0.90), t, color: t.primary, fontSize: 9.5);
+  drawPlainText(canvas, 'Анод (+)', Offset(ax, h * 0.90), t, color: t.accent, fontSize: 9.5);
+
+  // Пояснения справа
+  final rx = w * 0.76;
+  drawPillLabel(canvas, 'Катод (−): восстановление\nКатионы⁺ (Na⁺, Cu²⁺, H⁺)', Offset(rx, h * 0.28), t, color: t.primary, fontSize: 9.3);
+  drawPillLabel(canvas, 'Анод (+): окисление\nАнионы⁻ (Cl⁻, OH⁻)', Offset(rx, h * 0.56), t, color: t.accent, fontSize: 9.3);
+  drawPillLabel(canvas, 'Сбор газов / получение\nактивных металлов', Offset(rx, h * 0.83), t, color: t.secondary, fontSize: 9.3);
+}
+
+void _drawAgePyramidGeo9(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
+
+  void drawHalfPyramid({
+    required double cx,
+    required List<double> halfWidths,
+    required Color rightColor,
+    required Paint rightFill,
+    required Paint rightStroke,
+  }) {
+    canvas.drawLine(Offset(cx, h * 0.23), Offset(cx, h * 0.74), t.mutedStroke);
+    drawPlainText(canvas, 'М', Offset(cx - 14, h * 0.23), t, color: t.primary, fontSize: 9);
+    drawPlainText(canvas, 'Ж', Offset(cx + 14, h * 0.23), t, color: rightColor, fontSize: 9);
+    const barH = 12.0;
+    for (int i = 0; i < halfWidths.length; i++) {
+      final y = h * 0.69 - i * (h * 0.095);
+      final hw = halfWidths[i];
+      final leftBar = Rect.fromLTRB(cx - hw, y - barH / 2, cx, y + barH / 2);
+      final rightBar = Rect.fromLTRB(cx, y - barH / 2, cx + hw, y + barH / 2);
+      canvas.drawRect(leftBar, t.fill);
+      canvas.drawRect(leftBar, t.stroke..strokeWidth = 1.4);
+      canvas.drawRect(rightBar, rightFill);
+      canvas.drawRect(rightBar, rightStroke..strokeWidth = 1.4);
+    }
+  }
+
+  // Левая: расширяющийся тип
+  drawPillLabel(canvas, 'Расширяющийся тип', Offset(w * 0.25, h * 0.13), t, color: t.secondary, fontSize: 9.5);
+  drawHalfPyramid(
+    cx: w * 0.25,
+    halfWidths: [w * 0.18, w * 0.145, w * 0.11, w * 0.075, w * 0.04],
+    rightColor: t.secondary,
+    rightFill: t.secondaryFill,
+    rightStroke: t.secondaryStroke,
+  );
+  drawPillLabel(canvas, 'Высокая рождаемость,\nмного детей', Offset(w * 0.25, h * 0.86), t, color: t.secondary, fontSize: 9.3);
+
+  // Правая: сужающийся тип
+  drawPillLabel(canvas, 'Сужающийся тип', Offset(w * 0.75, h * 0.13), t, color: t.accent, fontSize: 9.5);
+  drawHalfPyramid(
+    cx: w * 0.75,
+    halfWidths: [w * 0.08, w * 0.125, w * 0.155, w * 0.125, w * 0.085],
+    rightColor: t.accent,
+    rightFill: t.auxFill,
+    rightStroke: t.auxStroke,
+  );
+  drawPillLabel(canvas, 'Низкая рождаемость,\nстарение населения', Offset(w * 0.75, h * 0.86), t, color: t.accent, fontSize: 9.3);
 }
