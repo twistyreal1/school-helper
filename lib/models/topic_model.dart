@@ -110,6 +110,18 @@ class ProblemDano {
   });
 }
 
+class TraceTableData {
+  final String title;
+  final List<String> headers;
+  final List<List<String>> rows;
+
+  const TraceTableData({
+    this.title = 'Таблица трассировки (шаги выполнения)',
+    required this.headers,
+    required this.rows,
+  });
+}
+
 class ExampleItem {
   final String task;
   final List<String> steps;
@@ -118,6 +130,7 @@ class ExampleItem {
   final String? imageAsset;
   final String? diagramCaption;
   final ProblemDano? dano;
+  final TraceTableData? traceTable;
 
   const ExampleItem({
     required this.task,
@@ -127,6 +140,7 @@ class ExampleItem {
     this.imageAsset,
     this.diagramCaption,
     this.dano,
+    this.traceTable,
   });
 }
 

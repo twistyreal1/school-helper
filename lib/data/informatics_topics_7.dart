@@ -161,6 +161,15 @@ const List<Topic> informaticsTopics7 = [
           'Применяем формулу: N = m^l = 3^3 = 27.',
         ],
         answer: '27 символов',
+        dano: ProblemDano(
+          given: ['m = 3 (цифры 0, 1, 2)', 'l = 3'],
+          find: 'N - ?',
+          solution: [
+            'N = m^l',
+            'N = 3³ = 27',
+          ],
+          answer: 'N = 27 символов',
+        ),
       ),
     ],
     tags: [
@@ -218,6 +227,15 @@ const List<Topic> informaticsTopics7 = [
           'Количество состояний N = 2^n = 2^5 = 32.',
         ],
         answer: '32 состояния',
+        dano: ProblemDano(
+          given: ['n = 5 бит', 'm = 2 (двоичный алфавит)'],
+          find: 'N - ?',
+          solution: [
+            'N = 2ⁿ',
+            'N = 2⁵ = 32',
+          ],
+          answer: 'N = 32 состояния',
+        ),
       ),
     ],
     tags: [
@@ -280,6 +298,18 @@ const List<Topic> informaticsTopics7 = [
           'Переводим биты в байты: I = 3072 / 8 = 384 байта.',
         ],
         answer: '384 байта',
+        dano: ProblemDano(
+          given: ['K = 512 символов', 'N = 64 символа'],
+          find: 'I (байт) - ?',
+          solution: [
+            'N = 2^i ⇒ 64 = 2⁶ ⇒ i = 6 бит',
+            'I = K · i = 512 · 6 = 3072 бит',
+            'I = 3072 / 8 = 384 байта',
+          ],
+          answer: 'I = 384 байта',
+        ),
+        diagramType: 'inf_task_units_ladder',
+        diagramCaption: 'Лестница единиц измерения информации: переход от бит к байтам (÷ 8)',
       ),
     ],
     tags: [
@@ -564,6 +594,18 @@ const List<Topic> informaticsTopics7 = [
           't = 200 Мбит / 40 Мбит/с = 5 секунд.',
         ],
         answer: '5 секунд',
+        dano: ProblemDano(
+          given: ['Q = 25 Мбайт', 'v = 40 Мбит/с'],
+          si: ['Q = 25 · 8 = 200 Мбит'],
+          find: 't - ?',
+          solution: [
+            'Q = v · t ⇒ t = Q / v',
+            't = 200 Мбит / 40 Мбит/с = 5 с',
+          ],
+          answer: 't = 5 с',
+        ),
+        diagramType: 'inf_task_units_ladder',
+        diagramCaption: 'Перевод объема файла из Мбайт в Мбит (× 8) перед расчетом времени',
       ),
     ],
     tags: [
@@ -941,6 +983,19 @@ const List<Topic> informaticsTopics7 = [
           'Переводим в Кбайты: I = 40960 / 1024 = 40 Кбайт.',
         ],
         answer: '40 Кбайт',
+        dano: ProblemDano(
+          given: ['Стр = 10', 'Стрк = 32', 'Симв = 64', 'i = 16 бит'],
+          si: ['i = 16 / 8 = 2 байта'],
+          find: 'I (Кбайт) - ?',
+          solution: [
+            'K = Стр · Стрк · Симв = 10 · 32 · 64 = 20 480 символов',
+            'I = K · i = 20 480 · 2 = 40 960 байт',
+            'I = 40 960 / 1024 = 40 Кбайт',
+          ],
+          answer: 'I = 40 Кбайт',
+        ),
+        diagramType: 'inf_task_units_ladder',
+        diagramCaption: 'Перевод единиц информации: биты → байты (÷ 8) → Кбайты (÷ 1024)',
       ),
     ],
     tags: [
@@ -1009,6 +1064,19 @@ const List<Topic> informaticsTopics7 = [
           'Переводим в Мбайты: 2304 / 1024 = 2.25 Мбайт.',
         ],
         answer: '2.25 Мбайт',
+        dano: ProblemDano(
+          given: ['X = 1024 пикселя', 'Y = 768 пикселей', 'i = 24 бита'],
+          si: ['i = 24 / 8 = 3 байта'],
+          find: 'I (Мбайт) - ?',
+          solution: [
+            'K = X · Y = 1024 · 768 = 786 432 пикселя',
+            'I = K · i = 786 432 · 3 = 2 359 296 байт',
+            'I = 2 359 296 / 1024 = 2304 Кбайт = 2304 / 1024 = 2.25 Мбайт',
+          ],
+          answer: 'I = 2.25 Мбайт',
+        ),
+        diagramType: 'inf_task_raster_vs_vector',
+        diagramCaption: 'Растровое изображение как сетка пикселей и формула объема I = M × N × i',
       ),
     ],
     tags: [
@@ -1057,6 +1125,8 @@ const List<Topic> informaticsTopics7 = [
           'Качество линий, четкость границ и кривизна останутся абсолютно идеальными без пикселизации.',
         ],
         answer: 'Качество не изменится (останется абсолютно четким и резким без пикселизации)',
+        diagramType: 'inf_task_raster_vs_vector',
+        diagramCaption: 'Сравнение растровой (пиксели) и векторной (формулы, масштаб без потерь) графики',
       ),
     ],
     tags: [
@@ -1169,6 +1239,19 @@ const List<Topic> informaticsTopics7 = [
           'Переводим в Мбайты: 1875 / 1024 = 1.83 Мбайт.',
         ],
         answer: '1875 Кбайт (около 1.83 Мбайт)',
+        dano: ProblemDano(
+          given: ['ν = 16 000 Гц', 'i = 16 бит', 't = 1 мин', 'k = 1 (моно)'],
+          si: ['i = 16 / 8 = 2 байта', 't = 60 с'],
+          find: 'I - ?',
+          solution: [
+            'I = ν · i · t · k',
+            'I = 16 000 · 2 · 60 · 1 = 1 920 000 байт',
+            'I = 1 920 000 / 1024 = 1875 Кбайт ≈ 1.83 Мбайт',
+          ],
+          answer: 'I = 1875 Кбайт (≈ 1.83 Мбайт)',
+        ),
+        diagramType: 'inf_task_sound_sampling',
+        diagramCaption: 'Дискретизация звуковой волны с частотой f (ν) и глубиной кодирования i',
       ),
     ],
     tags: [

@@ -8,6 +8,7 @@ import '../widgets/math_formula_widget.dart';
 import '../widgets/geometry_diagram_widget.dart';
 import '../widgets/task_illustration_widget.dart';
 import '../widgets/problem_dano_widget.dart';
+import '../widgets/trace_table_widget.dart';
 
 class TopicDetailScreen extends StatefulWidget {
   final Topic topic;
@@ -1815,6 +1816,11 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               dano: ex.dano!,
               accentColor: subject.primaryColor,
               isChemistry: _isChemistry,
+            ),
+          if (ex.traceTable != null)
+            TraceTableWidget(
+              table: ex.traceTable!,
+              accentColor: subject.primaryColor,
             ),
           const SizedBox(height: 16),
           Row(

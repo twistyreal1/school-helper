@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'task_paint_helpers.dart';
 
@@ -30,7 +31,7 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       _drawMetalVsIonicLattice(canvas, size, t);
       return true;
 
-    // --- ИНФОРМАТИКА 8 ---
+    // --- ИНФОРМАТИКА 7–9 ---
     case 'inf_task_dec_to_bin':
       _drawDecToBin37(canvas, size, t);
       return true;
@@ -45,6 +46,33 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       return true;
     case 'inf_task_loop_flow':
       _drawLoopFlowchart(canvas, size, t);
+      return true;
+    case 'inf_task_units_ladder':
+      _drawInfoUnitsLadder(canvas, size, t);
+      return true;
+    case 'inf_task_raster_vs_vector':
+      _drawRasterVsVector(canvas, size, t);
+      return true;
+    case 'inf_task_sound_sampling':
+      _drawSoundSampling(canvas, size, t);
+      return true;
+    case 'inf_task_logic_gates':
+      _drawLogicGates(canvas, size, t);
+      return true;
+    case 'inf_task_truth_table':
+      _drawTruthTableSchema(canvas, size, t);
+      return true;
+    case 'inf_task_graph_path':
+      _drawGraphShortestPath(canvas, size, t);
+      return true;
+    case 'inf_task_euler_sets':
+      _drawEulerSets(canvas, size, t);
+      return true;
+    case 'inf_task_excel_refs':
+      _drawExcelRefs(canvas, size, t);
+      return true;
+    case 'inf_task_fano_tree':
+      _drawFanoTree(canvas, size, t);
       return true;
 
     // --- ГЕОГРАФИЯ 8 ---
@@ -423,4 +451,194 @@ void _drawAmnioticEgg(Canvas canvas, Size size, TaskPaintTheme t) {
   canvas.drawCircle(Offset(c.dx - 12, c.dy - 6), 14, t.auxStroke);
   canvas.drawCircle(Offset(c.dx + 18, c.dy + 10), 12, t.secondaryFill);
   drawPillLabel(canvas, 'Зародыш в амнионе\n(водная оболочка)\n+ желток + скорлупа', Offset(w * 0.73, h * 0.50), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawInfoUnitsLadder(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final units = ['бит', 'байт', 'Кбайт', 'Мбайт', 'Гбайт'];
+  final mults = ['×8', '×1024', '×1024', '×1024'];
+  final stepX = w * 0.175;
+  final startX = w * 0.15;
+  for (int i = 0; i < units.length; i++) {
+    final cx = startX + i * stepX;
+    final cy = h * 0.72 - i * (h * 0.11);
+    final box = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset(cx, cy), width: 54, height: 26),
+      const Radius.circular(8),
+    );
+    canvas.drawRRect(box, i == 0 ? t.auxFill : t.fill);
+    canvas.drawRRect(box, i == 0 ? t.auxStroke : t.stroke);
+    drawPlainText(canvas, units[i], box.center, t, color: i == 0 ? t.accent : t.primary, fontSize: 10.5);
+    if (i < units.length - 1) {
+      final nx = startX + (i + 1) * stepX;
+      final ny = h * 0.72 - (i + 1) * (h * 0.11);
+      drawArrow(canvas, Offset(cx + 22, cy - 10), Offset(nx - 22, ny + 10), t.secondaryStroke, headLength: 5);
+      drawPlainText(canvas, mults[i], Offset((cx + nx) / 2 + 12, (cy + ny) / 2 + 12), t, color: t.secondary, fontSize: 9.5);
+    }
+  }
+  drawPillLabel(canvas, 'Крупнее → делим (÷) | Мельче → умножаем (×)', Offset(w * 0.50, h * 0.90), t, color: t.accent, fontSize: 10);
+}
+
+void _drawRasterVsVector(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  drawPillLabel(canvas, 'Растр (пиксели)', Offset(w * 0.25, h * 0.14), t, color: t.primary, fontSize: 10.5);
+  final gridX = w * 0.13, gridY = h * 0.28;
+  const cell = 16.0;
+  for (int r = 0; r < 4; r++) {
+    for (int c = 0; c < 5; c++) {
+      final rect = Rect.fromLTWH(gridX + c * cell, gridY + r * cell, cell, cell);
+      final filled = (r == 1 && (c >= 1 && c <= 3)) || (r == 2 && c == 2);
+      canvas.drawRect(rect, filled ? t.auxFill : t.fill);
+      canvas.drawRect(rect, t.mutedStroke);
+    }
+  }
+  drawPlainText(canvas, 'I = M × N × i', Offset(w * 0.25, h * 0.84), t, color: t.primary, fontSize: 10.5);
+
+  drawPillLabel(canvas, 'Вектор (формулы)', Offset(w * 0.74, h * 0.14), t, color: t.secondary, fontSize: 10.5);
+  final p0 = Offset(w * 0.60, h * 0.68);
+  final p1 = Offset(w * 0.70, h * 0.28);
+  final p2 = Offset(w * 0.88, h * 0.64);
+  final curve = Path()..moveTo(p0.dx, p0.dy)..quadraticBezierTo(p1.dx, p1.dy, p2.dx, p2.dy);
+  canvas.drawPath(curve, t.secondaryStroke..strokeWidth = 2.6);
+  canvas.drawLine(p0, p1, t.mutedStroke);
+  canvas.drawLine(p1, p2, t.mutedStroke);
+  for (final p in [p0, p1, p2]) {
+    drawPointDot(canvas, p, t.accent, t, r: 4.5);
+  }
+  drawPlainText(canvas, 'Масштаб без потерь', Offset(w * 0.74, h * 0.84), t, color: t.secondary, fontSize: 10.5);
+}
+
+void _drawSoundSampling(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final baseY = h * 0.56;
+  drawArrow(canvas, Offset(w * 0.08, baseY), Offset(w * 0.64, baseY), t.mutedStroke, headLength: 6);
+  drawArrow(canvas, Offset(w * 0.12, h * 0.82), Offset(w * 0.12, h * 0.18), t.mutedStroke, headLength: 6);
+  final wave = Path();
+  for (int i = 0; i <= 40; i++) {
+    final x = w * 0.14 + i * (w * 0.46 / 40);
+    final y = baseY - math.sin(i * 0.28) * 38;
+    if (i == 0) {
+      wave.moveTo(x, y);
+    } else {
+      wave.lineTo(x, y);
+    }
+  }
+  canvas.drawPath(wave, t.stroke);
+  for (int k = 0; k < 8; k++) {
+    final x = w * 0.16 + k * (w * 0.056);
+    final y = baseY - math.sin((k * 5) * 0.28) * 38;
+    canvas.drawLine(Offset(x, baseY), Offset(x, y), t.auxStroke);
+    drawPointDot(canvas, Offset(x, y), t.accent, t, r: 3.5);
+  }
+  drawPillLabel(canvas, 'I = f · i · t · k\nf — частота (Гц)\ni — глубина (бит)', Offset(w * 0.80, h * 0.48), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawLogicGates(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final gates = [
+    ('НЕ (¬A)', '1', Offset(w * 0.20, h * 0.45), t.accent, true),
+    ('И (A & B)', '&', Offset(w * 0.50, h * 0.45), t.primary, false),
+    ('ИЛИ (A ∨ B)', '1', Offset(w * 0.80, h * 0.45), t.secondary, false),
+  ];
+  for (final g in gates) {
+    final rect = RRect.fromRectAndRadius(Rect.fromCenter(center: g.$3, width: 46, height: 54), const Radius.circular(6));
+    canvas.drawRRect(rect, t.fill);
+    canvas.drawRRect(rect, t.stroke..color = g.$4);
+    drawPlainText(canvas, g.$2, g.$3, t, color: g.$4, fontSize: 14);
+    if (g.$5) {
+      canvas.drawLine(Offset(rect.left - 18, g.$3.dy), Offset(rect.left, g.$3.dy), t.mutedStroke);
+      canvas.drawCircle(Offset(rect.right + 4, g.$3.dy), 4, t.auxStroke);
+      canvas.drawLine(Offset(rect.right + 8, g.$3.dy), Offset(rect.right + 22, g.$3.dy), t.mutedStroke);
+    } else {
+      canvas.drawLine(Offset(rect.left - 18, g.$3.dy - 12), Offset(rect.left, g.$3.dy - 12), t.mutedStroke);
+      canvas.drawLine(Offset(rect.left - 18, g.$3.dy + 12), Offset(rect.left, g.$3.dy + 12), t.mutedStroke);
+      canvas.drawLine(Offset(rect.right, g.$3.dy), Offset(rect.right + 18, g.$3.dy), t.mutedStroke);
+    }
+    drawPillLabel(canvas, g.$1, Offset(g.$3.dx, h * 0.82), t, color: g.$4, fontSize: 10.5);
+  }
+}
+
+void _drawTruthTableSchema(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final box = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(w * 0.34, h * 0.50), width: 170, height: 118), const Radius.circular(10));
+  canvas.drawRRect(box, t.fill);
+  canvas.drawRRect(box, t.stroke);
+  final rows = ['A  B | A&B | A∨B', '0  0 |  0  |  0', '0  1 |  0  |  1', '1  0 |  0  |  1', '1  1 |  1  |  1'];
+  for (int i = 0; i < rows.length; i++) {
+    drawPlainText(canvas, rows[i], Offset(w * 0.34, h * 0.22 + i * 21), t, color: i == 0 ? t.accent : t.text, fontSize: 10.5);
+  }
+  drawPillLabel(canvas, 'Строк: 2ⁿ\n(n = 2 → 4 строки)\n¬ > & > ∨ > → > ≡', Offset(w * 0.77, h * 0.50), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawGraphShortestPath(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final a = Offset(w * 0.14, h * 0.50);
+  final b = Offset(w * 0.38, h * 0.22);
+  final c = Offset(w * 0.38, h * 0.78);
+  final d = Offset(w * 0.64, h * 0.44);
+  final e = Offset(w * 0.86, h * 0.50);
+  // Edges (highlighted shortest path A->B->D->E: 2 + 3 + 2 = 7)
+  canvas.drawLine(a, c, t.mutedStroke);
+  canvas.drawLine(c, d, t.mutedStroke);
+  canvas.drawLine(b, c, t.mutedStroke);
+  canvas.drawLine(a, b, t.auxStroke..strokeWidth = 3.0);
+  canvas.drawLine(b, d, t.auxStroke..strokeWidth = 3.0);
+  canvas.drawLine(d, e, t.auxStroke..strokeWidth = 3.0);
+  drawPlainText(canvas, '2', Offset(w * 0.23, h * 0.31), t, color: t.accent, fontSize: 11);
+  drawPlainText(canvas, '3', Offset(w * 0.53, h * 0.28), t, color: t.accent, fontSize: 11);
+  drawPlainText(canvas, '2', Offset(w * 0.75, h * 0.41), t, color: t.accent, fontSize: 11);
+  drawPlainText(canvas, '5', Offset(w * 0.23, h * 0.69), t, fontSize: 10.5);
+  drawPlainText(canvas, '4', Offset(w * 0.53, h * 0.66), t, fontSize: 10.5);
+  for (final n in [(a, 'A'), (b, 'B'), (c, 'C'), (d, 'D'), (e, 'E')]) {
+    canvas.drawCircle(n.$1, 13, t.fill);
+    canvas.drawCircle(n.$1, 13, t.stroke);
+    drawPlainText(canvas, n.$2, n.$1, t, color: t.primary, fontSize: 11.5);
+  }
+  drawPillLabel(canvas, 'Кратчайший путь A→B→D→E = 7', Offset(w * 0.50, h * 0.90), t, color: t.accent, fontSize: 10.5);
+}
+
+void _drawEulerSets(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final c1 = Offset(w * 0.30, h * 0.46);
+  final c2 = Offset(w * 0.46, h * 0.46);
+  canvas.drawCircle(c1, 46, t.fill);
+  canvas.drawCircle(c1, 46, t.stroke);
+  canvas.drawCircle(c2, 46, t.auxFill);
+  canvas.drawCircle(c2, 46, t.auxStroke);
+  drawPlainText(canvas, 'A', Offset(c1.dx - 22, c1.dy), t, color: t.primary, fontSize: 13);
+  drawPlainText(canvas, 'B', Offset(c2.dx + 22, c2.dy), t, color: t.accent, fontSize: 13);
+  drawPlainText(canvas, 'A&B', Offset((c1.dx + c2.dx) / 2, c1.dy), t, color: t.secondary, fontSize: 10.5);
+  drawPillLabel(canvas, 'N(A | B) =\nN(A) + N(B) − N(A & B)', Offset(w * 0.77, h * 0.46), t, color: t.primary, fontSize: 10.5);
+}
+
+void _drawExcelRefs(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final items = [
+    ('A1', 'Относительная:\nменяются оба', Offset(w * 0.26, h * 0.32), t.primary),
+    (r'$A$1', 'Абсолютная:\nничего не меняется', Offset(w * 0.74, h * 0.32), t.accent),
+    (r'$A1', 'Смешанная:\nстолбец A закреплён', Offset(w * 0.26, h * 0.72), t.secondary),
+    (r'A$1', 'Смешанная:\nстрока 1 закреплена', Offset(w * 0.74, h * 0.72), t.secondary),
+  ];
+  for (final it in items) {
+    drawPillLabel(canvas, '${it.$1}\n${it.$2}', it.$3, t, color: it.$4, fontSize: 10);
+  }
+}
+
+void _drawFanoTree(Canvas canvas, Size size, TaskPaintTheme t) {
+  final w = size.width, h = size.height;
+  final root = Offset(w * 0.38, h * 0.16);
+  final l1 = Offset(w * 0.20, h * 0.48);
+  final r1 = Offset(w * 0.56, h * 0.48);
+  final r2l = Offset(w * 0.44, h * 0.80);
+  final r2r = Offset(w * 0.68, h * 0.80);
+  for (final e in [(root, l1, '0'), (root, r1, '1'), (r1, r2l, '0'), (r1, r2r, '1')]) {
+    canvas.drawLine(e.$1, e.$2, t.stroke);
+    drawPlainText(canvas, e.$3, Offset((e.$1.dx + e.$2.dx) / 2 - 8, (e.$1.dy + e.$2.dy) / 2 - 6), t, color: t.accent, fontSize: 10.5);
+  }
+  drawPointDot(canvas, root, t.primary, t, r: 5);
+  drawPointDot(canvas, r1, t.primary, t, r: 5);
+  drawPillLabel(canvas, 'А (0)', l1, t, color: t.secondary, fontSize: 11);
+  drawPillLabel(canvas, 'Б (10)', r2l, t, color: t.secondary, fontSize: 11);
+  drawPillLabel(canvas, 'В (11)', r2r, t, color: t.secondary, fontSize: 11);
+  drawPillLabel(canvas, 'Условие Фано:\nни один код не является\nначалом другого', Offset(w * 0.84, h * 0.44), t, color: t.primary, fontSize: 9.5);
 }
