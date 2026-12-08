@@ -758,6 +758,17 @@ const List<Topic> informaticsTopics8 = [
             ['2', 'b := a − b', '7', '5'],
             ['3', 'a := a − b', '2', '5'],
           ],
+          codeLanguage: 'Алгоритм',
+          code: '''алг ОбменЗначений
+нач
+  цел a, b
+  a := 5
+  b := 2
+  a := a + b
+  b := a - b
+  a := a - b
+  вывод "a = ", a, ", b = ", b
+кон''',
         ),
       ),
     ],
@@ -810,6 +821,19 @@ const List<Topic> informaticsTopics8 = [
             ['a = 7, b = 12', 'Ложь (Нет)', 'max := b', '12'],
             ['a = 9, b = 4', 'Истина (Да)', 'max := a', '9'],
           ],
+          codeLanguage: 'Алгоритм',
+          code: '''алг МаксимумИзДвух
+нач
+  цел a, b, max
+  a := 7   | попробуйте также a := 9, b := 4
+  b := 12
+  если a > b то
+    max := a
+  иначе
+    max := b
+  все
+  вывод "max = ", max
+кон''',
         ),
       ),
       ExampleItem(
@@ -828,6 +852,21 @@ const List<Topic> informaticsTopics8 = [
             ['D = 0', 'Ложь', 'Истина', '1'],
             ['D = −4', 'Ложь', 'Ложь', '0 (корней нет)'],
           ],
+          codeLanguage: 'Алгоритм',
+          code: '''алг КорниПоДискриминанту
+нач
+  вещ D
+  D := 9   | попробуйте также D := 0 или D := -4
+  если D > 0 то
+    вывод "2 корня"
+  иначе
+    если D = 0 то
+      вывод "1 корень"
+    иначе
+      вывод "0 (корней нет)"
+    все
+  все
+кон''',
         ),
       ),
     ],
@@ -888,6 +927,19 @@ const List<Topic> informaticsTopics8 = [
             ['4', '4 ≤ 4 (Да)', '6', '10', '5'],
             ['Выход', '5 ≤ 4 (Нет)', '10', 'Итог: s = 10', '5'],
           ],
+          codeLanguage: 'Алгоритм',
+          code: '''алг СуммаОт1ДоN
+нач
+  цел N, s, i
+  N := 4
+  s := 0
+  i := 1
+  нц пока i <= N
+    s := s + i
+    i := i + 1
+  кц
+  вывод "s = ", s
+кон''',
         ),
       ),
       ExampleItem(
@@ -909,6 +961,21 @@ const List<Topic> informaticsTopics8 = [
             ['3', 'Да', '12 > 6', 'b := b − a', 'a = 6, b = 6'],
             ['Стоп', 'Нет (6 = 6)', '—', 'Вывод НОД', 'НОД = 6'],
           ],
+          codeLanguage: 'Алгоритм',
+          code: '''алг АлгоритмЕвклида
+нач
+  цел a, b
+  a := 24
+  b := 18
+  нц пока a <> b
+    если a > b то
+      a := a - b
+    иначе
+      b := b - a
+    все
+  кц
+  вывод "НОД = ", a
+кон''',
         ),
       ),
     ],
@@ -984,6 +1051,16 @@ const List<Topic> informaticsTopics8 = [
             ['1', 'tens := n div 10', '47', '4', '—'],
             ['2', 'units := n mod 10', '47', '4', '7'],
           ],
+          codeLanguage: 'Pascal',
+          code: """program Digits;
+var
+  n, tens, units: integer;
+begin
+  n := 47;
+  tens := n div 10;
+  units := n mod 10;
+  writeln('tens = ', tens, ', units = ', units);
+end.""",
         ),
       ),
       ExampleItem(
@@ -1026,6 +1103,19 @@ const List<Topic> informaticsTopics8 = [
             ['15', '8', 'True', 'then max := a', '15'],
             ['3', '11', 'False', 'else max := b', '11'],
           ],
+          codeLanguage: 'Pascal',
+          code: """program MaxOfTwo;
+var
+  a, b, max: integer;
+begin
+  a := 15; { попробуйте также a := 3; b := 11; }
+  b := 8;
+  if a > b then
+    max := a
+  else
+    max := b;
+  writeln('max = ', max);
+end.""",
         ),
       ),
       ExampleItem(
@@ -1048,6 +1138,16 @@ const List<Topic> informaticsTopics8 = [
             ['9', '9', '36', '45'],
             ['10', '10', '45', '55'],
           ],
+          codeLanguage: 'Pascal',
+          code: """program Sum1To10;
+var
+  i, sum: integer;
+begin
+  sum := 0;
+  for i := 1 to 10 do
+    sum := sum + i;
+  writeln('sum = ', sum);
+end.""",
         ),
       ),
       ExampleItem(
@@ -1068,6 +1168,20 @@ const List<Topic> informaticsTopics8 = [
             ['3', 'True (2 > 0)', '2', '14 + 2 = 16', '0'],
             ['Выход', 'False (0 > 0)', '—', '16', '0'],
           ],
+          codeLanguage: 'Pascal',
+          code: """program SumDigits;
+var
+  n, sum: integer;
+begin
+  n := 259;
+  sum := 0;
+  while n > 0 do
+  begin
+    sum := sum + n mod 10;
+    n := n div 10;
+  end;
+  writeln('sum = ', sum);
+end.""",
         ),
       ),
     ],
@@ -1151,6 +1265,10 @@ const List<Topic> informaticsTopics8 = [
             ['b = int(input())', '2 (int)', '3 (int)', '—'],
             ['print(a + b)', '2 (int)', '3 (int)', '5'],
           ],
+          codeLanguage: 'Python',
+          code: '''a = int(input())  # например, введите 2
+b = int(input())  # например, введите 3
+print(a + b)''',
         ),
       ),
       ExampleItem(
@@ -1212,6 +1330,12 @@ const List<Topic> informaticsTopics8 = [
             ['2', 'tens = (x // 10) % 10', '38 % 10', '8'],
             ['3', 'units = x % 10', '385 % 10', '5'],
           ],
+          codeLanguage: 'Python',
+          code: '''x = 385
+hundreds = x // 100
+tens = (x // 10) % 10
+units = x % 10
+print(hundreds, tens, units)''',
         ),
       ),
     ],
@@ -1248,6 +1372,14 @@ const List<Topic> informaticsTopics8 = [
             ['78', 'False', 'True', 'Хорошо'],
             ['62', 'False', 'False (else)', 'Нужно повторить'],
           ],
+          codeLanguage: 'Python',
+          code: """score = 78  # попробуйте также 95 или 62
+if score >= 90:
+    print('Отлично')
+elif score >= 70:
+    print('Хорошо')
+else:
+    print('Нужно повторить')""",
         ),
       ),
       ExampleItem(
@@ -1266,6 +1398,10 @@ const List<Topic> informaticsTopics8 = [
             ['7', 'False', 'True', 'False'],
             ['−4', 'True', 'False', 'False'],
           ],
+          codeLanguage: 'Python',
+          code: """n = 8  # попробуйте также 7 или -4
+if n % 2 == 0 and n > 0:
+    print('Положительное четное')""",
         ),
       ),
     ],
@@ -1316,6 +1452,12 @@ const List<Topic> informaticsTopics8 = [
             ['4', '4', '6', '10'],
             ['5', '5', '10', '15'],
           ],
+          codeLanguage: 'Python',
+          code: '''n = 5
+total = 0
+for i in range(1, n + 1):
+    total += i
+print(total)''',
         ),
       ),
       ExampleItem(
@@ -1336,6 +1478,12 @@ const List<Topic> informaticsTopics8 = [
             ['3', 'True (4 > 0)', '4', '4', '0'],
             ['Выход', 'False (0 > 0)', '—', '—', '0'],
           ],
+          codeLanguage: 'Python',
+          code: '''n = 407
+while n > 0:
+    digit = n % 10
+    print(digit)
+    n //= 10''',
         ),
       ),
     ],

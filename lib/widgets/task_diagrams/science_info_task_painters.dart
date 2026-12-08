@@ -283,14 +283,26 @@ void _drawDecToBin37(Canvas canvas, Size size, TaskPaintTheme t) {
 
 void _drawBinAdd(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
-  final box = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(w * 0.36, h * 0.50), width: 150, height: 104), const Radius.circular(14));
-  canvas.drawRRect(box, t.fill);
-  canvas.drawRRect(box, t.stroke);
-  drawPlainText(canvas, '  1 0 1 1₂  (11)', Offset(w * 0.36, h * 0.30), t, fontSize: 12);
-  drawPlainText(canvas, '+ 1 1 0 1₂  (13)', Offset(w * 0.36, h * 0.48), t, fontSize: 12);
-  canvas.drawLine(Offset(box.left + 16, h * 0.58), Offset(box.right - 16, h * 0.58), t.stroke);
-  drawPlainText(canvas, '1 1 0 0 0₂  (24)', Offset(w * 0.36, h * 0.72), t, color: t.accent, fontSize: 12.5);
-  drawPillLabel(canvas, '1 + 1 = 10₂\n(0 пишем,\n1 в перенос)', Offset(w * 0.76, h * 0.50), t, color: t.secondary, fontSize: 10.5);
+  final tableRect = Rect.fromCenter(
+    center: Offset(w * 0.34, h * 0.50),
+    width: w * 0.54,
+    height: h * 0.70,
+  );
+  final rows = [
+    ['', '1', '0', '1', '1', '(11)'],
+    ['+', '1', '1', '0', '1', '(13)'],
+    ['1', '1', '0', '0', '0', '(24)'],
+  ];
+  drawCanvasTable(
+    canvas,
+    tableRect,
+    rows,
+    t,
+    fontSize: 10.5,
+    headerRow: false,
+    colFractions: const [0.13, 0.14, 0.14, 0.14, 0.14, 0.31],
+  );
+  drawPillLabel(canvas, '1 + 1 = 10₂\n(0 пишем,\n1 в перенос)', Offset(w * 0.79, h * 0.50), t, color: t.secondary, fontSize: 10.5);
 }
 
 void _drawTwoComplementByte(Canvas canvas, Size size, TaskPaintTheme t) {
@@ -583,14 +595,27 @@ void _drawLogicGates(Canvas canvas, Size size, TaskPaintTheme t) {
 
 void _drawTruthTableSchema(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
-  final box = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(w * 0.34, h * 0.50), width: 170, height: 118), const Radius.circular(10));
-  canvas.drawRRect(box, t.fill);
-  canvas.drawRRect(box, t.stroke);
-  final rows = ['A  B | A&B | A∨B', '0  0 |  0  |  0', '0  1 |  0  |  1', '1  0 |  0  |  1', '1  1 |  1  |  1'];
-  for (int i = 0; i < rows.length; i++) {
-    drawPlainText(canvas, rows[i], Offset(w * 0.34, h * 0.22 + i * 21), t, color: i == 0 ? t.accent : t.text, fontSize: 10.5);
-  }
-  drawPillLabel(canvas, 'Строк: 2ⁿ\n(n = 2 → 4 строки)\n¬ > & > ∨ > → > ≡', Offset(w * 0.77, h * 0.50), t, color: t.primary, fontSize: 10.5);
+  final tableRect = Rect.fromCenter(
+    center: Offset(w * 0.33, h * 0.50),
+    width: w * 0.54,
+    height: h * 0.78,
+  );
+  final rows = [
+    ['A', 'B', 'A&B', 'A∨B'],
+    ['0', '0', '0', '0'],
+    ['0', '1', '0', '1'],
+    ['1', '0', '0', '1'],
+    ['1', '1', '1', '1'],
+  ];
+  drawCanvasTable(
+    canvas,
+    tableRect,
+    rows,
+    t,
+    fontSize: 10.5,
+    colFractions: const [0.20, 0.20, 0.30, 0.30],
+  );
+  drawPillLabel(canvas, 'Строк: 2ⁿ\n(n = 2 → 4 строки)\n¬ > & > ∨ > → > ≡', Offset(w * 0.79, h * 0.50), t, color: t.primary, fontSize: 10.5);
 }
 
 void _drawGraphShortestPath(Canvas canvas, Size size, TaskPaintTheme t) {

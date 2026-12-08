@@ -340,3 +340,78 @@ void drawNumberLineBase(Canvas canvas, Size size, TaskPaintTheme t, {double yFra
   drawArrow(canvas, Offset(size.width * 0.08, y), Offset(size.width * 0.92, y), axisPaint, headLength: 8);
   drawPlainText(canvas, 'x', Offset(size.width * 0.94, y - 10), t, fontSize: 11.5);
 }
+
+/// Рисует ровную таблицу с сеткой линий и выделенной шапкой на Canvas.
+void drawCanvasTable(
+  Canvas canvas,
+  Rect rect,
+  List<List<String>> rows,
+  TaskPaintTheme t, {
+  double fontSize = 10.5,
+  bool headerRow = true,
+  List<double>? colFractions,
+}) {
+  if (rows.isEmpty) return;
+  final rowCount = rows.length;
+  final colCount = rows.first.length;
+  if (colCount == 0) return;
+
+  final rowH = rect.height / rowCount;
+  final widths = colFractions != null && colFractions.length == colCount
+      ? colFractions.map((f) => rect.width * f).toList()
+      : List<double>.filled(colCount, rect.width / colCount);
+
+  final outerRRect = RRect.fromRectAndRadius(rect, const Radius.circular(8));
+  canvas.save();
+  canvas.clipRRect(outerRRect);
+
+  // Заливка фона строк
+  for (int r = 0; r < rowCount; r++) {
+    final top = rect.top + r * rowH;
+    final rowRect = Rect.fromLTWH(rect.left, top, rect.width, rowH);
+    final bg = (headerRow && r == 0)
+        ? t.primary.withValues(alpha: t.isDark ? 0.28 : 0.16)
+        : (r.isOdd
+            ? t.surface.withValues(alpha: t.isDark ? 0.45 : 0.92)
+            : t.primary.withValues(alpha: t.isDark ? 0.08 : 0.04));
+    canvas.drawRect(rowRect, Paint()..color = bg);
+  }
+
+  // Внутренние разделители
+  final gridPaint = Paint()
+    ..color = t.primary.withValues(alpha: 0.35)
+    ..strokeWidth = 1.0;
+
+  for (int r = 1; r < rowCount; r++) {
+    final y = rect.top + r * rowH;
+    canvas.drawLine(Offset(rect.left, y), Offset(rect.right, y), gridPaint);
+  }
+
+  double xAcc = rect.left;
+  for (int c = 0; c < colCount - 1; c++) {
+    xAcc += widths[c];
+    canvas.drawLine(Offset(xAcc, rect.top), Offset(xAcc, rect.bottom), gridPaint);
+  }
+
+  // Текст в ячейках
+  for (int r = 0; r < rowCount; r++) {
+    double curX = rect.left;
+    final cy = rect.top + (r + 0.5) * rowH;
+    for (int c = 0; c < colCount && c < rows[r].length; c++) {
+      final cw = widths[c];
+      final isHead = headerRow && r == 0;
+      drawPlainText(
+        canvas,
+        rows[r][c],
+        Offset(curX + cw / 2, cy),
+        t,
+        color: isHead ? t.accent : t.text,
+        fontSize: fontSize,
+      );
+      curX += cw;
+    }
+  }
+
+  canvas.restore();
+  canvas.drawRRect(outerRRect, t.stroke..strokeWidth = 1.5);
+}

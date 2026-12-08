@@ -69,6 +69,11 @@ const List<Topic> informaticsTopics9 = [
             ['3', '3', '6', '12'],
             ['4', '4', '8', '20'],
           ],
+          codeLanguage: 'Python',
+          code: 's = 0\n'
+              'for i in range(1, 5):\n'
+              '    s = s + i * 2\n'
+              'print(s)',
         ),
       ),
     ],
@@ -141,6 +146,23 @@ const List<Topic> informaticsTopics9 = [
             ['3', '4', '6 * 4 = 24', '—'],
             ['Выход', '—', 'p = 24', '24'],
           ],
+          codeLanguage: 'Pascal',
+          code: 'program FactorialDemo;\n'
+              '\n'
+              'function Fact(n: integer): longint;\n'
+              'var\n'
+              '  i: integer;\n'
+              '  p: longint;\n'
+              'begin\n'
+              '  p := 1;\n'
+              '  for i := 2 to n do\n'
+              '    p := p * i;\n'
+              '  Fact := p;\n'
+              'end;\n'
+              '\n'
+              'begin\n'
+              '  writeln(Fact(4));\n'
+              'end.',
         ),
       ),
     ],
@@ -210,6 +232,16 @@ const List<Topic> informaticsTopics9 = [
             ['2', '3', '11 % 3 = 2 → False', 'Цикл завершён'],
             ['Выход', '—', '—', 'return True'],
           ],
+          codeLanguage: 'Python',
+          code: 'def is_prime(n):\n'
+              '    if n < 2:\n'
+              '        return False\n'
+              '    for d in range(2, int(n ** 0.5) + 1):\n'
+              '        if n % d == 0:\n'
+              '            return False\n'
+              '    return True\n'
+              '\n'
+              'print(is_prime(11))',
         ),
       ),
     ],
@@ -275,6 +307,19 @@ const List<Topic> informaticsTopics9 = [
             ['4', '0', 'Нет', '11'],
             ['5', '2', 'Да', '11 + 2 = 13'],
           ],
+          codeLanguage: 'Pascal',
+          code: 'program SumPositive;\n'
+              'const\n'
+              '  a: array[1..10] of integer = (4, -3, 7, 0, 2, -1, 0, -4, 0, -2);\n'
+              'var\n'
+              '  i, s: integer;\n'
+              'begin\n'
+              '  s := 0;\n'
+              '  for i := 1 to 10 do\n'
+              '    if a[i] > 0 then\n'
+              '      s := s + a[i];\n'
+              '  writeln(s);\n'
+              'end.',
         ),
       ),
     ],
@@ -340,6 +385,10 @@ const List<Topic> informaticsTopics9 = [
             ['4', '15', 'True', '[10, 8, 15]'],
             ['5', '-2', 'False', '[10, 8, 15]'],
           ],
+          codeLanguage: 'Python',
+          code: 'a = [10, -5, 8, 0, 15, -2]\n'
+              'pos = [x for x in a if x > 0]\n'
+              'print(pos)',
         ),
       ),
     ],
@@ -1213,6 +1262,18 @@ const List<Topic> informaticsTopics9 = [
             ['4', '(11, 12)', 'True', 'True', 'True', 'YES'],
             ['5', '(-11, -12)', 'False', 'False', 'False', 'NO'],
           ],
+          codeLanguage: 'Python',
+          code: 'pairs = [(1, 2), (11, 2), (1, 12), (11, 12), (-11, -12)]\n'
+              'count_yes = 0\n'
+              '\n'
+              'for s, t in pairs:\n'
+              '    if s > 10 or t > 10:\n'
+              '        print("YES")\n'
+              '        count_yes += 1\n'
+              '    else:\n'
+              '        print("NO")\n'
+              '\n'
+              'print(count_yes)',
         ),
       ),
       ExampleItem(

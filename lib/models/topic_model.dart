@@ -114,11 +114,15 @@ class TraceTableData {
   final String title;
   final List<String> headers;
   final List<List<String>> rows;
+  final String? code;
+  final String? codeLanguage;
 
   const TraceTableData({
     this.title = 'Таблица трассировки (шаги выполнения)',
     required this.headers,
     required this.rows,
+    this.code,
+    this.codeLanguage,
   });
 }
 
