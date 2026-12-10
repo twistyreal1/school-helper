@@ -1,68 +1,63 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="index, follow">
 
-  <title>Классмейт — твой школьный помощник</title>
-  <meta name="description" content="Классмейт — современный интерактивный справочник школьника: понятные конспекты, формулы с разбором, правила, определения, лайфхаки и примеры решения задач для 7–9 классов.">
-  <meta name="keywords" content="Классмейт, школа, физика, химия, алгебра, геометрия, русский язык, литература, биология, формулы, конспекты, ОГЭ, ЕГЭ">
+  <title>Классмейт (КлассМейт) — школьный помощник и справочник 7–9 классов</title>
+  <meta name="description" content="Классмейт (КлассМейт / ClassMate) — интерактивный справочник школьника для 7, 8 и 9 классов: формулы, чертежи, правила, определения, таблицы трассировки и разборы задач для подготовки к ОГЭ и контрольным.">
+  <meta name="keywords" content="Классмейт, КлассМейт, ClassMate, ClassMatte, школьный помощник, справочник школьника, 7 класс, 8 класс, 9 класс, ОГЭ, формулы, алгебра, геометрия, физика, химия, информатика, русский язык, биология, география, история">
   <meta name="theme-color" content="#0284C7">
+  <link rel="canonical" href="https://classmatte-ru.github.io/">
 
-  <!-- Open Graph / VK / Telegram / WhatsApp / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Классмейт">
   <meta property="og:url" content="https://classmatte-ru.github.io/">
   <meta property="og:title" content="Классмейт — твой школьный помощник">
-  <meta property="og:description" content="Интерактивные конспекты, формулы, правила и пошаговые разборы задач по школьной программе 7–9 классов. Учись проще и быстрее!">
+  <meta property="og:description" content="Интерактивные конспекты, формулы, чертежи, правила и пошаговые разборы задач по школьной программе 7–9 классов.">
   <meta property="og:image" content="og_banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Классмейт — твой школьный помощник">
 
-  <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Классмейт — твой школьный помощник">
-  <meta name="twitter:description" content="Интерактивные конспекты, формулы, правила и пошаговые разборы задач по школьной программе 7–9 классов.">
+  <meta name="twitter:description" content="Интерактивные конспекты, формулы, правила и пошаговые разборы задач для 7–9 классов.">
   <meta name="twitter:image" content="og_banner.png">
 
-  <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Классмейт">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
   <link rel="manifest" href="manifest.json">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Классмейт",
+    "alternateName": ["КлассМейт", "ClassMate", "ClassMatte"],
+    "url": "https://classmatte-ru.github.io/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, Android, Windows",
+    "inLanguage": "ru",
+    "description": "Интерактивный школьный справочник для 7–9 классов: формулы, чертежи, правила, определения и пошаговые разборы задач с оформлением Дано/Найти/Решение."
+  }
+  </script>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <main style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+    <h1>Классмейт (КлассМейт) — школьный помощник и справочник 7–9 классов</h1>
+    <p>Классмейт — бесплатный интерактивный справочник по школьной программе 7, 8 и 9 классов: алгебра, геометрия с чертежами, физика и химия с оформлением Дано/Найти/Решение, информатика (Python, Pascal, ОГЭ, таблицы трассировки), русский язык, литература, биология, география, история, английский язык, вероятность и статистика.</p>
+  </main>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (registrations) {
