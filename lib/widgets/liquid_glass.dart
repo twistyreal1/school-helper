@@ -1,8 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// Виджет динамического фона с легким градиентным свечением.
-/// Оптимизирован для ультра-бюджетных устройств (0 FPS-просадок, без тикеров и без тяжелых шейдеров размытия).
 class LiquidGlassBackground extends StatelessWidget {
   final Widget? child;
   final List<Color>? orbColors;
@@ -27,10 +25,9 @@ class LiquidGlassBackground extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // 1. Гарантированно непрозрачный базовый фон темы (устраняет просвечивание белого окна/браузера)
+
         ColoredBox(color: baseBg),
 
-        // 2. Мягкое глубокое свечение сверху-слева (в темной теме - глубокий индиго/неон)
         Positioned(
           top: -140,
           left: -100,
@@ -51,7 +48,6 @@ class LiquidGlassBackground extends StatelessWidget {
           ),
         ),
 
-        // 3. Мягкое глубокое свечение снизу-справа (в темной теме - лазурный сапфир)
         Positioned(
           bottom: -120,
           right: -80,
@@ -72,14 +68,12 @@ class LiquidGlassBackground extends StatelessWidget {
           ),
         ),
 
-        // 4. Контент
         if (child != null) RepaintBoundary(child: child!),
       ],
     );
   }
 }
 
-/// Фирменный контейнер Liquid Glass с матовым размытием, глянцевыми бликами и градиентной каймой.
 class LiquidGlassContainer extends StatelessWidget {
   final Widget child;
   final double blur;
@@ -202,7 +196,6 @@ class LiquidGlassContainer extends StatelessWidget {
   }
 }
 
-/// Карточка из жидкого стекла (Liquid Glass Card)
 class LiquidGlassCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -325,7 +318,7 @@ class LiquidGlassButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(borderRadius),
             child: Stack(
               children: [
-                // Внутренний зеркальный блик
+
                 Positioned(
                   top: 0,
                   left: 0,
@@ -369,7 +362,6 @@ class LiquidGlassButton extends StatelessWidget {
   }
 }
 
-/// Анимированный индикатор загрузки из жидкого стекла (Liquid Loading Indicator)
 class LiquidLoadingIndicator extends StatefulWidget {
   final double size;
   final Color? color;
@@ -447,14 +439,12 @@ class _LiquidProgressPainter extends CustomPainter {
     final radius = size.width / 2;
     final strokeWidth = size.width * 0.10;
 
-    // Фоновое полупрозрачное кольцо
     final bgPaint = Paint()
       ..color = primaryColor.withValues(alpha: 0.12)
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth;
     canvas.drawCircle(center, radius - strokeWidth / 2, bgPaint);
 
-    // Вращающаяся жидкая дуга с градиентом
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.rotate(rotation);
@@ -484,7 +474,6 @@ class _LiquidProgressPainter extends CustomPainter {
       arcPaint,
     );
 
-    // Светящаяся жидкая капля на острие дуги
     final tipAngle = math.pi * 1.5;
     final tipR = radius - strokeWidth / 2;
     final tipCenter = Offset(
@@ -513,3 +502,4 @@ class _LiquidProgressPainter extends CustomPainter {
         oldDelegate.secondaryColor != secondaryColor;
   }
 }
+

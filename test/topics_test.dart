@@ -13,7 +13,6 @@ void main() {
       final algebraTopics = MockDatabase.getTopicsForGradeAndSubject(8, 'algebra');
       expect(algebraTopics.length, 50);
 
-      // Verify that paragraph 34 explicitly exists as requested by user
       final p34 = algebraTopics.firstWhere((t) => t.title.startsWith('§ 34.'));
       expect(p34.title.contains('Числовые неравенства'), true);
 
@@ -50,7 +49,6 @@ void main() {
       final biologyTopics = MockDatabase.getTopicsForGradeAndSubject(8, 'biology');
       expect(biologyTopics.length, 60);
 
-      // Verify that specific paragraphs exist and can be found
       final p01 = biologyTopics.firstWhere((t) => t.title.startsWith('§ 1.'));
       expect(p01.title.contains('Зоология'), true);
 
@@ -75,7 +73,6 @@ void main() {
       final literatureTopics = MockDatabase.getTopicsForGradeAndSubject(8, 'literature');
       expect(literatureTopics.length, 12);
 
-      // Check key required literary works
       expect(literatureTopics.any((t) => t.title.contains('Недоросль')), true);
       expect(literatureTopics.any((t) => t.title.contains('Капитанская дочка')), true);
       expect(literatureTopics.any((t) => t.title.contains('Мцыри')), true);
@@ -105,7 +102,6 @@ void main() {
       final historyTopics = MockDatabase.getTopicsForGradeAndSubject(8, 'history');
       expect(historyTopics.length, 29);
 
-      // Verify that specific paragraphs exist
       final p01 = historyTopics.firstWhere((t) => t.title.startsWith('§ 1.'));
       expect(p01.title.contains('Преображение Европы'), true);
 
@@ -136,7 +132,6 @@ void main() {
       final geographyTopics = MockDatabase.getTopicsForGradeAndSubject(8, 'geography');
       expect(geographyTopics.length, 56);
 
-      // Verify paragraph 34 exists as requested
       final p34 = geographyTopics.firstWhere((t) => t.title.startsWith('§ 34.'));
       expect(p34.title.contains('Падение и уклон реки') || p34.title.contains('Полярной звездой'), true);
 
@@ -178,28 +173,23 @@ void main() {
       final infoTopics = MockDatabase.getTopicsForGradeAndSubject(8, 'informatics');
       expect(infoTopics.length, 22);
 
-      // Chapter 1: Number systems
       expect(infoTopics.any((t) => t.title.startsWith('§ 1.1.') && t.title.toLowerCase().contains('системах счисления')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 1.2.') && t.title.toLowerCase().contains('двоичная система')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 1.3.') && t.title.toLowerCase().contains('родственные двоичной')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 1.4.') && t.title.toLowerCase().contains('компьютере')), true);
 
-      // Chapter 2: Boolean logic
       expect(infoTopics.any((t) => t.title.startsWith('§ 2.1.') && t.title.toLowerCase().contains('высказывания')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 2.2.') && t.title.toLowerCase().contains('логические операции')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 2.3.') && t.title.toLowerCase().contains('таблицы истинности')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 2.4.') && t.title.toLowerCase().contains('логические элементы')), true);
 
-      // Chapter 3: Algorithmics
       expect(infoTopics.any((t) => t.title.startsWith('§ 3.1.') && t.title.toLowerCase().contains('алгоритм')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 3.4.') && t.title.toLowerCase().contains('линейные')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 3.5.') && (t.title.toLowerCase().contains('ветвлен') || t.title.toLowerCase().contains('ветвящ'))), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 3.6.') && t.title.toLowerCase().contains('цикл')), true);
 
-      // Chapter 4: Pascal
       expect(infoTopics.any((t) => t.title.startsWith('§ 4.1.') && t.title.toLowerCase().contains('паскаль')), true);
 
-      // Chapter 5: Python
       expect(infoTopics.any((t) => t.title.startsWith('§ 5.1.') && t.title.toLowerCase().contains('python')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 5.2.') && t.title.toLowerCase().contains('ввода и вывода')), true);
       expect(infoTopics.any((t) => t.title.startsWith('§ 5.5.') && t.title.toLowerCase().contains('циклическ') && t.title.toLowerCase().contains('python')), true);
@@ -215,7 +205,6 @@ void main() {
         expect(hasContent, true, reason: 'Topic ${topic.id} has no rich content');
       }
 
-      // Verify search finds informatics concepts
       final searchPascal = MockDatabase.searchTopics('Паскаль', grade: 8);
       expect(searchPascal.isNotEmpty, true);
 
@@ -412,9 +401,9 @@ void main() {
       }
     });
 
-    test('Informatics 9 topics are loaded (18 individual paragraphs § 1.1–4.4, Bosova)', () {
+    test('Informatics 9 topics are loaded (19 individual paragraphs § 1.1–4.5, Bosova)', () {
       final info9 = MockDatabase.getTopicsForGradeAndSubject(9, 'informatics');
-      expect(info9.length, 18);
+      expect(info9.length, 19);
 
       final p1 = info9.firstWhere((t) => t.id == 'info_9_p1_1');
       expect(p1.title.contains('Конструирование алгоритмов'), true);
@@ -875,3 +864,4 @@ void main() {
     });
   });
 }
+

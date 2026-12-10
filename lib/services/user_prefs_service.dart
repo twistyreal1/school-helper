@@ -11,7 +11,7 @@ class UserPrefsService extends ChangeNotifier {
 
   String _userName = '';
   int _grade = 8;
-  // По умолчанию ставим темную тему (Ночной космос)
+
   AppThemeMode _themeMode = AppThemeMode.midnightCyber;
   final Set<String> _favorites = {};
   bool _isOnboarded = false;
@@ -52,8 +52,7 @@ class UserPrefsService extends ChangeNotifier {
       try {
         _sp = await SharedPreferences.getInstance();
       } catch (_) {
-        // Fallback for widget testing environment without pre-configured mock
-        // ignore: invalid_use_of_visible_for_testing_member
+
         SharedPreferences.setMockInitialValues({});
         _sp = await SharedPreferences.getInstance();
       }
@@ -61,7 +60,8 @@ class UserPrefsService extends ChangeNotifier {
       final sp = _sp!;
       if (sp.containsKey('isOnboarded') || sp.containsKey('userName')) {
         _userName = sp.getString('userName') ?? '';
-        _grade = sp.getInt('grade') ?? 8;
+        final savedGrade = sp.getInt('grade') ?? 8;
+        _grade = (savedGrade >= 7 && savedGrade <= 9) ? savedGrade : 8;
         final themeIdx = sp.getInt('theme') ?? AppThemeMode.midnightCyber.index;
         if (themeIdx >= 0 && themeIdx < AppThemeMode.values.length) {
           _themeMode = AppThemeMode.values[themeIdx];
@@ -80,7 +80,6 @@ class UserPrefsService extends ChangeNotifier {
       debugPrint('Error loading SharedPreferences: $e');
     }
 
-    // Резервная загрузка из локального файла (для десктопа Windows) если в SP пусто
     if (!loadedFromSp && !kIsWeb) {
       try {
         final targets = _getTargetFiles();
@@ -90,7 +89,8 @@ class UserPrefsService extends ChangeNotifier {
             if (content.trim().isNotEmpty) {
               final map = jsonDecode(content) as Map<String, dynamic>;
               _userName = map['userName']?.toString() ?? '';
-              _grade = (map['grade'] as num?)?.toInt() ?? 8;
+              final savedGrade = (map['grade'] as num?)?.toInt() ?? 8;
+              _grade = (savedGrade >= 7 && savedGrade <= 9) ? savedGrade : 8;
               final themeIdx = (map['theme'] as num?)?.toInt() ?? AppThemeMode.midnightCyber.index;
               if (themeIdx >= 0 && themeIdx < AppThemeMode.values.length) {
                 _themeMode = AppThemeMode.values[themeIdx];
@@ -117,7 +117,7 @@ class UserPrefsService extends ChangeNotifier {
   }
 
   Future<void> saveSettings() async {
-    // 1. Быстрое сохранение в кэшированный инстанс SharedPreferences
+
     try {
       _sp ??= await SharedPreferences.getInstance();
       await Future.wait([
@@ -131,7 +131,6 @@ class UserPrefsService extends ChangeNotifier {
       debugPrint('Error saving to SharedPreferences: $e');
     }
 
-    // 2. Неблокирующая асинхронная запись в файл на ПК (без синхронного флеша)
     if (!kIsWeb) {
       try {
         final map = {
@@ -168,7 +167,7 @@ class UserPrefsService extends ChangeNotifier {
   }
 
   void updateGrade(int newGrade) {
-    if (newGrade >= 5 && newGrade <= 11) {
+    if (newGrade >= 7 && newGrade <= 9) {
       _grade = newGrade;
       saveSettings();
       notifyListeners();
@@ -193,3 +192,4 @@ class UserPrefsService extends ChangeNotifier {
 
   bool isFavorite(String topicId) => _favorites.contains(topicId);
 }
+

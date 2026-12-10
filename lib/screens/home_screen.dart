@@ -43,7 +43,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   late AnimationController _headerAnimController;
   late Animation<double> _headerFadeAnimation;
 
-  // Анимация плавного переключения между классами
   late AnimationController _gradeTransitionController;
   late Animation<double> _gradeFadeAnimation;
   late Animation<Offset> _gradeSlideAnimation;
@@ -340,7 +339,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
-                          children: [5, 6, 7, 8, 9, 10, 11].map((g) {
+                          children: [7, 8, 9].map((g) {
                             final isChosen = g == selectedGrade;
                             return ChoiceChip(
                               label: Text('$g класс'),
@@ -400,7 +399,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       },
     );
   }
-
 
     Widget _buildHeaderActionButton({
     required BuildContext context,
@@ -518,7 +516,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               borderRadius: const BorderRadius.vertical(bottom: Radius.circular(22)),
               child: Stack(
                 children: [
-                  // Верхний глянцевый блик Liquid Glass
+
                   Positioned(
                     top: 0,
                     left: 20,
@@ -536,7 +534,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                       ),
                     ),
                   ),
-                  // Нижняя сияющая линия-акцент темы
+
                   Positioned(
                     bottom: 0,
                     left: 0,
@@ -561,7 +559,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       child: Row(
                         children: [
-                          // Логотип с мягким градиентным ореолом
+
                           Container(
                             padding: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
@@ -576,7 +574,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             child: const AppLogo(size: 36, hasShadow: false),
                           ),
                           const SizedBox(width: 10),
-                          // Название и интерактивный бейдж класса
+
                           Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -667,7 +665,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             ],
                           ),
                           const Spacer(),
-                          // 1. Кнопка Избранного
+
                           _buildHeaderActionButton(
                             context: context,
                             tooltip: _showFavoritesOnly ? 'Показать все' : 'Мои закладки',
@@ -698,7 +696,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             ),
                             onTap: () => setState(() => _showFavoritesOnly = !_showFavoritesOnly),
                           ),
-                          // 2. Установить приложение
+
                           if (!isAppAlreadyInstalled())
                             _buildHeaderActionButton(
                               context: context,
@@ -710,7 +708,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                               ),
                               onTap: () => showInstallAppDialog(context),
                             ),
-                          // 3. Выбор темы
+
                           _buildHeaderActionButton(
                             context: context,
                             tooltip: 'Выбрать тему оформления',
@@ -721,7 +719,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             ),
                             onTap: () => _showThemePicker(context),
                           ),
-                          // 4. Настройки профиля
+
                           _buildHeaderActionButton(
                             context: context,
                             tooltip: 'Настройки профиля',
@@ -750,14 +748,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             child: CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
-                // Приветствие, поиск и фильтр классов
+
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Приветствие с показателями
+
                         FadeTransition(
                           opacity: _headerFadeAnimation,
                           child: _buildGreetingBanner(
@@ -770,11 +768,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         ),
                         const SizedBox(height: 18),
 
-                        // Поисковая строка капсула Liquid Glass
                         _buildSearchBar(theme),
                         const SizedBox(height: 18),
 
-                        // Селектор классов
                         if (!isSearching && !_showFavoritesOnly) ...[
                           _buildGradeSelector(theme, prefs),
                           const SizedBox(height: 18),
@@ -784,13 +780,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   ),
                 ),
 
-                // Основной список предметов / результатов
                 if (isSearching)
                   _buildSearchResultsSliver(theme, searchResults)
                 else if (_showFavoritesOnly)
                   _buildFavoritesSliver(theme, favoriteTopics)
                 else ...[
-                  // Сетка школьных предметов с плавной анимацией при смене класса
+
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     sliver: _buildAnimatedGradeSliver(
@@ -800,7 +795,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     ),
                   ),
 
-                  // Быстрые популярные формулы с плавной анимацией
                   _buildAnimatedQuickTopicsSliver(theme, currentGrade),
 
                   SliverToBoxAdapter(
@@ -815,7 +809,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Приветственный баннер с эффектом жидкого стекла и быстрой статистикой
   Widget _buildGreetingBanner(
     ThemeData theme,
     UserPrefsService prefs,
@@ -862,7 +855,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(28),
         child: Stack(
           children: [
-            // Верхний глянцевый блик Liquid Glass
+
             Positioned(
               top: 0,
               left: 20,
@@ -913,7 +906,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           ],
                         ),
                       ),
-                      // Кнопка редактирования профиля
+
                       InkWell(
                         onTap: () => _showEditProfileDialog(context),
                         borderRadius: BorderRadius.circular(16),
@@ -947,13 +940,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     ],
                   ),
                   const SizedBox(height: 18),
-                  // Разделитель
+
                   Container(
                     height: 1,
                     color: Colors.white.withValues(alpha: 0.15),
                   ),
                   const SizedBox(height: 14),
-                  // Строка быстрых показателей (Статистика)
+
                   Row(
                     children: [
                       _buildStatItem(
@@ -1031,7 +1024,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Поисковая строка капсула Liquid Glass
   Widget _buildSearchBar(ThemeData theme) {
     final isDark = theme.brightness == Brightness.dark;
 
@@ -1057,7 +1049,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(22),
         child: Stack(
           children: [
-            // Верхний блик
+
             Positioned(
               top: 0,
               left: 16,
@@ -1120,7 +1112,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Горизонтальный селектор классов в стиле Frosted Glass
   Widget _buildGradeSelector(ThemeData theme, UserPrefsService prefs) {
     final isDark = theme.brightness == Brightness.dark;
 
@@ -1170,7 +1161,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           scrollDirection: Axis.horizontal,
           physics: const BouncingScrollPhysics(),
           child: Row(
-            children: [5, 6, 7, 8, 9, 10, 11].map((grade) {
+            children: [7, 8, 9].map((grade) {
               final isCurrent = grade == prefs.grade;
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
@@ -1238,7 +1229,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Анимированная обертка сетки предметов для плавного перехода между классами
   Widget _buildAnimatedGradeSliver({
     required ThemeData theme,
     required List<Subject> subjects,
@@ -1250,7 +1240,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Анимированная секция быстрых тем при переключении класса
   Widget _buildAnimatedQuickTopicsSliver(ThemeData theme, int currentGrade) {
     return SliverToBoxAdapter(
       child: FadeTransition(
@@ -1266,7 +1255,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Высокопроизводительная сетка карточек предметов Liquid Glass
   Widget _buildSubjectsGrid(ThemeData theme, List<Subject> subjects, int currentGrade) {
     final isDark = theme.brightness == Brightness.dark;
 
@@ -1319,7 +1307,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 borderRadius: BorderRadius.circular(24),
                 child: Stack(
                   children: [
-                    // Верхний глянцевый блик Liquid Glass
+
                     Positioned(
                       top: 0,
                       left: 14,
@@ -1346,7 +1334,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              // 3D-styled Glowing Subject Icon
+
                               Container(
                                 width: 44,
                                 height: 44,
@@ -1367,7 +1355,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                 ),
                                 child: Icon(subject.icon, color: Colors.white, size: 22),
                               ),
-                              // Topic Count Badge
+
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                                 decoration: BoxDecoration(
@@ -1427,7 +1415,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Быстрые темы в стиле Liquid Glass
   Widget _buildQuickTopicsSection(ThemeData theme, int currentGrade) {
     final isDark = theme.brightness == Brightness.dark;
     final gradeTopics = MockDatabase.topics.where((t) => t.grade == currentGrade).toList();
@@ -1500,7 +1487,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   borderRadius: BorderRadius.circular(20),
                   child: Stack(
                     children: [
-                      // Верхний глянцевый блик
+
                       Positioned(
                         top: 0,
                         left: 12,
@@ -1582,7 +1569,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Результаты поиска Liquid Glass
   Widget _buildSearchResultsSliver(ThemeData theme, List<Topic> results) {
     final isDark = theme.brightness == Brightness.dark;
 
@@ -1701,7 +1687,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // Избранное Liquid Glass
   Widget _buildFavoritesSliver(ThemeData theme, List<Topic> favs) {
     final isDark = theme.brightness == Brightness.dark;
 

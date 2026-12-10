@@ -1,8 +1,5 @@
 import '../models/topic_model.dart';
 
-/// Полный курс английского языка 9 класса по официальному школьному учебнику
-/// «Spotlight 9» (Английский в фокусе 9 класс, Ю. Е. Ваулина, Д. Дули, О. Е. Подоляко, В. Эванс, Просвещение).
-/// Все 8 модулей программы (Modules 1 – 8): грамматика, лексика, идиомы, фразовые глаголы, правила и практические примеры.
 const List<Topic> englishTopics9 = [
   Topic(
     id: 'eng_9_mod01',
@@ -431,3 +428,4 @@ const List<Topic> englishTopics9 = [
     tags: ['english 9', 'Spotlight 9', 'Module 8', 'Challenges', 'Reported Speech', 'Reporting verbs', 'Question Tags', 'Phrasal carry'],
   ),
 ];
+

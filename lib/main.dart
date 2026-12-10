@@ -9,7 +9,6 @@ import 'theme/app_theme.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Включаем edge-to-edge для прозрачной навигационной панели на Android
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   final prefs = UserPrefsService();
@@ -63,7 +62,6 @@ class SchoolHelperApp extends StatelessWidget {
   }
 }
 
-/// Глобальное плавное поведение прокрутки с физикой Bouncing и кинематической инерцией
 class SmoothScrollBehavior extends MaterialScrollBehavior {
   const SmoothScrollBehavior();
 
@@ -80,3 +78,4 @@ class SmoothScrollBehavior extends MaterialScrollBehavior {
     PointerDeviceKind.stylus,
   };
 }
+

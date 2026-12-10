@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// Виджет для векторной отрисовки геометрических фигур
 class GeometryDiagramWidget extends StatelessWidget {
   final String figureType;
   final String? caption;
@@ -272,7 +271,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
 
-    // Диагонали
     final dashPaint = Paint()
       ..color = primaryColor.withValues(alpha: 0.5)
       ..strokeWidth = 1.4
@@ -280,12 +278,10 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawLine(pA, pC, dashPaint);
     canvas.drawLine(pB, pD, dashPaint);
 
-    // Высота
     final pH = Offset(pB.dx, pA.dy);
     canvas.drawLine(pB, pH, aux);
     _drawRightAngle(canvas, pH, true, aux);
 
-    // Подписи
     _drawLabel(canvas, 'A', Offset(pA.dx - 16, pA.dy - 6));
     _drawLabel(canvas, 'B', Offset(pB.dx - 14, pB.dy - 18));
     _drawLabel(canvas, 'C', Offset(pC.dx + 6, pC.dy - 18));
@@ -314,12 +310,10 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
 
-    // Высота
     final pH = Offset(pB.dx, pA.dy);
     canvas.drawLine(pB, pH, aux);
     _drawRightAngle(canvas, pH, true, aux);
 
-    // Средняя линия MN
     final pM = Offset((pA.dx + pB.dx) / 2, (pA.dy + pB.dy) / 2);
     final pN = Offset((pC.dx + pD.dx) / 2, (pC.dy + pD.dy) / 2);
     final midPaint = Paint()
@@ -328,7 +322,6 @@ class _GeometryPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     canvas.drawLine(pM, pN, midPaint);
 
-    // Подписи
     _drawLabel(canvas, 'A', Offset(pA.dx - 16, pA.dy - 6));
     _drawLabel(canvas, 'B', Offset(pB.dx - 14, pB.dy - 18));
     _drawLabel(canvas, 'C', Offset(pC.dx + 6, pC.dy - 18));
@@ -352,14 +345,12 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawRect(rect, fill);
     canvas.drawRect(rect, stroke);
 
-    // Диагонали
     final diagPaint = Paint()
       ..color = primaryColor.withValues(alpha: 0.5)
       ..strokeWidth = 1.4;
     canvas.drawLine(pA, pC, diagPaint);
     canvas.drawLine(pB, pD, diagPaint);
 
-    // Прямой угол в А
     _drawRightAngle(canvas, pA, false, aux, flipY: true);
 
     _drawLabel(canvas, 'A', Offset(pA.dx - 16, pA.dy - 6));
@@ -390,7 +381,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
 
-    // Диагонали (взаимно перпендикулярны)
     canvas.drawLine(pTop, pBottom, aux);
     canvas.drawLine(pLeft, pRight, aux);
 
@@ -416,7 +406,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawRect(rect, fill);
     canvas.drawRect(rect, stroke);
 
-    // Диагонали
     canvas.drawLine(rect.topLeft, rect.bottomRight, aux);
     canvas.drawLine(rect.bottomLeft, rect.topRight, aux);
 
@@ -429,7 +418,7 @@ class _GeometryPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    final pC = Offset(w * 0.22, h * 0.82); // Прямой угол
+    final pC = Offset(w * 0.22, h * 0.82);
     final pA = Offset(w * 0.84, h * 0.82);
     final pB = Offset(w * 0.22, h * 0.2);
 
@@ -442,11 +431,8 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
 
-    // Прямой угол в С
     _drawRightAngle(canvas, pC, true, aux);
 
-    // Высота к гипотенузе
-    // Проекция точки С на АВ
     final abVec = pA - pB;
     final cbVec = pC - pB;
     final t = (cbVec.dx * abVec.dx + cbVec.dy * abVec.dy) / (abVec.dx * abVec.dx + abVec.dy * abVec.dy);
@@ -470,7 +456,6 @@ class _GeometryPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    // Первый треугольник ABC (меньший)
     final pA1 = Offset(w * 0.08, h * 0.82);
     final pB1 = Offset(w * 0.22, h * 0.35);
     final pC1 = Offset(w * 0.38, h * 0.82);
@@ -483,7 +468,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(path1, fill);
     canvas.drawPath(path1, stroke);
 
-    // Второй треугольник A'B'C' (больший, подобный с коэффициентом k)
     final pA2 = Offset(w * 0.48, h * 0.82);
     final pB2 = Offset(w * 0.7, h * 0.16);
     final pC2 = Offset(w * 0.94, h * 0.82);
@@ -524,7 +508,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
 
-    // Средняя линия MN
     final pM = Offset((pA.dx + pB.dx) / 2, (pA.dy + pB.dy) / 2);
     final pN = Offset((pB.dx + pC.dx) / 2, (pB.dy + pC.dy) / 2);
 
@@ -556,7 +539,6 @@ class _GeometryPainter extends CustomPainter {
 
     _drawRightAngle(canvas, pC, true, aux);
 
-    // Дуга угла альфа при вершине А
     final arcPaint = Paint()
       ..color = accentColor
       ..style = PaintingStyle.stroke
@@ -582,22 +564,17 @@ class _GeometryPainter extends CustomPainter {
     final center = Offset(w * 0.44, h * 0.46);
     final radius = h * 0.36;
 
-    // Окружность
     canvas.drawCircle(center, radius, fill);
     canvas.drawCircle(center, radius, stroke);
 
-    // Центр О
     canvas.drawCircle(center, 3.5, Paint()..color = primaryColor);
     _drawLabel(canvas, 'O', Offset(center.dx - 16, center.dy - 14));
 
-    // Точка касания А (снизу)
     final pA = Offset(center.dx, center.dy + radius);
     canvas.drawCircle(pA, 3.5, Paint()..color = accentColor);
 
-    // Радиус OA
     canvas.drawLine(center, pA, aux);
 
-    // Касательная прямая l
     final pLeft = Offset(w * 0.1, pA.dy);
     final pRight = Offset(w * 0.9, pA.dy);
     final linePaint = Paint()
@@ -605,7 +582,6 @@ class _GeometryPainter extends CustomPainter {
       ..strokeWidth = 2.2;
     canvas.drawLine(pLeft, pRight, linePaint);
 
-    // Прямой угол между радиусом и касательной
     _drawRightAngle(canvas, pA, true, aux, flipY: true);
 
     _drawLabel(canvas, 'A', Offset(pA.dx + 6, pA.dy + 4), color: accentColor);
@@ -627,18 +603,14 @@ class _GeometryPainter extends CustomPainter {
     final pO = center;
     canvas.drawCircle(pO, 3.5, Paint()..color = primaryColor);
 
-    // Точки дуги A и C
     final pA = Offset(pO.dx - radius * 0.8, pO.dy + radius * 0.6);
     final pC = Offset(pO.dx + radius * 0.8, pO.dy + radius * 0.6);
 
-    // Точка В на окружности сверху (вписанный угол)
     final pB = Offset(pO.dx - radius * 0.3, pO.dy - radius * 0.95);
 
-    // Центральный угол AOC
     canvas.drawLine(pO, pA, aux);
     canvas.drawLine(pO, pC, aux);
 
-    // Вписанный угол ABC
     final inscribedPaint = Paint()
       ..color = Colors.teal
       ..strokeWidth = 2.0;
@@ -694,11 +666,9 @@ class _GeometryPainter extends CustomPainter {
     final center = Offset(w * 0.5, h * 0.5);
     final radius = h * 0.32;
 
-    // Вписанная окружность
     canvas.drawCircle(center, radius, fill);
     canvas.drawCircle(center, radius, Paint()..color = Colors.teal..style = PaintingStyle.stroke..strokeWidth = 1.8);
 
-    // Четырехугольник вокруг
     final pA = Offset(w * 0.16, h * 0.84);
     final pB = Offset(w * 0.26, h * 0.18);
     final pC = Offset(w * 0.78, h * 0.18);
@@ -725,7 +695,6 @@ class _GeometryPainter extends CustomPainter {
     final h = size.height;
     final o = Offset(w * 0.42, h * 0.52);
 
-    // Горизонтальная прямая и секущая
     final pL = Offset(w * 0.08, o.dy);
     final pR = Offset(w * 0.76, o.dy);
     final dx = w * 0.24;
@@ -742,7 +711,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawLine(pL, pR, stroke);
     canvas.drawLine(pBL, pTR, stroke);
 
-    // Заливка и дуги углов: α (острый справа-сверху и слева-снизу), β (тупой слева-сверху)
     _drawArcBetween(canvas, o, pR, pTR, aux, radius: 28, count: 1);
     _drawArcBetween(canvas, o, pL, pBL, aux, radius: 28, count: 1);
     _drawArcBetween(canvas, o, pTR, pL, tealPaint, radius: 22, count: 2);
@@ -775,15 +743,12 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
 
-    // Высота-медиана-биссектриса BH
     _drawDashed(canvas, pB, pH, aux);
     _drawRightAngle(canvas, pH, true, aux);
 
-    // Засечки на боковых сторонах
     _drawTick(canvas, pA, pB, aux, count: 1);
     _drawTick(canvas, pB, pC, aux, count: 1);
 
-    // Дуги равных углов при основании
     final tealPaint = Paint()
       ..color = Colors.teal
       ..style = PaintingStyle.stroke
@@ -812,7 +777,6 @@ class _GeometryPainter extends CustomPainter {
     final bL = Offset(w * 0.08, y2);
     final bR = Offset(w * 0.64, y2);
 
-    // Секущая c
     final cBot = Offset(w * 0.22, h * 0.90);
     final cTop = Offset(w * 0.52, h * 0.12);
 
@@ -824,13 +788,11 @@ class _GeometryPainter extends CustomPainter {
       ..strokeWidth = 2.1;
     canvas.drawLine(cBot, cTop, tealPaint);
 
-    // Точки пересечения
     final t1 = (y1 - cBot.dy) / (cTop.dy - cBot.dy);
     final p1 = Offset(cBot.dx + (cTop.dx - cBot.dx) * t1, y1);
     final t2 = (y2 - cBot.dy) / (cTop.dy - cBot.dy);
     final p2 = Offset(cBot.dx + (cTop.dx - cBot.dx) * t2, y2);
 
-    // Дуги углов: 1 (низ-лево от p1), 3 (верх-право от p1), 4 (верх-право от p2), 5 (верх-лево от p2)
     _drawArcBetween(canvas, p1, aL, cBot, aux, radius: 18);
     _drawArcBetween(canvas, p1, aR, cTop, tealPaint, radius: 18);
     _drawArcBetween(canvas, p2, bR, cTop, aux, radius: 18);
@@ -867,7 +829,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(p2, fill);
     canvas.drawPath(p2, stroke);
 
-    // Равные стороны и углы
     _drawTick(canvas, a1, b1, aux, count: 1);
     _drawTick(canvas, a2, b2, aux, count: 1);
     _drawTick(canvas, a1, c1, aux, count: 2);
@@ -903,7 +864,6 @@ class _GeometryPainter extends CustomPainter {
       ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round;
 
-    // Слева: правило треугольника
     final tA = Offset(w * 0.08, h * 0.74);
     final tB = Offset(w * 0.24, h * 0.28);
     final tC = Offset(w * 0.44, h * 0.64);
@@ -916,7 +876,6 @@ class _GeometryPainter extends CustomPainter {
     _drawLabelCentered(canvas, 'b', Offset((tB.dx + tC.dx) / 2 + 12, (tB.dy + tC.dy) / 2 - 4), color: Colors.teal);
     _drawLabelCentered(canvas, 'a + b', Offset((tA.dx + tC.dx) / 2, tA.dy + 12), color: accentColor);
 
-    // Справа: правило параллелограмма
     final pO = Offset(w * 0.56, h * 0.74);
     final pA = Offset(w * 0.68, h * 0.30);
     final pB = Offset(w * 0.80, h * 0.74);
@@ -946,16 +905,13 @@ class _GeometryPainter extends CustomPainter {
       ..strokeWidth = 1.6
       ..strokeCap = StrokeCap.round;
 
-    // Оси Ox и Oy
     _drawArrowVec(canvas, Offset(o.dx - r - 24, o.dy), Offset(o.dx + r + 28, o.dy), axisPaint, headLen: 7);
     _drawArrowVec(canvas, Offset(o.dx, o.dy + 14), Offset(o.dx, o.dy - r - 24), axisPaint, headLen: 7);
 
-    // Полуокружность
     final arcRect = Rect.fromCircle(center: o, radius: r);
     canvas.drawArc(arcRect, math.pi, math.pi, false, fill);
     canvas.drawArc(arcRect, math.pi, math.pi, false, stroke);
 
-    // Точка M под углом 52°
     const alpha = 52 * math.pi / 180;
     final m = Offset(o.dx + r * math.cos(alpha), o.dy - r * math.sin(alpha));
     final mx = Offset(m.dx, o.dy);
@@ -1004,7 +960,6 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawCircle(c, r, fill);
     canvas.drawCircle(c, r, stroke);
 
-    // Проекции центра C(x0; y0)
     final cx = Offset(c.dx, origin.dy);
     final cy = Offset(origin.dx, c.dy);
     final dashPaint = Paint()
@@ -1014,7 +969,6 @@ class _GeometryPainter extends CustomPainter {
     _drawDashed(canvas, c, cx, dashPaint);
     _drawDashed(canvas, c, cy, dashPaint);
 
-    // Радиус к точке M(x; y)
     final m = Offset(c.dx + r * 0.80, c.dy - r * 0.60);
     canvas.drawLine(c, m, aux..strokeWidth = 2.2);
     canvas.drawCircle(c, 3.6, Paint()..color = primaryColor);
@@ -1038,11 +992,9 @@ class _GeometryPainter extends CustomPainter {
     final o = Offset(w * 0.34, h * 0.52);
     final r = h * 0.36;
 
-    // Окружность
     canvas.drawCircle(o, r, Paint()..color = primaryColor.withValues(alpha: 0.06)..style = PaintingStyle.fill);
     canvas.drawCircle(o, r, Paint()..color = primaryColor.withValues(alpha: 0.45)..style = PaintingStyle.stroke..strokeWidth = 1.6);
 
-    // Сектор от -65° до +15° (угол α = 80°)
     const startA = -65 * math.pi / 180;
     const sweepA = 80 * math.pi / 180;
     final rect = Rect.fromCircle(center: o, radius: r);
@@ -1053,10 +1005,8 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(sectorPath, Paint()..color = accentColor.withValues(alpha: isDark ? 0.24 : 0.18)..style = PaintingStyle.fill);
     canvas.drawPath(sectorPath, stroke);
 
-    // Дуга сектора выделена акцентом
     canvas.drawArc(rect, startA, sweepA, false, aux..strokeWidth = 3.0);
 
-    // Дуга угла α
     final p1 = Offset(o.dx + r * math.cos(startA), o.dy + r * math.sin(startA));
     final p2 = Offset(o.dx + r * math.cos(startA + sweepA), o.dy + r * math.sin(startA + sweepA));
     _drawArcBetween(canvas, o, p1, p2, aux..strokeWidth = 1.8, radius: 22);
@@ -1079,10 +1029,8 @@ class _GeometryPainter extends CustomPainter {
     final R = h * 0.38;
     final r = R * math.cos(math.pi / 6);
 
-    // Описанная окружность
     canvas.drawCircle(o, R, Paint()..color = primaryColor.withValues(alpha: 0.38)..style = PaintingStyle.stroke..strokeWidth = 1.5);
 
-    // Правильный шестиугольник
     final pts = List.generate(6, (i) {
       final a = -math.pi / 2 + i * math.pi / 3;
       return Offset(o.dx + R * math.cos(a), o.dy + R * math.sin(a));
@@ -1095,14 +1043,12 @@ class _GeometryPainter extends CustomPainter {
     canvas.drawPath(poly, fill);
     canvas.drawPath(poly, stroke);
 
-    // Вписанная окружность
     final tealPaint = Paint()
       ..color = Colors.teal
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.8;
     canvas.drawCircle(o, r, tealPaint);
 
-    // Радиус R к вершине pts[1] и радиус r к середине стороны pts[1]-pts[2]
     canvas.drawLine(o, pts[1], aux..strokeWidth = 2.0);
     final midRight = Offset((pts[1].dx + pts[2].dx) / 2, (pts[1].dy + pts[2].dy) / 2);
     canvas.drawLine(o, midRight, tealPaint);
@@ -1286,3 +1232,4 @@ class _GeometryPainter extends CustomPainter {
         oldDelegate.isDark != isDark;
   }
 }
+

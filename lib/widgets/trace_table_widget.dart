@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/topic_model.dart';
 
-/// Виджет таблицы трассировки алгоритма / кода и блока кода с кнопкой копирования.
 class TraceTableWidget extends StatefulWidget {
   final TraceTableData table;
   final Color? accentColor;
@@ -284,3 +283,4 @@ class _TraceTableWidgetState extends State<TraceTableWidget> {
     );
   }
 }
+

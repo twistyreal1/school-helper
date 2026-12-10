@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 enum AppThemeMode {
-  modernBlue,   // Лазурный день (светлая современная)
-  midnightCyber,// Ночной космос (темная неоновая)
-  emeraldMatcha,// Мятный чай (пастельная мягкая)
-  warmNotebook, // Школьная тетрадь (теплая крафтовая)
+  modernBlue,
+  midnightCyber,
+  emeraldMatcha,
+  warmNotebook,
 }
 
 extension AppThemeModeExtension on AppThemeMode {
@@ -179,10 +179,10 @@ class Topic {
     this.figureType,
   });
 
-  /// Возвращает все примеры: из `examples` или одиночный `example`
   List<ExampleItem> get allExamples {
     if (examples.isNotEmpty) return examples;
     if (example != null) return [example!];
     return const [];
   }
 }
+

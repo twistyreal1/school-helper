@@ -2,10 +2,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'task_paint_helpers.dart';
 
-/// Отрисовывает графики, числовые оси, схемы движения, диаграммы Эйлера и деревья для Алгебры и Вероятности 8 кл.
 bool paintAlgebraProbTaskDiagram(Canvas canvas, Size size, String type, TaskPaintTheme t) {
   switch (type) {
-    // --- АЛГЕБРА 8 ---
+
     case 'alg_task_odz4':
       _drawNumberLineHole(canvas, size, t, valueLabel: '4', caption: 'x ≠ 4  (знаменатель ≠ 0)');
       return true;
@@ -82,7 +81,6 @@ bool paintAlgebraProbTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       _drawFloorNeg57(canvas, size, t);
       return true;
 
-    // --- ВЕРОЯТНОСТЬ И СТАТИСТИКА 8 ---
     case 'prob_task_subsets':
       _drawSubsetTree(canvas, size, t);
       return true;
@@ -123,7 +121,6 @@ bool paintAlgebraProbTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       _drawScatterNeg(canvas, size, t);
       return true;
 
-    // --- АЛГЕБРА И ВЕРОЯТНОСТЬ 7 И 9 КЛ. ---
     case 'alg7_linear_graph':
       _drawAlg7LinearGraph(canvas, size, t);
       return true;
@@ -308,7 +305,7 @@ void _drawParabolaVertexMin(Canvas canvas, Size size, TaskPaintTheme t) {
 
 void _drawBoatStreamScheme(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
-  // River waves
+
   canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.10, h * 0.42, w * 0.80, h * 0.20), const Radius.circular(12)), t.fill);
   drawArrow(canvas, Offset(w * 0.16, h * 0.28), Offset(w * 0.78, h * 0.28), t.auxStroke);
   drawPillLabel(canvas, 'По течению: 20 км, v + 2', Offset(w * 0.47, h * 0.16), t, color: t.accent, fontSize: 10.5);
@@ -684,18 +681,15 @@ void _drawAlg7LinearGraph(Canvas canvas, Size size, TaskPaintTheme t) {
   final sx = (w - 52) / 7, sy = (h - 38) / 8;
   Offset px(double x, double y) => Offset(origin.dx + x * sx, origin.dy - y * sy);
 
-  // Базовая прямая y = kx через (0; 0)
   drawDashedLine(canvas, px(-1.2, -1.44), px(4.2, 5.04), t.mutedStroke);
-  // Сдвинутая прямая y = kx + b
+
   canvas.drawLine(px(-2.0, -0.9), px(3.7, 5.94), t.stroke);
 
-  // Стрелка вертикального сдвига b
   final p0 = px(0, 0), pb = px(0, 1.5);
   drawArrow(canvas, p0, pb, t.auxStroke, headLength: 6);
   drawPointDot(canvas, pb, t.accent, t);
   drawPillLabel(canvas, '(0; b)', Offset(pb.dx - 24, pb.dy - 4), t, color: t.accent, fontSize: 10);
 
-  // Треугольник наклона k
   final s1 = px(1.5, 3.3), s2 = px(2.5, 3.3), s3 = px(2.5, 4.5);
   canvas.drawLine(s1, s2, t.secondaryStroke);
   canvas.drawLine(s2, s3, t.secondaryStroke);
@@ -736,7 +730,6 @@ void _drawAlg9ParabolaIntervals(Canvas canvas, Size size, TaskPaintTheme t) {
   final half = x2 - xm;
   final yV = h * 0.84;
 
-  // Заливка интервала (x1; x2) ниже оси
   final negFill = Path()..moveTo(x1, y);
   for (int i = 0; i <= 30; i++) {
     final x = x1 + (x2 - x1) * (i / 30);
@@ -747,7 +740,6 @@ void _drawAlg9ParabolaIntervals(Canvas canvas, Size size, TaskPaintTheme t) {
   negFill.close();
   canvas.drawPath(negFill, t.auxFill);
 
-  // Парабола y = a(x - x1)(x - x2), a > 0
   final p = Path();
   final leftX = xm - half * 1.42;
   final rightX = xm + half * 1.42;
@@ -777,7 +769,6 @@ void _drawAlg9Progression(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
   final xs = [w * 0.14, w * 0.38, w * 0.62, w * 0.86];
 
-  // Верхний ряд: арифметическая прогрессия (+d)
   final y1 = h * 0.35;
   drawPlainText(canvas, 'Арифметическая (+d):  aₙ = a₁ + d(n − 1)', Offset(w * 0.50, h * 0.11), t, color: t.primary, fontSize: 10.5);
   for (int i = 0; i < 4; i++) {
@@ -788,10 +779,8 @@ void _drawAlg9Progression(Canvas canvas, Size size, TaskPaintTheme t) {
     }
   }
 
-  // Разделитель
   drawDashedLine(canvas, Offset(w * 0.08, h * 0.52), Offset(w * 0.92, h * 0.52), t.mutedStroke);
 
-  // Нижний ряд: геометрическая прогрессия (×q)
   final y2 = h * 0.84;
   drawPlainText(canvas, 'Геометрическая (×q):  bₙ = b₁ · qⁿ⁻¹', Offset(w * 0.50, h * 0.61), t, color: t.accent, fontSize: 10.5);
   for (int i = 0; i < 4; i++) {
@@ -806,7 +795,6 @@ void _drawAlg9Progression(Canvas canvas, Size size, TaskPaintTheme t) {
 void _drawProb7Charts(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
 
-  // Левая половина: столбиковая диаграмма
   drawPlainText(canvas, 'Столбиковая', Offset(w * 0.27, h * 0.11), t, color: t.primary, fontSize: 10.5);
   final axL = w * 0.10, axR = w * 0.46, axB = h * 0.80, axT = h * 0.21;
   final axisPaint = Paint()
@@ -841,10 +829,8 @@ void _drawProb7Charts(Canvas canvas, Size size, TaskPaintTheme t) {
     drawPlainText(canvas, barLabels[i], Offset(bx + barW / 2, axB + 11), t, fontSize: 9.5);
   }
 
-  // Разделитель
   drawDashedLine(canvas, Offset(w * 0.51, h * 0.14), Offset(w * 0.51, h * 0.88), t.mutedStroke);
 
-  // Правая половина: круговая диаграмма
   drawPlainText(canvas, 'Круговая (360°)', Offset(w * 0.74, h * 0.11), t, color: t.accent, fontSize: 10.5);
   final center = Offset(w * 0.74, h * 0.54);
   final r = math.min(w * 0.16, h * 0.30);
@@ -880,7 +866,6 @@ void _drawProb7GraphDegree(Canvas canvas, Size size, TaskPaintTheme t) {
   final vC = Offset(w * 0.44, h * 0.76);
   final vD = Offset(w * 0.16, h * 0.72);
 
-  // Рёбра AB, BC, CD, DA и диагональ AC
   for (final e in [(vA, vB), (vB, vC), (vC, vD), (vD, vA)]) {
     canvas.drawLine(e.$1, e.$2, t.stroke);
   }
@@ -942,7 +927,6 @@ void _drawProb9ProbTree(Canvas canvas, Size size, TaskPaintTheme t) {
 void _drawProb9GeomProb(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
 
-  // Левая часть: отрезок
   drawPlainText(canvas, 'На отрезке', Offset(w * 0.25, h * 0.13), t, color: t.primary, fontSize: 10.5);
   final segY = h * 0.46;
   final sL = w * 0.07, sR = w * 0.43;
@@ -957,10 +941,8 @@ void _drawProb9GeomProb(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPlainText(canvas, 'l(Ω)', Offset((sL + sR) / 2, segY + 16), t, color: t.primary, fontSize: 10.5);
   drawPillLabel(canvas, 'P = l(A) / l(Ω)', Offset(w * 0.25, h * 0.80), t, color: t.primary, fontSize: 10.5);
 
-  // Разделитель
   drawDashedLine(canvas, Offset(w * 0.50, h * 0.14), Offset(w * 0.50, h * 0.88), t.mutedStroke);
 
-  // Правая часть: площадь / мишень
   drawPlainText(canvas, 'На плоскости', Offset(w * 0.75, h * 0.13), t, color: t.accent, fontSize: 10.5);
   final sqCenter = Offset(w * 0.75, h * 0.46);
   final side = math.min(w * 0.22, h * 0.42);
@@ -973,3 +955,4 @@ void _drawProb9GeomProb(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPlainText(canvas, 'Ω', Offset(sqRect.left - 10, sqRect.top + 8), t, color: t.primary, fontSize: 10.5);
   drawPillLabel(canvas, 'P = S(A) / S(Ω)', Offset(w * 0.75, h * 0.80), t, color: t.accent, fontSize: 10.5);
 }
+

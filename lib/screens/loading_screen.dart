@@ -6,8 +6,6 @@ import '../widgets/page_transitions.dart';
 import 'home_screen.dart';
 import 'onboarding_screen.dart';
 
-/// Экран с потрясающей анимацией загрузки в стиле Liquid Glass.
-/// Загружает базу данных, инициализирует профиль и плавно переходит в приложение.
 class LoadingScreen extends StatefulWidget {
   final bool isPreview;
 
@@ -32,7 +30,6 @@ class _LoadingScreenState extends State<LoadingScreen>
   void initState() {
     super.initState();
 
-    // 1. Анимация мягкого дыхания логотипа
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
@@ -42,7 +39,6 @@ class _LoadingScreenState extends State<LoadingScreen>
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutSine),
     );
 
-    // 2. Анимация прогресса загрузки (быстрый запуск для слабых устройств)
     _progressController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 400),
@@ -96,13 +92,13 @@ class _LoadingScreenState extends State<LoadingScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Плавающий блок с логотипом и жидким сиянием
+
                     ScaleTransition(
                       scale: _pulseAnimation,
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          // Жидкое световое кольцо вокруг логотипа
+
                           Container(
                             width: 130,
                             height: 130,
@@ -122,7 +118,6 @@ class _LoadingScreenState extends State<LoadingScreen>
                     ),
                     const SizedBox(height: 28),
 
-                    // Название приложения
                     Text(
                       'Классмейт',
                       textAlign: TextAlign.center,
@@ -135,7 +130,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Умный помощник по учебе 5–11 классов',
+                      'Умный помощник по учебе 7–9 классов',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14,
@@ -145,7 +140,6 @@ class _LoadingScreenState extends State<LoadingScreen>
                     ),
                     const SizedBox(height: 36),
 
-                    // Карточка загрузки в стиле Liquid Glass
                     LiquidGlassContainer(
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
                       borderRadius: 24,
@@ -153,11 +147,10 @@ class _LoadingScreenState extends State<LoadingScreen>
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          // Фирменный анимированный жидкий индикатор
+
                           const LiquidLoadingIndicator(size: 58),
                           const SizedBox(height: 20),
 
-                          // Текст статуса загрузки
                           AnimatedSwitcher(
                             duration: const Duration(milliseconds: 250),
                             child: Text(
@@ -173,7 +166,6 @@ class _LoadingScreenState extends State<LoadingScreen>
                           ),
                           const SizedBox(height: 18),
 
-                          // Глянцевая полоса прогресса (Liquid Progress Bar)
                           AnimatedBuilder(
                             animation: _progressController,
                             builder: (context, _) {
@@ -274,3 +266,4 @@ class _LoadingScreenState extends State<LoadingScreen>
     );
   }
 }
+

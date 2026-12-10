@@ -77,7 +77,7 @@ class _SubjectScreenState extends State<SubjectScreen> {
       appBar: AppBar(
         title: Text(widget.subject.name),
         actions: [
-          // Быстрый переключатель классов в шапке
+
           PopupMenuButton<int>(
             initialValue: _currentGrade,
             tooltip: 'Выбрать класс',
@@ -131,7 +131,7 @@ class _SubjectScreenState extends State<SubjectScreen> {
             constraints: const BoxConstraints(maxWidth: 720),
             child: Column(
               children: [
-                // Поиск по темам предмета
+
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: TextField(
@@ -161,7 +161,7 @@ class _SubjectScreenState extends State<SubjectScreen> {
                   ),
                 ),
 
-                // Список тем
+
                 Expanded(
                   child: filteredTopics.isEmpty
                       ? _buildEmptyPlaceholder(theme)
@@ -342,3 +342,4 @@ class _SubjectScreenState extends State<SubjectScreen> {
     );
   }
 }
+

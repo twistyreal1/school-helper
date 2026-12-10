@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
-/// Виджет для профессионального отображения математических формул
-/// с настоящими вертикальными дробями и типографскими знаками корня (радикала) с надчеркиванием (vinculum).
 class MathFormulaWidget extends StatelessWidget {
   final String formula;
   final TextStyle? baseStyle;
@@ -118,18 +116,12 @@ class MathFormulaWidget extends StatelessWidget {
   }) {
     final effectiveFontSize = customFontSize ?? fontSize;
 
-    // 0. Если в строке присутствуют продвинутые математические/геометрические LaTeX конструкции
-    // (векторы, стрелки эквивалентности, параллельность, текстовые блоки и т.д.),
-    // отображаем через полноценный типографский движок flutter_math_fork.
     if (_hasAdvancedLatex(line)) {
       return _buildTexLine(line, textColor, primaryColor);
     }
 
-    // 1. Поиск LaTeX дробей вида \frac{...}{...} с поддержкой вложенных фигурных скобок (например, \sqrt{D})
     final latexFractions = FractionParser.findLatexFractions(line);
 
-    // 1a. Если на верхнем уровне есть корень (\sqrt{...} или √(...)), внутри которого находится \frac,
-    // сначала разбираем этот корень, чтобы содержимое дроби рендерилось внутри RadicalWidget.
     final roots = _findRoots(line);
     if (roots.isNotEmpty) {
       _RootMatch? rootWithFrac;
@@ -209,7 +201,6 @@ class MathFormulaWidget extends StatelessWidget {
       );
     }
 
-    // 2. Поиск слэш-дробей после нормализации Δc / Δt, с отсеиванием не-дробей
     final normalized = formatFormulaOperators(
       formatChemistryAndSubscripts(
         line,
@@ -224,7 +215,6 @@ class MathFormulaWidget extends StatelessWidget {
       }
     }
 
-    // 3. Обычная строка без дробей
     return _buildMathText(line, textColor, primaryColor, fontSize: effectiveFontSize);
   }
 
@@ -320,7 +310,7 @@ class MathFormulaWidget extends StatelessWidget {
     s = s.replaceAll(r'\\', ' ');
 
     return s
-        // Тригонометрические и математические функции (с поддержкой любого экранирования)
+
         .replaceAll(RegExp(r'\\+sin(?![a-zA-Z])'), 'sin')
         .replaceAll(RegExp(r'\\+cos(?![a-zA-Z])'), 'cos')
         .replaceAll(RegExp(r'\\+tan(?![a-zA-Z])'), 'tg')
@@ -337,7 +327,7 @@ class MathFormulaWidget extends StatelessWidget {
         .replaceAll(RegExp(r'\\+lim(?![a-zA-Z])'), 'lim')
         .replaceAll(RegExp(r'\\+max(?![a-zA-Z])'), 'max')
         .replaceAll(RegExp(r'\\+min(?![a-zA-Z])'), 'min')
-        // Стрелки и отношения
+
         .replaceAll(RegExp(r'\\+rightarrow(?![a-zA-Z])'), ' → ')
         .replaceAll(RegExp(r'\\+longrightarrow(?![a-zA-Z])'), ' → ')
         .replaceAll(RegExp(r'\\+to(?![a-zA-Z])'), ' → ')
@@ -356,7 +346,7 @@ class MathFormulaWidget extends StatelessWidget {
         .replaceAll(RegExp(r'\\+Leftrightarrow(?![a-zA-Z])'), ' ⇔ ')
         .replaceAll(RegExp(r'\\+Longleftrightarrow(?![a-zA-Z])'), ' ⇔ ')
         .replaceAll(RegExp(r'\\+implies(?![a-zA-Z])'), ' ⇒ ')
-        // Геометрия и символы
+
         .replaceAll(RegExp(r'\\+angle(?![a-zA-Z])'), '∠')
         .replaceAll(RegExp(r'\\+triangle(?![a-zA-Z])'), '△')
         .replaceAll(RegExp(r'\\+smile(?![a-zA-Z])'), '⌒')
@@ -409,7 +399,7 @@ class MathFormulaWidget extends StatelessWidget {
         .replaceAll(RegExp(r'\\+perp(?![a-zA-Z])'), '⊥')
         .replaceAll(RegExp(r'\\+cap(?![a-zA-Z])'), '∩')
         .replaceAll(RegExp(r'\\+cup(?![a-zA-Z])'), '∪')
-        // ВАЖНО: \infty строго ДО \in!
+
         .replaceAll(RegExp(r'\\+infty(?![a-zA-Z])'), '∞')
         .replaceAll(RegExp(r'\\+in(?![a-zA-Z])'), '∈')
         .replaceAll(r'\degree', '°')
@@ -435,7 +425,6 @@ class MathFormulaWidget extends StatelessWidget {
         .replaceAll('<-', ' ← ');
   }
 
-  /// Поиск всех корней в выражении: \sqrt[n]{...}, \sqrt{...}, √( ... ), √a, √49
   List<_RootMatch> _findRoots(String text) {
     final results = <_RootMatch>[];
     int i = 0;
@@ -447,7 +436,6 @@ class MathFormulaWidget extends StatelessWidget {
         int idx = i + 5;
         String? degree;
 
-        // Опциональная степень корня, например \sqrt[3]{8}
         if (idx < n && text[idx] == '[') {
           final endDeg = text.indexOf(']', idx);
           if (endDeg != -1) {
@@ -456,7 +444,6 @@ class MathFormulaWidget extends StatelessWidget {
           }
         }
 
-        // Подкоренное выражение в фигурных скобках \sqrt{...}
         if (idx < n && text[idx] == '{') {
           int depth = 1;
           final cStart = idx + 1;
@@ -474,7 +461,6 @@ class MathFormulaWidget extends StatelessWidget {
           }
         }
 
-        // \sqrt без фигурных скобок, например \sqrt 2 или \sqrt a
         final m = _sqrtNoBraceRegex.matchAsPrefix(text, i);
         if (m != null) {
           results.add(_RootMatch(start: i, end: i + m.group(0)!.length, degree: null, content: m.group(1)!));
@@ -487,7 +473,6 @@ class MathFormulaWidget extends StatelessWidget {
         final start = i;
         final idx = i + 1;
 
-        // Корень с круглыми скобками √(a) или √(x + 1)
         if (idx < n && text[idx] == '(') {
           int depth = 1;
           final cStart = idx + 1;
@@ -505,7 +490,6 @@ class MathFormulaWidget extends StatelessWidget {
           }
         }
 
-        // Корень со слитным выражением/числом: √a, √2, √49, √121, √x, √D
         final m = _sqrtSimpleRegex.matchAsPrefix(text, i);
         if (m != null) {
           results.add(_RootMatch(start: i, end: i + m.group(0)!.length, degree: null, content: m.group(1)!));
@@ -540,13 +524,11 @@ class MathFormulaWidget extends StatelessWidget {
       height: 1.2,
     );
 
-    // Если корней нет, выполняем только разбор индексов
     if (roots.isEmpty) {
       final spans = _buildSubSupSpans(cleaned, color, fontSize, baseStyle);
       return Text.rich(TextSpan(children: spans));
     }
 
-    // Если есть корни, чередуем текст и виджеты радикалов с vinculum
     final spans = <InlineSpan>[];
     int lastIndex = 0;
 
@@ -558,7 +540,6 @@ class MathFormulaWidget extends StatelessWidget {
         }
       }
 
-      // Содержимое подкоренного выражения
       final trimmedContent = root.content.trim();
       Widget innerChild;
 
@@ -620,7 +601,6 @@ class _RootMatch {
   });
 }
 
-/// Настоящий математический корень с левой галочкой, надчеркиванием (vinculum) и концевым штрихом.
 class RadicalWidget extends StatelessWidget {
   final Widget child;
   final Color color;
@@ -637,7 +617,7 @@ class RadicalWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ширина левой галочки знака радикала
+
     final tickWidth = (fontSize * 0.65).clamp(9.5, 15.0);
     final strokeWidth = (fontSize * 0.088).clamp(1.5, 2.2);
 
@@ -652,8 +632,8 @@ class RadicalWidget extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.only(
             left: tickWidth + 2.5,
-            top: 4.0, // Зазор под горизонтальной чертой корня
-            right: 4.0, // Зазор до концевого штриха
+            top: 4.0,
+            right: 4.0,
             bottom: 1.5,
           ),
           child: child,
@@ -712,17 +692,17 @@ class _RadicalPainter extends CustomPainter {
     final w = size.width;
 
     final path = Path();
-    // 1. Левый хвостик знака радикала
+
     path.moveTo(1.0, h * 0.52);
-    // 2. Внутренний изгиб галочки
+
     path.lineTo(tickWidth * 0.32, h * 0.64);
-    // 3. Нижний острый угол галочки корня
+
     path.lineTo(tickWidth * 0.68, h - 0.5);
-    // 4. Взлет к верхнему левому углу горизонтальной черты
+
     path.lineTo(tickWidth, 2.0);
-    // 5. Горизонтальная черта над всем выражением (vinculum)
+
     path.lineTo(w - 1.0, 2.0);
-    // 6. Аккуратный типографский вертикальный штрих вниз
+
     path.lineTo(w - 1.0, 4.5);
 
     canvas.drawPath(path, paint);
@@ -736,7 +716,6 @@ class _RadicalPainter extends CustomPainter {
   }
 }
 
-/// Результат сопоставления LaTeX дроби \frac{num}{den}
 class LatexFractionMatch {
   final int start;
   final int end;
@@ -751,7 +730,6 @@ class LatexFractionMatch {
   });
 }
 
-/// Результат сопоставления компактной слэш-дроби num / den
 class SlashFractionMatch {
   final int start;
   final int end;
@@ -766,7 +744,6 @@ class SlashFractionMatch {
   });
 }
 
-/// Виджет вертикальной дроби (числитель над чертой, знаменатель под чертой)
 class MathFractionWidget extends StatelessWidget {
   final String numerator;
   final String denominator;
@@ -872,12 +849,12 @@ class MathFractionWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Числитель
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
               child: _buildPart(numerator, fracFontSize),
             ),
-            // Черта дроби — компактная черта строго по ширине числителя/знаменателя
+
             Container(
               height: hasNested ? 2.2 : 1.8,
               width: double.infinity,
@@ -888,7 +865,7 @@ class MathFractionWidget extends StatelessWidget {
               ),
               margin: const EdgeInsets.symmetric(vertical: 2.0),
             ),
-            // Знаменатель
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
               child: _buildPart(denominator, fracFontSize),
@@ -900,7 +877,6 @@ class MathFractionWidget extends StatelessWidget {
   }
 }
 
-/// Универсальный парсер и визуализатор дробей для любого текста (формулы, правила, лайфхаки, примеры)
 class FractionParser {
   static const _supSubChars = r'\u00B9\u00B2\u00B3\u2070-\u209F';
   static final _operandPattern =
@@ -921,7 +897,6 @@ class FractionParser {
   static final _vNotationRegex = RegExp(r'^V[123]$');
   static final _leadingDashWord = RegExp(r'^-[A-Za-z]{2,}$');
 
-  /// Возвращает отфильтрованный список валидных математических/научных слэш-дробей
   static List<SlashFractionMatch> findSlashFractions(
     String text, {
     bool allowSlashFractions = true,
@@ -939,23 +914,18 @@ class FractionParser {
       final prevChar = m.start > 0 ? text[m.start - 1] : '';
       final nextChar = m.end < text.length ? text[m.end] : '';
 
-      // Исключаем URL, пути, цепные слэши (a/b/c, am/is/are) и диапазоны (16–60/65+)
       if (prevChar == '/' || nextChar == '/' || nextChar == ':') continue;
       if (prevChar == '–' || prevChar == '—' || nextChar == '+') continue;
       if (full == '103/112') continue;
 
-      // Исключаем слэш-дроби внутри степеней вида gamma^((T2 - T1) / 10) и 2^(-t / T1/2)
       if (m.start >= 2 && text.substring(m.start - 2, m.start) == '^(') continue;
       if (prevChar == '^') continue;
       if (_isInsideCaretExponent(text, m.start)) continue;
 
-      // Исключаем грамматические конструкции (-s/es, -ed/-ing, V2 / V, V3/ed, V / V-s/es)
       if (_leadingDashWord.hasMatch(rawNum) || _leadingDashWord.hasMatch(rawDen)) continue;
       if (nextChar == '-' && _pureAsciiWord.hasMatch(rawDen)) continue;
       if (_vNotationRegex.hasMatch(rawNum) && (rawDen == 'V' || rawDen == 'ed')) continue;
 
-      // Исключаем пары обычных слов через слэш (Regular/habitual, do/does, BIOS/UEFI, Pt/Pd, True/False),
-      // сохраняя физико-химические формулы вроде V / Vm
       final cleanNumCheck = stripOuterParentheses(rawNum);
       final cleanDenCheck = stripOuterParentheses(rawDen);
       if (_pureAsciiLetters.hasMatch(cleanNumCheck) &&
@@ -989,7 +959,6 @@ class FractionParser {
     return false;
   }
 
-  /// Находит все LaTeX дроби \frac{...}{...} с поддержкой вложенных фигурных скобок
   static List<LatexFractionMatch> findLatexFractions(String text) {
     final matches = <LatexFractionMatch>[];
     int i = 0;
@@ -1052,13 +1021,11 @@ class FractionParser {
     return matches;
   }
 
-  /// Проверяет, есть ли в строке любые дроби (\frac или математический /)
   static bool hasAnyFraction(String text, {bool allowSlashFractions = true}) {
     if (text.contains(r'\frac')) return true;
     return findSlashFractions(text, allowSlashFractions: allowSlashFractions).isNotEmpty;
   }
 
-  /// Снимает обрамляющие круглые скобки
   static String stripOuterParentheses(String s) {
     s = s.trim();
     if (s.startsWith('(') && s.endsWith(')')) {
@@ -1085,14 +1052,12 @@ final _plusMinusRegex = RegExp(r'(^|[\s=(])\+\-\s*');
 final _topXrightarrowRegex = RegExp(r'\\xrightarrow(?:\[([^\]]*)\])?\{([^}]*)\}');
 final _sqrtInlineRegex = RegExp(r'\\sqrt\{([^{}]*)\}');
 
-/// Нормализует операторные обозначения вида `Delta c` -> `Δc` и `+-` -> `±`
 String formatFormulaOperators(String text) {
   return text
       .replaceAllMapped(_deltaRegex, (m) => 'Δ${m.group(1)}')
       .replaceAllMapped(_plusMinusRegex, (m) => '${m.group(1)}± ');
 }
 
-/// Преобразует математические спецсимволы в типографский вид
 String prettifyMathSymbols(String text, {bool stripBraces = true}) {
   var s = formatFormulaOperators(text);
   s = s.replaceAllMapped(
@@ -1197,9 +1162,6 @@ final _subSupRegexGeneral = RegExp(
   r'(_\{([^\}]+)\}|_\(([^\)]+)\)|_([0-9]+)|_([a-zA-Zа-яА-ЯёЁ]+[0-9]*)|\^\{([^\}]+)\}|\^\(([^\)]+)\)|\^([+\-]?[0-9]+)|\^([+\-]?[a-zA-Zа-яА-ЯёЁ]+[0-9]*))',
 );
 
-/// Интеллектуальное форматирование химических формул и уравнений:
-/// H2O -> H₂O, CaCl2 -> CaCl₂, CO2 -> CO₂, Ca(OH)2 -> Ca(OH)₂,
-/// SO4^(2-) -> SO₄²⁻, Na^+ -> Na⁺, 10^-10 -> 10⁻¹⁰, =(t)=> -> —(t)→
 String formatChemistryAndSubscripts(
   String text, {
   bool isInformatics = false,
@@ -1207,13 +1169,11 @@ String formatChemistryAndSubscripts(
 }) {
   var s = text;
 
-  // Стрелки условий реакций =(t)=>, =(Pt, t)=> и т.д.
   s = s.replaceAllMapped(_chemArrowEqRegex, (m) {
     final cond = m.group(1)!.trim();
     return ' —($cond)→ ';
   });
 
-  // Стрелки реакций и логических переходов (сохраняем одиночные пробелы)
   s = s.replaceAll(_chemEquilibriumRegex, isChemistry ? ' ⇄ ' : ' ⇔ ');
   s = s.replaceAll(_chemArrowRegex, ' → ');
   s = s.replaceAll(r'\rightarrow', ' → ');
@@ -1233,11 +1193,8 @@ String formatChemistryAndSubscripts(
     return s;
   }
 
-  // Нормализация ошибочной кириллицы в формуле углекислого газа ("СО2" -> "CO₂")
   s = s.replaceAll('СО2', 'CO₂');
 
-  // Химические газы (^) и осадки (v) — только непосредственно после формулы элемента/скобки,
-  // чтобы не затронуть алгебраические выражения вроде 16v - 4
   s = s.replaceAllMapped(
     _chemGasRegex,
     (m) => '${m.group(1)}↑',
@@ -1247,26 +1204,21 @@ String formatChemistryAndSubscripts(
     (m) => '${m.group(1)}↓',
   );
 
-  // Ионные заряды и числовые показатели степени в скобках: ^(2+), ^(2-), ^(3+), ^(-2), ^(+), ^(-), ^(0)
   s = s.replaceAllMapped(
     _chemChargeParenRegex,
     (m) => _toSuperscript(m.group(1)!),
   );
 
-  // Заряды ионов без скобок: H^+, Cl^-, Zn^2+, Fe^3+ (не трогаем алгебраическое x^2+1 и 10^-10)
   s = s.replaceAllMapped(
     _chemChargeBareRegex,
     (m) => _toSuperscript(m.group(1)!),
   );
 
-  // Числовые степени без скобок: 10^-10 -> 10⁻¹⁰, моль^-1 -> моль⁻¹, x^2 -> x²
   s = s.replaceAllMapped(
     _chemSuperscriptRegex,
     (m) => _toSuperscript(m.group(1)!),
   );
 
-  // Подстрочные индексы после латинской буквы элемента или закрывающей скобки ')',
-  // с защитой от технических и табличных обозначений (.mp3, $C1, A1:A10, doc1.pdf, param1, IPv4)
   s = s.replaceAllMapped(_chemSubscriptDigitsRegex, (match) {
     final lettersOrParen = match.group(1)!;
     final digits = match.group(2)!;
@@ -1291,7 +1243,6 @@ String formatChemistryAndSubscripts(
   return s;
 }
 
-/// Универсальный парсер явных подстрочных (`_`) и надстрочных (`^`) индексов
 List<InlineSpan> buildMathSubSupSpans(
   String text, {
   required TextStyle baseStyle,
@@ -1362,3 +1313,4 @@ List<InlineSpan> buildMathSubSupSpans(
 
   return spans;
 }
+

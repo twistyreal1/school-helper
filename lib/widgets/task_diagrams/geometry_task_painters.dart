@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'task_paint_helpers.dart';
 
-/// Отрисовывает точные чертежи для примеров задач по геометрии 8 класса (п. 46–83).
 bool paintGeometryTaskDiagram(Canvas canvas, Size size, String type, TaskPaintTheme t) {
   switch (type) {
     case 'geom_task_p46':
@@ -269,7 +268,7 @@ void _drawParallelogramSign7(Canvas canvas, Size size, TaskPaintTheme t) {
   final path = Path()..moveTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..lineTo(pC.dx, pC.dy)..lineTo(pD.dx, pD.dy)..close();
   canvas.drawPath(path, t.fill);
   canvas.drawPath(path, t.stroke);
-  // Highlight AB and CD
+
   canvas.drawLine(pA, pB, t.auxStroke..strokeWidth = 3.2);
   canvas.drawLine(pC, pD, t.auxStroke..strokeWidth = 3.2);
   drawDashedLine(canvas, pA, pC, t.mutedStroke);
@@ -482,7 +481,7 @@ void _drawHeron5_5_6(Canvas canvas, Size size, TaskPaintTheme t) {
 void _drawProportionalSegments(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
   final y1 = h * 0.34, y2 = h * 0.68;
-  // Row 1: AB and A1B1
+
   canvas.drawLine(Offset(w * 0.14, y1), Offset(w * 0.36, y1), t.stroke);
   drawPointDot(canvas, Offset(w * 0.14, y1), t.primary, t);
   drawPointDot(canvas, Offset(w * 0.36, y1), t.primary, t);
@@ -493,7 +492,6 @@ void _drawProportionalSegments(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPointDot(canvas, Offset(w * 0.86, y1), t.secondary, t);
   drawPillLabel(canvas, 'A₁B₁ = 10 см', Offset(w * 0.69, y1 - 16), t, color: t.secondary);
 
-  // Row 2: CD and C1D1
   canvas.drawLine(Offset(w * 0.14, y2), Offset(w * 0.44, y2), t.stroke);
   drawPointDot(canvas, Offset(w * 0.14, y2), t.primary, t);
   drawPointDot(canvas, Offset(w * 0.44, y2), t.primary, t);
@@ -703,8 +701,8 @@ void _drawLineCircleSecant(Canvas canvas, Size size, TaskPaintTheme t) {
 void _drawTwoCirclesTouch(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
   final cy = h * 0.52;
-  final r1 = h * 0.16; // ~3
-  final r2 = h * 0.34; // ~7
+  final r1 = h * 0.16;
+  final r2 = h * 0.34;
   final c1 = Offset(w * 0.28, cy);
   final c2 = Offset(c1.dx + r1 + r2, cy);
   canvas.drawCircle(c1, r1, t.fill);
@@ -1095,7 +1093,7 @@ void _drawGeom7Tangent9_60(Canvas canvas, Size size, TaskPaintTheme t) {
   canvas.drawCircle(o, r, t.fill);
   canvas.drawCircle(o, r, t.stroke);
   final a = Offset(w * 0.80, o.dy);
-  // sin 30 = 0.5 => dist OA = 2r, tangent point at angle 60° from OA
+
   final b = Offset(o.dx + r * 0.50, o.dy - r * 0.866);
   final c = Offset(o.dx + r * 0.50, o.dy + r * 0.866);
   canvas.drawLine(o, b, t.stroke);
@@ -1345,3 +1343,4 @@ void _drawGeom9Median18(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPillLabel(canvas, '1 часть', Offset(mAC.dx + 34, (g.dy + mAC.dy) / 2), t, color: t.secondary, fontSize: 10);
   drawPillLabel(canvas, 'Медиана = 18 см\nотношение 2 : 1', Offset(w * 0.82, h * 0.28), t, color: t.primary, fontSize: 10);
 }
+

@@ -5,8 +5,6 @@ import 'task_diagrams/physics_task_painters.dart';
 import 'task_diagrams/science_info_task_painters.dart';
 import 'task_diagrams/task_paint_helpers.dart';
 
-/// Универсальный виджет иллюстрации к примеру задачи:
-/// отображает либо растровую иллюстрацию из `assets`, либо векторную схему/чертёж `CustomPaint`.
 class TaskIllustrationWidget extends StatelessWidget {
   final String? diagramType;
   final String? imageAsset;
@@ -196,3 +194,4 @@ class _TaskDiagramPainter extends CustomPainter {
         oldDelegate.themeData.isDark != themeData.isDark;
   }
 }
+

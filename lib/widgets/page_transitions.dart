@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Красивый маршрут перехода из Онбординга в Главное меню
 PageRouteBuilder<void> createOnboardingToHomeRoute(Widget target) {
   return PageRouteBuilder<void>(
     transitionDuration: const Duration(milliseconds: 650),
     reverseTransitionDuration: const Duration(milliseconds: 400),
     pageBuilder: (context, animation, secondaryAnimation) => target,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      // Плавная органичная кривая
+
       const fluidCurve = Cubic(0.16, 1.0, 0.3, 1.0);
       final curved = CurvedAnimation(
         parent: animation,
@@ -32,7 +31,6 @@ PageRouteBuilder<void> createOnboardingToHomeRoute(Widget target) {
   );
 }
 
-/// Премиальный, ультра-плавный кинематический слайд-маршрут (iOS / Material 3 Fluid Style)
 class SmoothSlidePageRoute<T> extends PageRouteBuilder<T> {
   final Widget page;
 
@@ -42,7 +40,7 @@ class SmoothSlidePageRoute<T> extends PageRouteBuilder<T> {
           transitionDuration: const Duration(milliseconds: 380),
           reverseTransitionDuration: const Duration(milliseconds: 300),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            // Элегантная кинематическая кривая без рывков
+
             const enterCurve = Cubic(0.2, 0.0, 0.0, 1.0);
             const exitCurve = Cubic(0.3, 0.0, 0.7, 0.0);
 
@@ -52,7 +50,6 @@ class SmoothSlidePageRoute<T> extends PageRouteBuilder<T> {
               reverseCurve: exitCurve,
             );
 
-            // Анимация открываемой страницы (плавное кинематическое выплывание без тяжелых масштабирований)
             final enterSlide = Tween<Offset>(
               begin: const Offset(0.08, 0.0),
               end: Offset.zero,
@@ -74,7 +71,6 @@ class SmoothSlidePageRoute<T> extends PageRouteBuilder<T> {
         );
 }
 
-/// Виджет интерактивного тактильного нажатия с приятным пружинным откликом (Spring Bounce)
 class PressableBounce extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
@@ -155,7 +151,6 @@ class _PressableBounceState extends State<PressableBounce> with SingleTickerProv
   }
 }
 
-/// Обертка для экранов с возможностью выйти свайпом влево (или вправо)
 class SwipeBackWrapper extends StatefulWidget {
   final Widget child;
   final VoidCallback? onBack;
@@ -197,7 +192,6 @@ class _SwipeBackWrapperState extends State<SwipeBackWrapper> {
       onHorizontalDragEnd: (details) {
         final velocity = details.primaryVelocity ?? 0;
 
-        // Поддержка быстрого свайпа для закрытия
         final isSwipeLeft = _dragDistance < -60 || velocity < -350;
         final isSwipeRight = _dragDistance > 70 || velocity > 350;
 
@@ -210,3 +204,4 @@ class _SwipeBackWrapperState extends State<SwipeBackWrapper> {
     );
   }
 }
+

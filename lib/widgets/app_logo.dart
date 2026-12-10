@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Фирменная иконка приложения: шапочка выпускника / студенческая шляпа (конфедератка)
-/// на гладком сквиркле с ярко-синим градиентом в точности как на референсе пользователя.
 class AppLogo extends StatelessWidget {
   final double size;
   final bool hasShadow;
@@ -23,8 +21,8 @@ class AppLogo extends StatelessWidget {
         borderRadius: borderRadius,
         gradient: const LinearGradient(
           colors: [
-            Color(0xFF2F6FED), // Яркий электрик / королевский синий
-            Color(0xFF1B4CD0), // Насыщенный синий
+            Color(0xFF2F6FED),
+            Color(0xFF1B4CD0),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -61,7 +59,6 @@ class AppLogo extends StatelessWidget {
   }
 }
 
-/// Векторный рендерер студенческой шляпы (конфедератки) с кисточкой
 class GraduationCapPainter extends CustomPainter {
   final Color color;
 
@@ -85,7 +82,6 @@ class GraduationCapPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
 
-    // 1. Нижняя часть шапочки (ободок / купол под ромбом)
     final capPath = Path();
     capPath.moveTo(w * 0.23, h * 0.52);
     capPath.lineTo(w * 0.23, h * 0.67);
@@ -103,23 +99,20 @@ class GraduationCapPainter extends CustomPainter {
     capPath.close();
     canvas.drawPath(capPath, fillPaint);
 
-    // 2. Верхняя 4-угольная плоскость (ромб конфедератки)
     final boardPath = Path();
-    boardPath.moveTo(w * 0.50, h * 0.22); // верхний угол
-    boardPath.lineTo(w * 0.89, h * 0.43); // правый угол
-    boardPath.lineTo(w * 0.50, h * 0.64); // нижний угол
-    boardPath.lineTo(w * 0.11, h * 0.43); // левый угол
+    boardPath.moveTo(w * 0.50, h * 0.22);
+    boardPath.lineTo(w * 0.89, h * 0.43);
+    boardPath.lineTo(w * 0.50, h * 0.64);
+    boardPath.lineTo(w * 0.11, h * 0.43);
     boardPath.close();
     canvas.drawPath(boardPath, fillPaint);
 
-    // 3. Кисточка шляпы (шнурок + кисточка)
     final tasselPath = Path();
-    tasselPath.moveTo(w * 0.50, h * 0.43); // пуговка
-    tasselPath.lineTo(w * 0.84, h * 0.48); // край ромба
-    tasselPath.lineTo(w * 0.84, h * 0.74); // свисает вниз
+    tasselPath.moveTo(w * 0.50, h * 0.43);
+    tasselPath.lineTo(w * 0.84, h * 0.48);
+    tasselPath.lineTo(w * 0.84, h * 0.74);
     canvas.drawPath(tasselPath, strokePaint);
 
-    // Наконечник кисточки (свисающая капля / пучок)
     final tipRect = RRect.fromRectAndRadius(
       Rect.fromCenter(
         center: Offset(w * 0.84, h * 0.79),
@@ -130,7 +123,6 @@ class GraduationCapPainter extends CustomPainter {
     );
     canvas.drawRRect(tipRect, fillPaint);
 
-    // Центральная пуговица на ромбе
     canvas.drawCircle(Offset(w * 0.50, h * 0.43), w * 0.04, fillPaint);
   }
 

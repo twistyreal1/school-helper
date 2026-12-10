@@ -24,7 +24,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   final ScrollController _scrollController = ScrollController();
   int _transitionDirection = 1;
 
-  // Выбранная вкладка: 'all', 'summary', 'formulas', 'rules', 'definitions', 'lifehacks', 'examples'
+
   String _selectedSection = 'all';
   bool _cheatSheetOnlyMode = false;
   bool _isSearchVisible = false;
@@ -32,7 +32,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   String _searchQuery = '';
 
   bool get _isChemistry => _currentTopic.subjectId == 'chemistry';
-  // Информатика и гуманитарные предметы не должны превращать V2, B2, function_name в химические/подстрочные индексы
+
   bool get _preservePlainIdentifiers => const {
         'informatics',
         'english',
@@ -221,7 +221,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       appBar: AppBar(
         title: Text(subject.name),
         actions: [
-          // Поиск внутри темы
+
           IconButton(
             tooltip: _isSearchVisible ? 'Закрыть поиск' : 'Искать в теме',
             icon: Icon(
@@ -238,7 +238,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               });
             },
           ),
-          // Кнопка режима быстрой шпоры
+
           IconButton(
             tooltip: _cheatSheetOnlyMode ? 'Полный конспект' : 'Режим шпаргалки',
             icon: Icon(
@@ -254,7 +254,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               });
             },
           ),
-          // Кнопка избранного
+
           IconButton(
             tooltip: isFav ? 'Убрать из избранного' : 'Добавить в избранное',
             icon: Icon(
@@ -312,23 +312,23 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                   key: ValueKey(topic.id),
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // 1. Шапка темы со стрелками переключения параграфов
+
                     _buildHeader(theme, subject, siblings, currentTopicIndex),
                     const SizedBox(height: 14),
 
-                  // 2. Строка поиска внутри темы (если открыта)
+
                   if (_isSearchVisible) ...[
                     _buildInlineSearchBar(theme),
                     const SizedBox(height: 12),
                   ],
 
-                  // 3. Баннер режима шпоры (если включен)
+
                   if (_cheatSheetOnlyMode) ...[
                     _buildCheatSheetBanner(),
                     const SizedBox(height: 12),
                   ],
 
-                  // 4. Интерактивная панель разделов (Табы/Фильтры)
+
                   _buildSectionTabs(
                     theme: theme,
                     subject: subject,
@@ -342,7 +342,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // 5. РАЗДЕЛ: КРАТКАЯ СУТЬ
+
                   if ((_selectedSection == 'all' || _selectedSection == 'summary') &&
                       !_cheatSheetOnlyMode &&
                       _matchesSearch(topic.shortSummary)) ...[
@@ -357,7 +357,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // 5.5. ВЕКТОРНЫЙ ЧЕРТЕЖ ИЛИ СХЕМА К ТЕМЕ
+
                   if (figureType != null &&
                       (_selectedSection == 'all' || _selectedSection == 'formulas' || _selectedSection == 'rules')) ...[
                     if (_geometryFigureKeys.contains(figureType))
@@ -372,7 +372,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 14),
                   ],
 
-                  // 6. РАЗДЕЛ: СХЕМЫ / ФОРМУЛЫ
+
                   if (hasFormulas &&
                       (_selectedSection == 'all' || _selectedSection == 'formulas')) ...[
                     _buildSectionDivider(
@@ -392,7 +392,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // 7. РАЗДЕЛ: ПРАВИЛА И НОРМЫ
+
                   if (hasRules &&
                       (_selectedSection == 'all' || _selectedSection == 'rules')) ...[
                     _buildSectionDivider(
@@ -410,7 +410,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // 8. РАЗДЕЛ: ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ (скрыты в режиме шпоры)
+
                   if (hasDefs &&
                       !_cheatSheetOnlyMode &&
                       (_selectedSection == 'all' || _selectedSection == 'definitions')) ...[
@@ -431,7 +431,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // 9. РАЗДЕЛ: ЛАЙФХАКИ И ЛОВУШКИ (скрыты в режиме шпоры)
+
                   if (hasLifehacks &&
                       !_cheatSheetOnlyMode &&
                       (_selectedSection == 'all' || _selectedSection == 'lifehacks')) ...[
@@ -449,7 +449,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // 10. РАЗДЕЛ: ПРАКТИЧЕСКИЕ ПРИМЕРЫ И РАЗБОРЫ (скрыты в режиме шпоры)
+
                   if (hasExamples &&
                       !_cheatSheetOnlyMode &&
                       (_selectedSection == 'all' || _selectedSection == 'examples')) ...[
@@ -486,7 +486,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                     const SizedBox(height: 20),
                   ],
 
-                  // 11. Теги внизу
+
                   if (topic.tags.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -517,9 +517,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // ШАПКА ТЕМЫ СО СТРЕЛКАМИ ПЕРЕКЛЮЧЕНИЯ ПАРАГРАФОВ
-  // =========================================================================
+
 
   Widget _buildParagraphArrowButton({
     required ThemeData theme,
@@ -671,9 +669,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // ПОИСКОВАЯ СТРОКА ВНУТРИ ТЕМЫ
-  // =========================================================================
+
 
   Widget _buildInlineSearchBar(ThemeData theme) {
     return Container(
@@ -713,9 +709,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // БАННЕР ШПОРЫ
-  // =========================================================================
+
 
   Widget _buildCheatSheetBanner() {
     return Container(
@@ -740,9 +734,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // НАВИГАЦИОННЫЕ ТАБЫ (РАЗДЕЛИТЕЛИ РАЗДЕЛОВ)
-  // =========================================================================
+
 
   Widget _buildSectionTabs({
     required ThemeData theme,
@@ -871,9 +863,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // РАЗДЕЛИТЕЛЬ СЕКЦИЙ СО СТИЛЕМ
-  // =========================================================================
+
 
   Widget _buildSectionDivider({
     required ThemeData theme,
@@ -937,9 +927,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // КРАТКАЯ СУТЬ (С ВЫДЕЛЕНИЕМ ПРИМЕРОВ)
-  // =========================================================================
+
 
   Widget _buildSummaryCard(ThemeData theme, String summary, Subject subject) {
     return Container(
@@ -986,12 +974,10 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // ПРАВИЛО: РАЗДЕЛЕНИЕ НА БЛОКИ, ПОДПУНКТЫ И ЛОВУШКИ
-  // =========================================================================
+
 
   Widget _buildRuleCard(ThemeData theme, String ruleText, Subject subject) {
-    // Проверяем, есть ли заголовок у правила (например, "ЧТО НЕ ЯВЛЯЕТСЯ...:" или "ТИРЕ СТАВИТСЯ:")
+
     String? headerTitle;
     List<String> items = [];
 
@@ -1003,7 +989,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       items = [ruleText];
     }
 
-    // Определяем статус заголовка для цветового акцента
+
     Color badgeColor = const Color(0xFF8B5CF6);
     IconData badgeIcon = Icons.rule_rounded;
 
@@ -1013,17 +999,17 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           upper.contains('НЕ ЯВЛЯЕТСЯ') ||
           upper.contains('НЕ ОБОСОБЛЯЮТСЯ') ||
           upper.contains('НИКОГДА')) {
-        badgeColor = const Color(0xFFEF4444); // Красный для запретов
+        badgeColor = const Color(0xFFEF4444);
         badgeIcon = Icons.cancel_outlined;
       } else if (upper.contains('СТАВИТСЯ') ||
           upper.contains('ОБОСОБЛЯЮТСЯ') ||
           upper.contains('ОБЯЗАТЕЛЬНО')) {
-        badgeColor = const Color(0xFF10B981); // Зеленый для обязательных правил
+        badgeColor = const Color(0xFF10B981);
         badgeIcon = Icons.check_circle_outline_rounded;
       } else if (upper.contains('НОРМЫ') ||
           upper.contains('ЗАПОМНИ') ||
           upper.contains('ЛОВУШК')) {
-        badgeColor = const Color(0xFFF59E0B); // Оранжевый для норм и ловушек
+        badgeColor = const Color(0xFFF59E0B);
         badgeIcon = Icons.warning_amber_rounded;
       }
     }
@@ -1043,7 +1029,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Шапка правила, если есть заголовок
+
           if (headerTitle != null) ...[
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -1073,14 +1059,14 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 12),
           ],
 
-          // Список подпунктов с красивым визуальным разделением
+
           ...items.asMap().entries.map((entry) {
             final idx = entry.key;
             final line = entry.value.trim();
 
-            // Проверяем, начинается ли строка с цифры "1. " или "1) "
+
             final numberMatch = RegExp(r'^(\d+)[\.\)]\s*(.*)$').firstMatch(line);
-            // Проверяем, начинается ли строка с дефиса "- "
+
             final bulletMatch = RegExp(r'^[\-\•]\s*(.*)$').firstMatch(line);
 
             if (numberMatch != null) {
@@ -1141,7 +1127,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                 ),
               );
             } else {
-              // Обычный абзац правила
+
               return Padding(
                 padding: EdgeInsets.only(bottom: idx == items.length - 1 ? 0 : 8),
                 child: Row(
@@ -1169,7 +1155,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  /// Обрабатывает подпункт правила: если внутри есть "НО:", выделяет его в отдельный предупреждающий блок
+
   Widget _buildSubItemWithExceptions(
     String text, {
     required ThemeData theme,
@@ -1256,12 +1242,10 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // ТЕРМИНЫ: СТРУКТУРИРОВАННАЯ КАРТОЧКА
-  // =========================================================================
+
 
   Widget _buildDefinitionCard(ThemeData theme, DefinitionItem def, Subject subject) {
-    // Проверяем, содержит ли определение списки с нумерацией
+
     final hasNumbering = def.definition.contains(RegExp(r'\n\d+[\.\)]'));
 
     return Container(
@@ -1435,9 +1419,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // ФОРМУЛЫ И СИНТАКСИЧЕСКИЕ СХЕМЫ
-  // =========================================================================
+
 
   Widget _buildFormulaCard(
     ThemeData theme,
@@ -1445,7 +1427,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     Subject subject,
     bool isRussian,
   ) {
-    // В русском языке схема часто многострочная (Согласование: ... \n Управление: ...)
+
     final isMultiScheme = isRussian && formula.formula.contains('\n');
 
     return RepaintBoundary(
@@ -1486,13 +1468,13 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ),
           const SizedBox(height: 8),
 
-          // Если это многострочная схема по русскому языку — делим на отдельные блоки!
+
           if (isMultiScheme) ...[
             ...formula.formula.split('\n').map((schemeLine) {
               final line = schemeLine.trim();
               if (line.isEmpty) return const SizedBox.shrink();
 
-              // Ищем название схемы до двоеточия или знака равно
+
               String badgeName = '';
               String content = line;
 
@@ -1551,7 +1533,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               );
             }),
           ] else ...[
-            // Стандартный блок формулы для математики/физики
+
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
@@ -1662,9 +1644,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   );
 }
 
-  // =========================================================================
-  // ЛАЙФХАКИ И ЛОВУШКИ
-  // =========================================================================
+
 
   Widget _buildLifehackCard(ThemeData theme, String hack) {
     final isDark = theme.brightness == Brightness.dark;
@@ -1716,9 +1696,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // ПРИМЕРЫ И РАЗБОРЫ С ПОШАГОВЫМ РЕШЕНИЕМ
-  // =========================================================================
+
 
   String _formatStepsCountLabel(int count) {
     final mod100 = count % 100;
@@ -1755,7 +1733,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     if (colonIdx < 3 || colonIdx > 48) {
       return (title: null, body: step);
     }
-    // Не разбиваем `:=` (Паскаль), время/отношения (10:30, 2:1) и URL
+
     if (colonIdx + 1 < step.length && step[colonIdx + 1] == '=') {
       return (title: null, body: step);
     }
@@ -2024,12 +2002,9 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  // =========================================================================
-  // ПАРСЕР ТЕКСТА: ВЫДЕЛЕНИЕ ПРИМЕРОВ В КАВЫЧКАХ И СТРЕЛОК СХЕМ
-  // =========================================================================
 
-  /// Разбивает текст на фрагменты и подсвечивает примеры в кавычках «...»,
-  /// а также автоматически отображает любые математические дроби (LaTeX и слэш-дроби) в виде настоящих вертикальных дробей с чертой.
+
+
   Widget _buildParsedRichText(
     String text, {
     required TextStyle baseStyle,
@@ -2058,14 +2033,14 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     return RichText(text: TextSpan(children: spans));
   }
 
-  /// Парсит строку с выделением дробей (LaTeX \frac и слэш-дроби), кавычек «...» и индексов
+
   List<InlineSpan> _parseTextWithFractionsAndSpans(
     String text, {
     required TextStyle baseStyle,
     required ThemeData theme,
     required Color accentColor,
   }) {
-    // 1. Поиск LaTeX дробей \frac{...}{...}
+
     final latexFractions = FractionParser.findLatexFractions(text);
     if (latexFractions.isNotEmpty) {
       final spans = <InlineSpan>[];
@@ -2113,7 +2088,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       return spans;
     }
 
-    // 2. Поиск математических слэш-дробей вида (a)/(b), 1/2, (2x - 5) / (x - 4)
+
     final slashMatches = FractionParser.findSlashFractions(
       text,
       allowSlashFractions: _allowSlashFractions,
@@ -2164,7 +2139,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       return spans;
     }
 
-    // 3. Если дробей нет, парсим кавычки «...» и надстрочные/подстрочные индексы
+
     return _parseSubAndSuperAndQuoteSpans(
       text,
       baseStyle: baseStyle,
@@ -2173,7 +2148,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     );
   }
 
-  /// Парсит кавычки «...» и индексы
+
   List<InlineSpan> _parseSubAndSuperAndQuoteSpans(
     String text, {
     required TextStyle baseStyle,
@@ -2240,3 +2215,4 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     return spans;
   }
 }
+

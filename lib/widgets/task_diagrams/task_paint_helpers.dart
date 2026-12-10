@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// Палитра и стили для рисования векторных схем к задачам.
 class TaskPaintTheme {
   final Color primary;
   final Color accent;
@@ -59,7 +58,6 @@ class TaskPaintTheme {
     ..strokeCap = StrokeCap.round;
 }
 
-/// Подпись с контрастной плашкой (поддерживает компактные подписи на чертежах).
 void drawPillLabel(
   Canvas canvas,
   String text,
@@ -114,7 +112,6 @@ void drawPillLabel(
   tp.paint(canvas, topLeft);
 }
 
-/// Обычный текст без рамки (для осей, заголовков блоков).
 void drawPlainText(
   Canvas canvas,
   String text,
@@ -144,7 +141,6 @@ void drawPlainText(
   tp.paint(canvas, drawPos);
 }
 
-/// Пунктирная линия между двумя точками.
 void drawDashedLine(
   Canvas canvas,
   Offset p1,
@@ -165,7 +161,6 @@ void drawDashedLine(
   }
 }
 
-/// Стрелка от p1 к p2.
 void drawArrow(
   Canvas canvas,
   Offset p1,
@@ -191,7 +186,6 @@ void drawArrow(
   canvas.drawPath(head, paint);
 }
 
-/// Знак прямого угла 90°.
 void drawRightAngleMarker(
   Canvas canvas,
   Offset vertex,
@@ -212,7 +206,6 @@ void drawRightAngleMarker(
   canvas.drawPath(path, paint);
 }
 
-/// Дуга угла при вершине vertex между направлениями pA и pB.
 void drawAngleArc(
   Canvas canvas,
   Offset vertex,
@@ -242,7 +235,6 @@ void drawAngleArc(
   }
 }
 
-/// Точка с обводкой.
 void drawPointDot(Canvas canvas, Offset p, Color color, TaskPaintTheme t, {double r = 4.2, bool hollow = false}) {
   if (hollow) {
     canvas.drawCircle(p, r, Paint()..color = t.isDark ? const Color(0xFF131B2E) : Colors.white);
@@ -267,7 +259,6 @@ void drawPointDot(Canvas canvas, Offset p, Color color, TaskPaintTheme t, {doubl
   }
 }
 
-/// Оси координат (x, y) с сеткой.
 Offset drawCoordinateAxes(
   Canvas canvas,
   Size size,
@@ -313,12 +304,10 @@ Offset drawCoordinateAxes(
     ..strokeWidth = 1.6
     ..strokeCap = StrokeCap.round;
 
-  // X axis
   final y0 = origin.dy.clamp(padT, size.height - padB);
   drawArrow(canvas, Offset(padL - 8, y0), Offset(size.width - padR + 10, y0), axisPaint, headLength: 7);
   drawPlainText(canvas, xLabel, Offset(size.width - padR + 14, y0 - 10), t, fontSize: 11);
 
-  // Y axis
   final x0 = origin.dx.clamp(padL, size.width - padR);
   drawArrow(canvas, Offset(x0, size.height - padB + 8), Offset(x0, padT - 8), axisPaint, headLength: 7);
   drawPlainText(canvas, yLabel, Offset(x0 + 11, padT - 8), t, fontSize: 11);
@@ -330,7 +319,6 @@ Offset drawCoordinateAxes(
   return origin;
 }
 
-/// Числовая прямая со стрелкой вправо.
 void drawNumberLineBase(Canvas canvas, Size size, TaskPaintTheme t, {double yFrac = 0.55}) {
   final y = size.height * yFrac;
   final axisPaint = Paint()
@@ -341,7 +329,6 @@ void drawNumberLineBase(Canvas canvas, Size size, TaskPaintTheme t, {double yFra
   drawPlainText(canvas, 'x', Offset(size.width * 0.94, y - 10), t, fontSize: 11.5);
 }
 
-/// Рисует ровную таблицу с сеткой линий и выделенной шапкой на Canvas.
 void drawCanvasTable(
   Canvas canvas,
   Rect rect,
@@ -365,7 +352,6 @@ void drawCanvasTable(
   canvas.save();
   canvas.clipRRect(outerRRect);
 
-  // Заливка фона строк
   for (int r = 0; r < rowCount; r++) {
     final top = rect.top + r * rowH;
     final rowRect = Rect.fromLTWH(rect.left, top, rect.width, rowH);
@@ -377,7 +363,6 @@ void drawCanvasTable(
     canvas.drawRect(rowRect, Paint()..color = bg);
   }
 
-  // Внутренние разделители
   final gridPaint = Paint()
     ..color = t.primary.withValues(alpha: 0.35)
     ..strokeWidth = 1.0;
@@ -393,7 +378,6 @@ void drawCanvasTable(
     canvas.drawLine(Offset(xAcc, rect.top), Offset(xAcc, rect.bottom), gridPaint);
   }
 
-  // Текст в ячейках
   for (int r = 0; r < rowCount; r++) {
     double curX = rect.left;
     final cy = rect.top + (r + 0.5) * rowH;
@@ -415,3 +399,4 @@ void drawCanvasTable(
   canvas.restore();
   canvas.drawRRect(outerRRect, t.stroke..strokeWidth = 1.5);
 }
+

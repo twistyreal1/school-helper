@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import '../models/topic_model.dart';
 import 'math_formula_widget.dart';
 
-/// Виджет классического школьного оформления задачи по физике и химии:
-/// Дано | СИ | Решение / Найти / Ответ
 class ProblemDanoWidget extends StatelessWidget {
   final ProblemDano dano;
   final Color? accentColor;
@@ -93,7 +91,7 @@ class ProblemDanoWidget extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Левая колонка: Дано / Найти
+
                   Expanded(
                     flex: dano.si.isNotEmpty ? 4 : 5,
                     child: Column(
@@ -139,10 +137,8 @@ class ProblemDanoWidget extends StatelessWidget {
                     ),
                   ),
 
-                  // Первая вертикальная тетрадная линия
                   Container(width: 1.5, color: lineColor),
 
-                  // Средняя колонка: СИ (если есть перевод единиц)
                   if (dano.si.isNotEmpty) ...[
                     Expanded(
                       flex: 3,
@@ -167,11 +163,10 @@ class ProblemDanoWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Вторая вертикальная тетрадная линия
+
                     Container(width: 1.5, color: lineColor),
                   ],
 
-                  // Правая колонка: Решение и Ответ
                   Expanded(
                     flex: dano.si.isNotEmpty ? 6 : 7,
                     child: Padding(
@@ -254,3 +249,4 @@ class ProblemDanoWidget extends StatelessWidget {
     return RichText(text: TextSpan(children: spans));
   }
 }
+

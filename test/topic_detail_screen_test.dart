@@ -19,18 +19,18 @@ void main() {
       ),
     );
 
-    // Verify title and header
+
     expect(find.text(russianTopic.title), findsOneWidget);
 
-    // Verify section tabs exist
+
     expect(find.text('Все разделы'), findsOneWidget);
     expect(find.text('Правила'), findsWidgets);
 
-    // Tap on "Правила" tab to test section filtering
+
     await tester.tap(find.text('Правила').first);
     await tester.pumpAndSettle();
 
-    // Verify that the screen still renders properly
+
     expect(find.byType(TopicDetailScreen), findsOneWidget);
   });
 
@@ -100,7 +100,7 @@ void main() {
       ),
     );
 
-    // Verify small subscript letters/numbers exist as text inside the widget
+
     expect(find.text('d'), findsWidgets);
     expect(find.text('1'), findsWidgets);
     expect(find.text('2'), findsWidgets);
@@ -125,7 +125,7 @@ void main() {
       ),
     );
 
-    // Verify that RadicalWidget is rendered instead of plain "√(a)" text
+
     expect(find.byType(RadicalWidget), findsWidgets);
     expect(find.text('√(a)'), findsNothing);
     expect(find.text('a'), findsWidgets);
@@ -166,7 +166,7 @@ void main() {
       ),
     );
 
-    // Verify that \frac was parsed and didn't fall back to literal text
+
     expect(find.textContaining(r'\frac'), findsNothing);
     expect(find.byType(RadicalWidget), findsOneWidget);
   });
@@ -200,7 +200,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    // Verify MathFractionWidget is found in lifehacks and examples
+
     expect(find.byType(MathFractionWidget), findsWidgets);
   });
 
@@ -221,7 +221,7 @@ void main() {
       ),
     );
 
-    // Verify that raw unparsed LaTeX tokens are NOT shown as plain text
+
     expect(find.textContaining(r'\vec{a}'), findsNothing);
     expect(find.textContaining(r'\iff'), findsNothing);
     expect(find.textContaining(r'\parallel'), findsNothing);
@@ -259,7 +259,7 @@ void main() {
     expect(find.textContaining('2x - 5', findRichText: true), findsOneWidget);
     expect(find.textContaining('x - 4', findRichText: true), findsOneWidget);
 
-    // Ensure the horizontal fraction bar inside MathFractionWidget stays compact
+
     final barFinder = find.descendant(
       of: fracFinder,
       matching: find.byType(DecoratedBox),
@@ -289,11 +289,11 @@ void main() {
     expect(formatChemistryAndSubscripts('10^-10', isChemistry: true), '10⁻¹⁰');
     expect(formatChemistryAndSubscripts('СО2', isChemistry: true), 'CO₂');
 
-    // Algebraic safety checks
+
     expect(formatChemistryAndSubscripts('16v - 4 = 0'), '16v - 4 = 0');
     expect(formatChemistryAndSubscripts('x^2+1'), 'x²+1');
 
-    // Tech token protection even outside informatics mode
+
     expect(
       formatChemistryAndSubscripts('file.mp3 doc1.pdf param1 A1:A10 F5 IPv4'),
       'file.mp3 doc1.pdf param1 A1:A10 F5 IPv4',
@@ -414,9 +414,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Verify nested fractions: should find multiple MathFractionWidgets (outer + inner numerators/denominators)
+
     expect(find.byType(MathFractionWidget), findsWidgets);
-    // Raw LaTeX tokens must never leak into rendered UI
+
     expect(find.textContaining(r'\frac'), findsNothing);
     expect(find.textContaining(r'\sin'), findsNothing);
     expect(find.textContaining(r'\rightarrow'), findsNothing);
@@ -497,22 +497,22 @@ void main() {
     expect(find.text(first.title), findsOneWidget);
     expect(find.text('1 / ${algebraTopics.length}'), findsOneWidget);
 
-    // Clicking left arrow on first paragraph wraps to last paragraph
+
     await tester.tap(find.byIcon(Icons.arrow_back_ios_new_rounded));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 120)); // mid-transition animation
+    await tester.pump(const Duration(milliseconds: 120));
     await tester.pumpAndSettle();
 
     expect(find.text(last.title), findsOneWidget);
     expect(find.text('${algebraTopics.length} / ${algebraTopics.length}'), findsOneWidget);
 
-    // Clicking right arrow on last paragraph wraps back to first paragraph
+
     await tester.tap(find.byIcon(Icons.arrow_forward_ios_rounded));
     await tester.pumpAndSettle();
 
     expect(find.text(first.title), findsOneWidget);
 
-    // Clicking right arrow on first paragraph advances to second paragraph
+
     await tester.tap(find.byIcon(Icons.arrow_forward_ios_rounded));
     await tester.pumpAndSettle();
 
@@ -542,7 +542,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // First example uses imageAsset, second uses diagramType
+
     expect(find.byType(TaskIllustrationWidget), findsNWidgets(2));
     expect(find.text('Иллюстрация к задаче'), findsOneWidget);
     expect(find.text('Наглядная схема к задаче'), findsOneWidget);

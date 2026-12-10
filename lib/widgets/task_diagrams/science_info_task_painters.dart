@@ -2,10 +2,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'task_paint_helpers.dart';
 
-/// Отрисовывает наглядные схемы по Химии, Информатике, Географии и Биологии 8 кл.
 bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPaintTheme t) {
   switch (type) {
-    // --- ХИМИЯ 8 ---
+
     case 'chem_task_flame':
       _drawFlameZones(canvas, size, t);
       return true;
@@ -31,7 +30,6 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       _drawMetalVsIonicLattice(canvas, size, t);
       return true;
 
-    // --- ИНФОРМАТИКА 7–9 ---
     case 'inf_task_dec_to_bin':
       _drawDecToBin37(canvas, size, t);
       return true;
@@ -75,7 +73,6 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       _drawFanoTree(canvas, size, t);
       return true;
 
-    // --- ГЕОГРАФИЯ 8 ---
     case 'geo_task_timezones':
       _drawTimezoneFlight(canvas, size, t);
       return true;
@@ -92,7 +89,6 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       _drawAltitudinalZones(canvas, size, t);
       return true;
 
-    // --- БИОЛОГИЯ 8 ---
     case 'bio_task_phagocytosis':
       _drawPhagocytosis(canvas, size, t);
       return true;
@@ -106,7 +102,6 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
       _drawAmnioticEgg(canvas, size, t);
       return true;
 
-    // --- БИОЛОГИЯ 7 / 9, ХИМИЯ 9, ГЕОГРАФИЯ 9 ---
     case 'bio7_plant_cell':
       _drawPlantCellBio7(canvas, size, t);
       return true;
@@ -136,9 +131,9 @@ bool paintScienceInfoTaskDiagram(Canvas canvas, Size size, String type, TaskPain
 void _drawFlameZones(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
   final cx = w * 0.30;
-  // Wick + lamp neck
+
   canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(cx, h * 0.84), width: 42, height: 20), const Radius.circular(6)), t.stroke);
-  // Outer flame
+
   final outer = Path()
     ..moveTo(cx, h * 0.14)
     ..quadraticBezierTo(cx + 36, h * 0.50, cx + 22, h * 0.74)
@@ -147,7 +142,7 @@ void _drawFlameZones(Canvas canvas, Size size, TaskPaintTheme t) {
     ..close();
   canvas.drawPath(outer, t.auxFill);
   canvas.drawPath(outer, t.auxStroke);
-  // Inner cone
+
   final inner = Path()
     ..moveTo(cx, h * 0.38)
     ..quadraticBezierTo(cx + 16, h * 0.58, cx + 10, h * 0.74)
@@ -183,7 +178,7 @@ void _drawMixtureSeparation(Canvas canvas, Size size, TaskPaintTheme t) {
 
 void _drawHydrogenTube(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
-  // Inverted test tube
+
   final tube = Path()
     ..moveTo(w * 0.24, h * 0.74)
     ..lineTo(w * 0.24, h * 0.26)
@@ -191,7 +186,7 @@ void _drawHydrogenTube(Canvas canvas, Size size, TaskPaintTheme t) {
     ..lineTo(w * 0.38, h * 0.74);
   canvas.drawPath(tube, t.fill);
   canvas.drawPath(tube, t.stroke);
-  // Gas delivery tube entering from bottom
+
   canvas.drawLine(Offset(w * 0.12, h * 0.84), Offset(w * 0.31, h * 0.84), t.secondaryStroke);
   canvas.drawLine(Offset(w * 0.31, h * 0.84), Offset(w * 0.31, h * 0.44), t.secondaryStroke);
   drawArrow(canvas, Offset(w * 0.31, h * 0.42), Offset(w * 0.31, h * 0.28), t.auxStroke, headLength: 7);
@@ -375,7 +370,7 @@ void _drawClimateGraph(Canvas canvas, Size size, TaskPaintTheme t) {
   final ox = w * 0.16, oy = h * 0.64;
   drawArrow(canvas, Offset(ox, h * 0.88), Offset(ox, h * 0.14), t.mutedStroke, headLength: 6);
   drawArrow(canvas, Offset(ox - 8, oy), Offset(w * 0.86, oy), t.mutedStroke, headLength: 6);
-  // Temp curve: Jan -38 -> Jul +19 -> Dec -35
+
   final pJan = Offset(ox + 16, h * 0.84);
   final pJul = Offset(w * 0.50, h * 0.22);
   final pDec = Offset(w * 0.82, h * 0.82);
@@ -407,14 +402,14 @@ void _drawRiverSlope(Canvas canvas, Size size, TaskPaintTheme t) {
 
 void _drawPermafrostPiles(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
-  // Permafrost ground
+
   canvas.drawRect(Rect.fromLTWH(w * 0.12, h * 0.68, w * 0.76, h * 0.22), t.fill);
   canvas.drawLine(Offset(w * 0.12, h * 0.68), Offset(w * 0.88, h * 0.68), t.stroke);
-  // Piles
+
   for (final x in [w * 0.28, w * 0.44, w * 0.60]) {
     canvas.drawLine(Offset(x, h * 0.46), Offset(x, h * 0.82), t.secondaryStroke..strokeWidth = 4);
   }
-  // House on top
+
   final house = Rect.fromLTWH(w * 0.24, h * 0.22, w * 0.40, h * 0.24);
   canvas.drawRect(house, t.auxFill);
   canvas.drawRect(house, t.auxStroke);
@@ -425,12 +420,12 @@ void _drawPermafrostPiles(Canvas canvas, Size size, TaskPaintTheme t) {
 
 void _drawAltitudinalZones(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
-  // Caucasus tall mountain
+
   final m1 = Path()..moveTo(w * 0.12, h * 0.82)..lineTo(w * 0.32, h * 0.18)..lineTo(w * 0.52, h * 0.82)..close();
   canvas.drawPath(m1, t.auxFill);
   canvas.drawPath(m1, t.auxStroke);
   drawPillLabel(canvas, 'Кавказ (юг, >5000 м)\n6–7 поясов', Offset(w * 0.32, h * 0.56), t, color: t.accent, fontSize: 10);
-  // Polar Ural low mountain
+
   final m2 = Path()..moveTo(w * 0.62, h * 0.82)..lineTo(w * 0.76, h * 0.52)..lineTo(w * 0.90, h * 0.82)..close();
   canvas.drawPath(m2, t.fill);
   canvas.drawPath(m2, t.stroke);
@@ -625,7 +620,7 @@ void _drawGraphShortestPath(Canvas canvas, Size size, TaskPaintTheme t) {
   final c = Offset(w * 0.38, h * 0.78);
   final d = Offset(w * 0.64, h * 0.44);
   final e = Offset(w * 0.86, h * 0.50);
-  // Edges (highlighted shortest path A->B->D->E: 2 + 3 + 2 = 7)
+
   canvas.drawLine(a, c, t.mutedStroke);
   canvas.drawLine(c, d, t.mutedStroke);
   canvas.drawLine(b, c, t.mutedStroke);
@@ -698,7 +693,7 @@ void _drawPlantCellBio7(Canvas canvas, Size size, TaskPaintTheme t) {
     width: w * 0.44,
     height: h * 0.78,
   );
-  // Клеточная стенка + мембрана
+
   canvas.drawRRect(RRect.fromRectAndRadius(cellRect, const Radius.circular(18)), t.secondaryFill);
   canvas.drawRRect(RRect.fromRectAndRadius(cellRect, const Radius.circular(18)), t.secondaryStroke..strokeWidth = 3.0);
   canvas.drawRRect(
@@ -706,7 +701,6 @@ void _drawPlantCellBio7(Canvas canvas, Size size, TaskPaintTheme t) {
     t.mutedStroke,
   );
 
-  // Крупная центральная вакуоль
   final vac = RRect.fromRectAndRadius(
     Rect.fromLTRB(w * 0.10, h * 0.36, w * 0.29, h * 0.80),
     const Radius.circular(12),
@@ -714,14 +708,12 @@ void _drawPlantCellBio7(Canvas canvas, Size size, TaskPaintTheme t) {
   canvas.drawRRect(vac, t.fill);
   canvas.drawRRect(vac, t.stroke);
 
-  // Ядро с ядрышком
   final nuc = Offset(w * 0.39, h * 0.36);
   final nucR = math.min(w * 0.055, 16.0);
   canvas.drawCircle(nuc, nucR, t.auxFill);
   canvas.drawCircle(nuc, nucR, t.auxStroke);
   drawPointDot(canvas, nuc, t.accent, t, r: 4.0);
 
-  // Хлоропласты
   for (final cp in [Offset(w * 0.19, h * 0.23), Offset(w * 0.39, h * 0.72)]) {
     final cpRect = Rect.fromCenter(center: cp, width: 26, height: 13);
     canvas.drawOval(cpRect, t.secondaryFill);
@@ -729,7 +721,6 @@ void _drawPlantCellBio7(Canvas canvas, Size size, TaskPaintTheme t) {
     canvas.drawLine(Offset(cp.dx - 7, cp.dy), Offset(cp.dx + 7, cp.dy), t.secondaryStroke..strokeWidth = 1.2);
   }
 
-  // Выноски справа
   final lx = w * 0.76;
   drawDashedLine(canvas, Offset(cellRect.right, h * 0.18), Offset(lx - w * 0.14, h * 0.16), t.mutedStroke, dashLength: 4, gapLength: 3);
   drawDashedLine(canvas, Offset(nuc.dx + nucR, nuc.dy), Offset(lx - w * 0.11, h * 0.39), t.mutedStroke, dashLength: 4, gapLength: 3);
@@ -791,7 +782,6 @@ void _drawMitosisVsMeiosisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
   drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
 
-  // Левая половина: Митоз
   drawPillLabel(canvas, 'Митоз (сомат.)', Offset(w * 0.24, h * 0.13), t, color: t.primary, fontSize: 10);
   final mParent = Offset(w * 0.11, h * 0.48);
   canvas.drawCircle(mParent, 15, t.fill);
@@ -807,7 +797,6 @@ void _drawMitosisVsMeiosisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
   }
   drawPillLabel(canvas, '2n → 2n (2 клетки)', Offset(w * 0.24, h * 0.87), t, color: t.primary, fontSize: 9.5);
 
-  // Правая половина: Мейоз
   drawPillLabel(canvas, 'Мейоз (гаметы)', Offset(w * 0.75, h * 0.13), t, color: t.accent, fontSize: 10);
   final meParent = Offset(w * 0.59, h * 0.48);
   canvas.drawCircle(meParent, 14, t.fill);
@@ -837,7 +826,6 @@ void _drawMitosisVsMeiosisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
 void _drawProteinSynthesisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
 
-  // Мини-иконка двойной спирали ДНК
   final dna1 = Path();
   final dna2 = Path();
   for (int i = 0; i <= 20; i++) {
@@ -857,11 +845,9 @@ void _drawProteinSynthesisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
   canvas.drawPath(dna2, t.secondaryStroke);
   drawPillLabel(canvas, 'ДНК\n(ген)', Offset(w * 0.15, h * 0.56), t, color: t.primary, fontSize: 10);
 
-  // Стрелка 1: Транскрипция
   drawArrow(canvas, Offset(w * 0.25, h * 0.56), Offset(w * 0.38, h * 0.56), t.auxStroke, headLength: 6);
   drawPillLabel(canvas, 'Транскрипция', Offset(w * 0.315, h * 0.18), t, color: t.accent, fontSize: 9.2);
 
-  // Мини-иконка одноцепочечной иРНК
   final rna = Path();
   for (int i = 0; i <= 20; i++) {
     final x = w * 0.42 + i * (w * 0.14 / 20);
@@ -875,11 +861,9 @@ void _drawProteinSynthesisBio9(Canvas canvas, Size size, TaskPaintTheme t) {
   canvas.drawPath(rna, t.secondaryStroke);
   drawPillLabel(canvas, 'иРНК\n(кодоны)', Offset(w * 0.49, h * 0.56), t, color: t.secondary, fontSize: 10);
 
-  // Стрелка 2: Трансляция
   drawArrow(canvas, Offset(w * 0.60, h * 0.56), Offset(w * 0.72, h * 0.56), t.auxStroke, headLength: 6);
   drawPillLabel(canvas, 'Трансляция', Offset(w * 0.665, h * 0.18), t, color: t.accent, fontSize: 9.2);
 
-  // Рибосома + цепочка аминокислот (белок)
   canvas.drawOval(Rect.fromCenter(center: Offset(w * 0.83, h * 0.29), width: 32, height: 18), t.auxFill);
   canvas.drawOval(Rect.fromCenter(center: Offset(w * 0.83, h * 0.29), width: 32, height: 18), t.auxStroke);
   for (int i = 0; i < 4; i++) {
@@ -894,7 +878,6 @@ void _drawCarbonAllotropyChem9(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
   drawDashedLine(canvas, Offset(w * 0.50, h * 0.08), Offset(w * 0.50, h * 0.92), t.mutedStroke);
 
-  // Алмаз: тетраэдр
   final cxL = w * 0.25;
   drawPillLabel(canvas, 'Алмаз (sp³)', Offset(cxL, h * 0.14), t, color: t.primary, fontSize: 10);
   final apex = Offset(cxL, h * 0.27);
@@ -912,7 +895,6 @@ void _drawCarbonAllotropyChem9(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPointDot(canvas, center, t.accent, t, r: 5.0);
   drawPillLabel(canvas, 'Тетраэдр • сверхтвёрдый,\nдиэлектрик', Offset(cxL, h * 0.85), t, color: t.primary, fontSize: 9.3);
 
-  // Графит: слои
   final cxR = w * 0.75;
   drawPillLabel(canvas, 'Графит (sp²)', Offset(cxR, h * 0.14), t, color: t.accent, fontSize: 10);
   final ys = [h * 0.36, h * 0.58];
@@ -938,10 +920,9 @@ void _drawCarbonAllotropyChem9(Canvas canvas, Size size, TaskPaintTheme t) {
 
 void _drawElectrolysisChem9(Canvas canvas, Size size, TaskPaintTheme t) {
   final w = size.width, h = size.height;
-  // Источник тока
+
   drawPillLabel(canvas, '−  Источник тока =  +', Offset(w * 0.30, h * 0.14), t, color: t.secondary, fontSize: 9.5);
 
-  // Электролитическая ванна
   final bath = Rect.fromLTRB(w * 0.10, h * 0.34, w * 0.50, h * 0.82);
   final liq = Rect.fromLTRB(bath.left, h * 0.44, bath.right, bath.bottom);
   canvas.drawRect(liq, t.fill);
@@ -953,11 +934,10 @@ void _drawElectrolysisChem9(Canvas canvas, Size size, TaskPaintTheme t) {
     ..lineTo(bath.right, bath.top);
   canvas.drawPath(wall, t.stroke);
 
-  // Катод (-) и Анод (+)
   final kx = w * 0.21, ax = w * 0.39;
   canvas.drawLine(Offset(kx, h * 0.22), Offset(kx, h * 0.74), t.stroke..strokeWidth = 4.0);
   canvas.drawLine(Offset(ax, h * 0.22), Offset(ax, h * 0.74), t.auxStroke..strokeWidth = 4.0);
-  // Пузырьки газа
+
   for (final dy in [0.64, 0.54, 0.40]) {
     drawPointDot(canvas, Offset(kx + 8, h * dy), t.primary, t, r: 3.0, hollow: true);
     drawPointDot(canvas, Offset(ax - 8, h * dy), t.accent, t, r: 3.0, hollow: true);
@@ -965,7 +945,6 @@ void _drawElectrolysisChem9(Canvas canvas, Size size, TaskPaintTheme t) {
   drawPlainText(canvas, 'Катод (−)', Offset(kx, h * 0.90), t, color: t.primary, fontSize: 9.5);
   drawPlainText(canvas, 'Анод (+)', Offset(ax, h * 0.90), t, color: t.accent, fontSize: 9.5);
 
-  // Пояснения справа
   final rx = w * 0.76;
   drawPillLabel(canvas, 'Катод (−): восстановление\nКатионы⁺ (Na⁺, Cu²⁺, H⁺)', Offset(rx, h * 0.28), t, color: t.primary, fontSize: 9.3);
   drawPillLabel(canvas, 'Анод (+): окисление\nАнионы⁻ (Cl⁻, OH⁻)', Offset(rx, h * 0.56), t, color: t.accent, fontSize: 9.3);
@@ -999,7 +978,6 @@ void _drawAgePyramidGeo9(Canvas canvas, Size size, TaskPaintTheme t) {
     }
   }
 
-  // Левая: расширяющийся тип
   drawPillLabel(canvas, 'Расширяющийся тип', Offset(w * 0.25, h * 0.13), t, color: t.secondary, fontSize: 9.5);
   drawHalfPyramid(
     cx: w * 0.25,
@@ -1010,7 +988,6 @@ void _drawAgePyramidGeo9(Canvas canvas, Size size, TaskPaintTheme t) {
   );
   drawPillLabel(canvas, 'Высокая рождаемость,\nмного детей', Offset(w * 0.25, h * 0.86), t, color: t.secondary, fontSize: 9.3);
 
-  // Правая: сужающийся тип
   drawPillLabel(canvas, 'Сужающийся тип', Offset(w * 0.75, h * 0.13), t, color: t.accent, fontSize: 9.5);
   drawHalfPyramid(
     cx: w * 0.75,
@@ -1021,3 +998,4 @@ void _drawAgePyramidGeo9(Canvas canvas, Size size, TaskPaintTheme t) {
   );
   drawPillLabel(canvas, 'Низкая рождаемость,\nстарение населения', Offset(w * 0.75, h * 0.86), t, color: t.accent, fontSize: 9.3);
 }
+

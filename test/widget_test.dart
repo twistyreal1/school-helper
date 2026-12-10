@@ -22,7 +22,7 @@ void main() {
     );
 
     expect(find.text('Классмейт'), findsOneWidget);
-    expect(find.text('Умный помощник по учебе 5–11 классов'), findsOneWidget);
+    expect(find.text('Умный помощник по учебе 7–9 классов'), findsOneWidget);
     expect(find.byType(LiquidLoadingIndicator), findsOneWidget);
     expect(find.byType(LiquidGlassContainer), findsWidgets);
     expect(find.text('Закрыть предпросмотр'), findsOneWidget);
@@ -54,7 +54,6 @@ void main() {
         ),
       );
 
-      // Tap "Настроить под себя" to go to Step 2 (Profile)
       await tester.tap(find.text('Настроить под себя'));
       for (int i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -64,11 +63,9 @@ void main() {
       expect(find.text('Как тебя зовут?'), findsOneWidget);
       expect(find.text('Твой класс:'), findsOneWidget);
 
-      // Verify 8th grade is selected by default and other grade cards exist
       expect(find.text('8'), findsOneWidget);
       expect(find.text('9'), findsOneWidget);
 
-      // Tap on grade 9
       await tester.tap(find.text('9'));
       for (int i = 0; i < 3; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -76,7 +73,6 @@ void main() {
 
       expect(find.text('9 класс'), findsOneWidget);
 
-      // Tap "Выбрать тему" to go to Step 3 (Themes)
       await tester.tap(find.text('Выбрать тему'));
       for (int i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -141,3 +137,4 @@ void main() {
     }
   });
 }
+

@@ -112,13 +112,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              // Верхняя навигационная панель с жидким индикатором
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Кнопка назад / закрыть
+
                     if (_currentPage > 0 || widget.isEditing)
                       IconButton(
                         onPressed: _currentPage > 0
@@ -137,7 +137,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     else
                       const SizedBox(width: 44),
 
-                    // Индикатор шагов (Liquid Step Dots)
                     Row(
                       children: List.generate(3, (index) {
                         final isActive = index == _currentPage;
@@ -165,7 +164,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       }),
                     ),
 
-                    // Кнопка "Пропустить" для быстрого старта
                     if (!widget.isEditing && _currentPage < 2)
                       TextButton(
                         onPressed: _finishSetup,
@@ -184,7 +182,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
 
-              // Основное содержимое экранов онбординга
               Expanded(
                 child: PageView(
                   controller: _pageController,
@@ -197,7 +194,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
 
-              // Нижняя панель с кнопкой действия
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
                 child: ConstrainedBox(
@@ -236,7 +232,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  // --- ШАГ 1: Приветствие и знакомство с возможностями ---
   Widget _buildWelcomeStep(ThemeData theme, bool isDark) {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -247,7 +242,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 10),
-              // Логотип с сиянием
+
               Stack(
                 alignment: Alignment.center,
                 children: [
@@ -269,7 +264,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Бейдж Liquid Glass
               LiquidGlassContainer(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 borderRadius: 20,
@@ -307,7 +301,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Все формулы, понятия и чертежи школьной программы 5–11 классов в одном удобном приложении.',
+                'Все формулы, понятия и чертежи школьной программы 7–9 классов в одном удобном приложении.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
@@ -317,7 +311,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Карточки ключевых преимуществ в стиле Liquid Glass
               _buildFeatureItem(
                 theme: theme,
                 isDark: isDark,
@@ -403,7 +396,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  // --- ШАГ 2: Персонализация (Имя и Класс) ---
   Widget _buildProfileStep(ThemeData theme, bool isDark) {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -442,7 +434,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Поле ввода имени в Liquid Glass
               LiquidGlassCard(
                 borderRadius: 20,
                 child: Column(
@@ -490,7 +481,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    // Быстрые подсказки имён
+
                     Wrap(
                       spacing: 6,
                       runSpacing: 6,
@@ -528,7 +519,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 18),
 
-              // Выбор класса
               LiquidGlassCard(
                 borderRadius: 20,
                 child: Column(
@@ -580,19 +570,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     const SizedBox(height: 14),
 
-                    // Сетка выбора классов 5–11 с описанием ступеней
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 4,
+                        crossAxisCount: 3,
                         mainAxisSpacing: 8,
                         crossAxisSpacing: 8,
-                        childAspectRatio: 1.35,
+                        childAspectRatio: 1.75,
                       ),
-                      itemCount: 7,
+                      itemCount: 3,
                       itemBuilder: (context, index) {
-                        final grade = index + 5;
+                        final grade = index + 7;
                         final isSelected = grade == _selectedGrade;
                         return InkWell(
                           onTap: () => setState(() => _selectedGrade = grade),
@@ -649,7 +638,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     const SizedBox(height: 12),
 
-                    // Пояснение для выбранной ступени
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       decoration: BoxDecoration(
@@ -697,7 +685,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  // --- ШАГ 3: Выбор темы оформления (Liquid Glass Themes) ---
   Widget _buildThemeStep(ThemeData theme, bool isDark) {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -736,7 +723,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Список тем оформления
               Column(
                 children: AppThemeMode.values.map((themeMode) {
                   final isChosen = themeMode == _selectedTheme;
@@ -775,7 +761,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       padding: const EdgeInsets.all(14),
                       child: Row(
                         children: [
-                          // Иконка темы
+
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
@@ -802,7 +788,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                           const SizedBox(width: 14),
 
-                          // Название и описание
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -826,7 +811,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                           ),
 
-                          // Кружки цветов темы
                           Row(
                             children: [
                               Container(
@@ -852,7 +836,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                           const SizedBox(width: 12),
 
-                          // Индикатор выбора
                           Icon(
                             isChosen
                                 ? Icons.check_circle_rounded
@@ -871,7 +854,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               const SizedBox(height: 8),
 
-              // Итоговая карточка готовности
               LiquidGlassCard(
                 borderRadius: 18,
                 padding: const EdgeInsets.all(16),
@@ -950,3 +932,4 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 }
+

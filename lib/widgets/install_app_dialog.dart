@@ -5,13 +5,11 @@ import 'install_checker_stub.dart'
     if (dart.library.js_interop) 'install_checker_web.dart' as pwa_check;
 import '../widgets/liquid_glass.dart';
 
-/// Проверяет, запущено ли приложение уже как установленное (Standalone PWA или нативная сборка).
-/// Возвращает true, если приложение уже установлено / запущено в автономном режиме.
 bool isAppAlreadyInstalled() {
   if (kIsWeb) {
     return pwa_check.isWebPwaInstalled();
   }
-  // На мобильных (Android, iOS) или десктопных нативных платформах приложение уже установлено
+
   return defaultTargetPlatform == TargetPlatform.android ||
       defaultTargetPlatform == TargetPlatform.iOS ||
       defaultTargetPlatform == TargetPlatform.windows ||
@@ -19,8 +17,6 @@ bool isAppAlreadyInstalled() {
       defaultTargetPlatform == TargetPlatform.linux;
 }
 
-/// Определяем платформу — Android или iOS.
-/// На iOS (мобильный) предлагаем добавить в «Домой», на Android — Telegram-канал.
 enum _DevicePlatform { android, ios, other }
 
 _DevicePlatform _detectPlatform(BuildContext context) {
@@ -30,8 +26,6 @@ _DevicePlatform _detectPlatform(BuildContext context) {
   return _DevicePlatform.other;
 }
 
-/// Показывает диалог «Установите приложение на устройство».
-/// Используется как после онбординга, так и в настройках.
 Future<void> showInstallAppDialog(BuildContext context) {
   return showDialog(
     context: context,
@@ -75,7 +69,7 @@ class _InstallAppDialogState extends State<_InstallAppDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Иконка и заголовок
+
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
@@ -126,7 +120,6 @@ class _InstallAppDialogState extends State<_InstallAppDialog> {
               ),
               const SizedBox(height: 22),
 
-              // ─── Контент по платформе ─────────────────────────
               if (widget.platform == _DevicePlatform.android) ...[
                 _AndroidContent(onOpenTelegram: _openTelegram, theme: theme, isDark: isDark),
               ] else if (widget.platform == _DevicePlatform.ios) ...[
@@ -143,7 +136,6 @@ class _InstallAppDialogState extends State<_InstallAppDialog> {
 
               const SizedBox(height: 20),
 
-              // ─── Кнопка «Не сейчас» ────────────────────────────
               SizedBox(
                 width: double.infinity,
                 child: TextButton(
@@ -168,8 +160,6 @@ class _InstallAppDialogState extends State<_InstallAppDialog> {
     );
   }
 }
-
-// ─── Android: Telegram-канал ─────────────────────────────────────────────────
 
 class _AndroidContent extends StatelessWidget {
   final VoidCallback onOpenTelegram;
@@ -259,8 +249,6 @@ class _AndroidContent extends StatelessWidget {
     );
   }
 }
-
-// ─── iOS: инструкция «Добавить на экран Домой» ───────────────────────────────
 
 class _IosContent extends StatelessWidget {
   final bool showInstructions;
@@ -429,8 +417,6 @@ class _IosInstructionSteps extends StatelessWidget {
   }
 }
 
-// ─── Other (web/desktop): показываем оба варианта ───────────────────────────
-
 class _OtherContent extends StatelessWidget {
   final VoidCallback onOpenTelegram;
   final ThemeData theme;
@@ -541,3 +527,4 @@ class _Row extends StatelessWidget {
     );
   }
 }
+
